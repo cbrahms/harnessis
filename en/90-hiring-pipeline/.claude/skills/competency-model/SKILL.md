@@ -1,110 +1,110 @@
 ---
 name: competency-model
-description: "competency model design framework. jd-writer and screening-expert agent jobby core competency definitionand assessment standard establishto do when reference. 'competency model', 'job competency', 'skill matrix' request when usage. However, personcompany assessment whensystem building grade total design scope outside."
+description: "Competency model design framework. Referenced by the jd-writer and screening-expert agents when defining a role's core competencies and setting evaluation criteria. Use for requests such as 'competency model', 'job competencies', or 'skills matrix'. Note: building performance review systems and designing pay structures are out of scope."
 ---
 
-# Competency Model — competency model design
+# Competency Model — Competency Model Design
 
-jd-writer / screening-expert agent competency based hiring design competency .
+Strengthens the competency-based hiring design of the jd-writer / screening-expert agents.
 
-## competency model structure
+## Competency Model Structure
 
-### 3total competency framework
+### Three-Tier Competency Framework
 
-| total | description | examplewhen |
-|------|------|------|
-| core competency (Core) | beforecompany | client during, , |
-| leadership competency | managementspecialist or more | vision present, , decision-making |
-| job competency (Functional) | job | , data analysis, specialistperson |
+| Tier | Description | Examples |
+|------|-------------|----------|
+| Core | Company-wide | Customer focus, collaboration, ethics |
+| Leadership | Managers and above | Setting vision, coaching, decision-making |
+| Functional | Role-specific | Programming, data analysis, design |
 
-### competency level (Proficiency Level)
+### Proficiency Levels
 
-| level | people | description | quality grade |
-|------|------|------|----------|
-| L1 | basis | perform, basic | /person |
-| L2 | execution | perform, tablelevel work | week |
-| L3 | | situation response, degree also possible | when |
-| L4 | specialist | level impact, | / |
-| L5 | | total level specialistnature, strategy | + |
+| Level | Name | Description | Typical Grade |
+|-------|------|-------------|--------------|
+| L1 | Foundational | Performs under supervision, basic understanding | New grad/intern |
+| L2 | Practitioner | Performs independently, standard work | Junior |
+| L3 | Proficient | Handles complex situations, can guide others | Senior |
+| L4 | Expert | Organization-level impact, innovation | Lead/manager |
+| L5 | Master | Industry-level expertise, strategy | Director+ |
 
-### competency template
-
-```markdown
-## competency: [competencypeople]
-
-### definition
-[Korean sentence definition]
-
-### action indicator (Behavioral Indicator)
-
-**L1 (basis)**
-- [ possibleKorean action 1]
-- [ possibleKorean action 2]
-
-**L2 (execution)**
-- [ possibleKorean action 1]
-- [ possibleKorean action 2]
-
-**L3 **
-- [ possibleKorean action 1]
-- [ possibleKorean action 2]
-
-### assessment method
-- interview question: [structure question]
-- task: [actualbasis task]
-- reference: [confirm point]
-```
-
-## jobby competency mapping examplewhen
-
-### degree
-
-| competency | week(L2) | when(L3) | (L4) |
-|------|----------|----------|---------|
-| capability | ★★★ required | ★★★ required | ★★★ required |
-| whensystem design | ★ basis | ★★★ required | ★★★ required |
-| code review | ★ number | ★★★ | ★★★ |
-| | - | ★★ preferred | ★★★ required |
-| technical strategy | - | ★ | ★★★ week also |
-
-## JD writing competency annualtotal
-
-### STAR based qualification requirement
+### Competency Definition Card Template
 
 ```markdown
-## qualification requirement
+## Competency: [Competency name]
 
-### required (Must-have)
-- [competency 1] L3 or more: [specific /performance standard]
- example: "versusscale (DAU 100+) whensystem operations 2year or more"
-- [competency 2] L2 or more: [specific standard]
+### Definition
+[One-sentence definition]
 
-### preferred (Nice-to-have) 
-- [competency 3]: [specific standard]
-- [competency 4]: [specific standard]
+### Behavioral Indicators
 
-### minute (action technical)
-- [competency 1 L3 action indicator specialistannual technical]
-- [competency 2 L3 action indicator specialistannual technical]
+**L1 (Foundational)**
+- [Observable behavior 1]
+- [Observable behavior 2]
+
+**L2 (Practitioner)**
+- [Observable behavior 1]
+- [Observable behavior 2]
+
+**L3 (Proficient)**
+- [Observable behavior 1]
+- [Observable behavior 2]
+
+### Assessment Methods
+- Interview question: [structured question]
+- Assignment: [practical task]
+- References: [points to check]
 ```
 
-## screening matrix
+## Example Competency Mapping by Role
 
-| assessment item | point | PASS standard | confirm method |
-|----------|------|----------|----------|
-| required competency A | 30 | 21point+ | capabilityfrom + task |
-| required competency B | 25 | 18point+ | capabilityfrom + interview |
-| preferred competency C | 15 | - | capabilityfrom |
-| document qualitynature | 15 | 10point+ | interview |
-| nature re-capability | 15 | 10point+ | interview |
-| **total** | **100** | **70point+** | |
+### Software Engineer
 
-## quality checklist
+| Competency | Junior (L2) | Senior (L3) | Lead (L4) |
+|-----------|-------------|-------------|-----------|
+| Coding | ★★★ Required | ★★★ Required | ★★★ Required |
+| System design | ★ Basic | ★★★ Required | ★★★ Required |
+| Code review | ★ Receives | ★★★ Gives actively | ★★★ Leads |
+| Mentoring | - | ★★ Preferred | ★★★ Required |
+| Technical strategy | - | ★ Participates | ★★★ Drives |
 
-| item | standard |
-|------|------|
-| competency number | job 5~8items |
-| level | L1~L5 action indicator specific |
-| required/preferred | required 3~4items, preferred 2~3items |
-| assessment method | competencyby 1items or more |
-| degree | natureby/annual duringquality tablecurrent |
+## Linking Competencies to the JD
+
+### STAR-Based Qualifications
+
+```markdown
+## Qualifications
+
+### Must-Have
+- [Competency 1] at L3 or above: [specific experience/result criterion]
+  e.g., "2+ years operating a high-traffic system (1M+ DAU)"
+- [Competency 2] at L2 or above: [specific criterion]
+
+### Nice-to-Have
+- [Competency 3]: [specific criterion]
+- [Competency 4]: [specific criterion]
+
+### Who we're looking for (behavioral description)
+- [Describe Competency 1's L3 behavioral indicators naturally]
+- [Describe Competency 2's L3 behavioral indicators naturally]
+```
+
+## Screening Matrix
+
+| Evaluation Item | Points | PASS Threshold | How Verified |
+|----------------|--------|---------------|--------------|
+| Must-have competency A | 30 | 21+ | Resume + assignment |
+| Must-have competency B | 25 | 18+ | Resume + interview |
+| Nice-to-have competency C | 15 | - | Resume |
+| Culture fit | 15 | 10+ | Interview |
+| Growth potential | 15 | 10+ | Interview |
+| **Total** | **100** | **70+** | |
+
+## Quality Checklist
+
+| Item | Standard |
+|------|---------|
+| Number of competencies | 5–8 per role |
+| Level definitions | Concrete behavioral indicators for L1–L5 |
+| Must-have/nice-to-have | 3–4 must-have, 2–3 nice-to-have |
+| Assessment methods | At least 1 per competency |
+| Bias prevention | Gender/age-neutral wording |

@@ -1,142 +1,142 @@
 ---
 name: interview-scorecard
-description: "structure interview design and evaluation form framework. interview-designer agent interview process designand assessment standard tablelevelto do when reference. 'interview design', 'evaluation form', 'structure interview' request when usage. However, interview actualwhen pass scope outside."
+description: "Structured interview design and scorecard framework. Referenced by the interview-designer agent when designing the interview process and standardizing evaluation criteria. Use for requests such as 'interview design', 'scorecard', or 'structured interview'. Note: conducting interviews and making hiring decisions are out of scope."
 ---
 
-# Interview Scorecard — structure interview design
+# Interview Scorecard — Structured Interview Design
 
-interview-designer agent interview process design competency .
+Strengthens the interview-designer agent's interview process design.
 
-## structure interview principle
+## Structured Interview Principles
 
-### structure vs structure
+### Unstructured vs. Structured
 
-| item | structure | structure |
-|------|---------|--------|
-| question | interviewer specialist | companybefore design |
-| assessment | /person | scorecard |
-| example also | 0.2~0.4 | 0.5~0.7 |
-| legal risk | High | Low |
-| interviewer | High | minimization |
+| Item | Unstructured | Structured |
+|------|-------------|-----------|
+| Questions | Interviewer's choice | Designed in advance |
+| Evaluation | Gut feel/impression | Scorecard |
+| Predictive validity | 0.2–0.4 | 0.5–0.7 |
+| Legal risk | High | Low |
+| Interviewer bias | High | Minimized |
 
-### interview typeby purpose
+### Uses by Interview Type
 
-| type | purpose | time | competency assessment |
-|------|------|------|----------|
-| action interview (BEI) | action based competency | 45~60minute | skill |
-| technical interview | technicalquality competency | 60~90minute | skill |
-| interview | problem capability | 45~60minute | analysis/ |
-| document interview | qualitynature | 30~45minute | value/ also |
-| presentation | communication | 30~45minute | presentation/persuasion |
+| Type | Purpose | Duration | Competencies Assessed |
+|------|---------|----------|----------------------|
+| Behavioral (BEI) | Competencies based on past behavior | 45–60 min | Soft skills |
+| Technical | Technical ability | 60–90 min | Hard skills |
+| Case | Problem-solving | 45–60 min | Analysis/logic |
+| Culture | Organizational fit | 30–45 min | Values/attitude |
+| Presentation | Communication | 30–45 min | Presenting/persuasion |
 
-## BEI (Behavioral Event Interview) question design
+## Designing BEI (Behavioral Event Interview) Questions
 
-### STAR question official
+### STAR Question Formula
 
 ```
-S (Situation): situation question → specific context
-T (Task): task → person role
-A (Action): action → specificas 
-R (Result): result → quality performance, 
+S (Situation): Situation question → specific context
+T (Task): Task → the candidate's own role
+A (Action): Action → what exactly they did
+R (Result): Result → quantified outcome, lessons
 
-question pattern:
-"[competency] needed specificperson basis weektax.
- when situation , role,
- specificas action , result ?"
+Question pattern:
+"Tell me about a specific time when you needed [competency].
+ What was the situation, what was your role,
+ what exactly did you do, and what was the result?"
 ```
 
-### competencyby question (examplewhen)
+### Question Bank by Competency (examples)
 
-| competency | question | afterwithin question |
-|------|------|----------|
-| problem | " technicalquality problem Korean ?" | "versusplan ?", " method optional?" |
-| | "teamKRW and ?" | " ?", "result?" |
-| leadership | "team goal natureKorean ?" | " ?", "teamKRW ?" |
-| learning | " technical ?" | " learning?", " ?" |
+| Competency | Question | Follow-Ups |
+|-----------|----------|-----------|
+| Problem-solving | "Tell me about the hardest technical problem you've solved." | "What alternatives were there?", "Why did you choose that approach?" |
+| Collaboration | "Tell me about a disagreement with a teammate." | "How did you resolve it?", "What was the outcome?" |
+| Leadership | "Tell me about leading a team to achieve a goal." | "What difficulties came up?", "How did the team respond?" |
+| Learning | "Tell me about a time you had to learn a new technology quickly." | "How did you learn it?", "How long did it take?" |
 
-## assessment scorecard design
+## Scorecard Design
 
-### 4point also (recommendation)
+### 4-Point Scale (recommended)
 
-| score | etc.grade | standard |
-|------|------|------|
-| 4 | month (Strong Hire) | expected exceeding, i.e.when |
-| 3 | quality (Hire) | expected , planquality perform |
-| 2 | insufficient (Lean No) | departmentminute , risk re- |
-| 1 | un- (No Hire) | standard un- |
+| Score | Rating | Criterion |
+|-------|--------|-----------|
+| 4 | Strong Hire | Exceeds expectations, immediate impact |
+| 3 | Hire | Meets expectations, performs reliably |
+| 2 | Lean No | Partially meets, risks present |
+| 1 | No Hire | Below the bar |
 
-### scorecard template
+### Scorecard Template
 
 ```markdown
-# interview evaluation form
+# Interview Scorecard
 
-- candidate: _________ | job: _________
-- interviewer: _________ | daywhen: _________
+- Candidate: _________ | Role: _________
+- Interviewer: _________ | Date/time: _________
 
-## competencyby assessment
+## Evaluation by Competency
 
-| competency | question | answer summary | score(1~4) |
-|------|------|----------|-----------|
-| [competency 1] | [question] | [core content] |  |
-| [competency 2] | [question] | [core content] |  |
-| [competency 3] | [question] | [core content] |  |
+| Competency | Question | Answer Summary | Score (1–4) |
+|-----------|----------|---------------|-------------|
+| [Competency 1] | [question] | [key points] | [ ] |
+| [Competency 2] | [question] | [key points] | [ ] |
+| [Competency 3] | [question] | [key points] | [ ] |
 
-## comprehensive assessment
-- totalpoint: __ / __ (pyeongbalanced: __.__)
-- comprehensive : □ Strong Hire □ Hire □ Lean No □ No Hire
-- strength: 
-- matters: 
-- matters: 
+## Overall Evaluation
+- Total: __ / __ (average: __.__)
+- Overall verdict: □ Strong Hire □ Hire □ Lean No □ No Hire
+- Strengths:
+- Concerns:
+- Notes:
 
-frompeople: _________ daywhen: _________
+Signature: _________ Date: _________
 ```
 
-## interviewer degree
+## Preventing Interviewer Bias
 
-### key and response
+### Common Biases and Countermeasures
 
-| | description | response |
-|------|------|------|
-| after and | person | competencyby assessment |
-| companynature | and Korean company | Korean interviewer |
-| | judgment confirm only | STAR question |
-| nature | degree afterreport basis00M | i.e.when score basisrecord |
-| versus/ | score | examplewhen provide |
+| Bias | Description | Countermeasure |
+|------|-------------|---------------|
+| Halo effect | Swayed by first impressions | Evaluate each competency independently |
+| Similarity bias | Favoring people like oneself | Diverse interview panel |
+| Confirmation bias | Seeking only to confirm a first judgment | Enforce STAR questions |
+| Recency bias | Remembering the last candidate best | Record scores immediately |
+| Leniency/severity | Score skew | Provide anchor examples |
 
-### interviewer guideperson
+### Interviewer Guidelines
 
 ```
 DO:
-- all afterreportto day question
-- answer during (after score)
-- STAR afterwithin questionas identify
-- (10 versusbasis)
+- Ask every candidate the same questions
+- Take notes during answers (score right after)
+- Probe for depth with STAR follow-up questions
+- Allow silence (wait 10 seconds)
 
 DON'T:
-- also question ("annual X when?")
-- itemspersonquality question (, , value)
-- interview during pass/fail grade
-- afterreport and comparison grade
+- Ask leading questions ("Of course you'd do X, right?")
+- Ask personal questions (family, religion, politics)
+- Mention pass/fail during the interview
+- Compare the candidate to other candidates
 ```
 
-## hiring pipeline beforeexchange value
+## Hiring Pipeline Conversion Benchmarks
 
-| stage | beforeexchange | calculation |
-|------|--------|------|
-| degreeKRW → from and | 20~30% | 100people → 25people |
-| from → 1gap interview | 40~60% | 25people → 12people |
-| 1gap → 2gap interview | 40~60% | 12people → 6people |
-| 2gap → final interview | 50~70% | 6people → 3people |
-| final → offer | 60~80% | 3people → 2people |
-| offer → number | 70~90% | 2people → 1.5people |
+| Stage | Conversion | Example |
+|-------|-----------|---------|
+| Application → resume pass | 20–30% | 100 → 25 |
+| Resume → round 1 | 40–60% | 25 → 12 |
+| Round 1 → round 2 | 40–60% | 12 → 6 |
+| Round 2 → final | 50–70% | 6 → 3 |
+| Final → offer | 60–80% | 3 → 2 |
+| Offer → acceptance | 70–90% | 2 → 1.5 |
 
-## quality checklist
+## Quality Checklist
 
-| item | standard |
-|------|------|
-| structure | question companybefore design, day applied |
-| STAR | all BEI question STAR structure |
-| scorecard | 4point , examplewhen |
-| degree | interviewer guide deployment |
-| afterwithin question | competency 2~3items preparation |
-| basisrecord | i.e.when basisrecord, 24time within |
+| Item | Standard |
+|------|---------|
+| Structure | Questions designed in advance, applied identically |
+| STAR | All BEI questions use STAR structure |
+| Scorecard | 4-point scale with anchor examples |
+| Bias prevention | Interviewer guide distributed |
+| Follow-up questions | 2–3 prepared per competency |
+| Records | Recorded immediately, submitted within 24 hours |

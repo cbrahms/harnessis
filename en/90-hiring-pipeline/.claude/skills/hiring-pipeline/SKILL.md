@@ -1,124 +1,124 @@
 ---
 name: hiring-pipeline
-description: "hiring process JDwriting, sourcing, screening, interview design, assessment, offerto agent team to Korean creation Full pipeline. 'hiring', 'talent hiring', 'JD writing', 'job description', 'hiringposting', 'interview question', 'interview design', 'hiring process', 'sourcing strategy', 'screening', 'offer', 'hiring pipeline', 'hiring', 'talent secure' etc. hiring before skill usage. However, actual hiring platform(ATS) annual, grade whensystem etc.record, hiring totalapprox.from legal capability report, reference execution is outside this skill's scope."
+description: "A full pipeline where an agent team collaborates to produce a hiring process — JD writing, sourcing, screening, interview design, evaluation, and offer — in one pass. Use this skill for all hiring work, such as 'hiring', 'talent acquisition', 'write a JD', 'job description', 'job posting', 'interview questions', 'interview design', 'hiring process', 'sourcing strategy', 'screening', 'offer letter', or 'hiring pipeline'. Note: integrating with actual recruiting platforms (ATS), registering in payroll systems, guaranteeing the legal validity of employment contracts, and conducting reference checks are outside this skill's scope."
 ---
 
-# Hiring Pipeline — hiring process Full pipeline
+# Hiring Pipeline — Full Hiring Process Pipeline
 
-hiring JDwriting→sourcing→screening→interview→assessment→offer An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce hiring's JD writing → sourcing → screening → interviews → evaluation → offer in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| jd-writer | `.claude/agents/jd-writer.md` | job description, hiringposting | jd-writer |
-| sourcing-specialist | `.claude/agents/sourcing-specialist.md` | channelstrategy, value | sourcing-specialist |
-| screening-expert | `.claude/agents/screening-expert.md` | fromassessment, task, screening | screening-expert |
-| interview-designer | `.claude/agents/interview-designer.md` | structureinterview, question, evaluation form | interview-designer |
-| offer-coordinator | `.claude/agents/offer-coordinator.md` | finalassessment, report, offer | offer-coordinator |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| jd-writer | `.claude/agents/jd-writer.md` | Job description, job posting | jd-writer |
+| sourcing-specialist | `.claude/agents/sourcing-specialist.md` | Channel strategy, outreach | sourcing-specialist |
+| screening-expert | `.claude/agents/screening-expert.md` | Resume review, assignments, screening | screening-expert |
+| interview-designer | `.claude/agents/interview-designer.md` | Structured interviews, questions, scorecards | interview-designer |
+| offer-coordinator | `.claude/agents/offer-coordinator.md` | Final evaluation, compensation, offer | offer-coordinator |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **degree**: hiringto do job, grade
- - ** information**: companypeople, team composition, document
- - **hiring condition**: , , grade scope
- - **grade**: hiring deadline, hiring personKRW
- - **existing material** (optional): existing JD, applicant current status
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. existing material `_workspace/` companyand applicable Phase 
+    - **Position**: Role and grade to hire for
+    - **Organization**: Company name, team composition, culture
+    - **Terms**: Employment type, work arrangement, salary range
+    - **Urgency**: Hiring deadline, number of hires
+    - **Existing material** (optional): Existing JD, applicant status
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing material is provided, copy it to `_workspace/` and adjust the corresponding Phase
 5. Determine the **execution mode** based on the scope of the request
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
 | 1 | JD writing | writer | None | `_workspace/01_job_description.md` |
-| 2 | sourcing strategy | sourcing | task 1 | `_workspace/02_sourcing_strategy.md` |
-| 3 | screening design | screening | task 1 | `_workspace/03_screening_framework.md` |
-| 4 | interview design | interview | task 1, 3 | `_workspace/04_interview_design.md` |
-| 5 | assessment·offer | offer | task 1, 2, 3, 4 | `_workspace/05_evaluation_offer.md` |
+| 2 | Sourcing strategy | sourcing | Task 1 | `_workspace/02_sourcing_strategy.md` |
+| 3 | Screening design | screening | Task 1 | `_workspace/03_screening_framework.md` |
+| 4 | Interview design | interview | Tasks 1, 3 | `_workspace/04_interview_design.md` |
+| 5 | Evaluation & offer | offer | Tasks 1, 2, 3, 4 | `_workspace/05_evaluation_offer.md` |
 
-task 2(sourcing) and 3(screening) ** execution**. task 1(JD) only dependency.
+Tasks 2 (sourcing) and 3 (screening) **run in parallel**. Both depend only on Task 1 (JD).
 
-**teamKRW between flow:**
-- writer complete → sourcingto target ·EVP, screeningto competency·assessmentstandard deliver
-- sourcing complete → offerto market report level deliver
-- screening complete → interviewto confirm needed competency deliver
-- interview complete → offerto evaluation form structure·hiring recommendation standard deliver
-- offer overall pipeline cross-verification, dayvalue findings when revision request (versus 2)
+**Inter-agent communication flow:**
+- writer done → sends target profile and EVP to sourcing, competencies and evaluation criteria to screening
+- sourcing done → sends market compensation levels to offer
+- screening done → sends competencies needing deeper probing to interview
+- interview done → sends scorecard structure and hiring recommendation criteria to offer
+- offer cross-validates the entire pipeline; on finding a mismatch, requests a revision (up to 2 rounds)
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` Verify all files in the directory
-2. offer consistency verify result reflected
+1. Verify all files in `_workspace/`
+2. Incorporate the offer coordinator's consistency validation results
 3. Report the final summary to the user
 
-## task scaleby mode
+## Scope-Based Modes
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "hiring process overall designplease do" | **Full pipeline** | 5people beforeKRW |
-| "JD only " | **JD mode** | writer |
-| "interview question create it" | **interview mode** | writer + interview |
-| " JD sourcing strategy " (existing JD) | **sourcing mode** | sourcing |
-| "hiring screening standard create it" | **screening mode** | writer + screening |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Design the whole hiring process" | **Full Pipeline** | All 5 agents |
+| "Just write the JD" | **JD Mode** | writer alone |
+| "Make interview questions" | **Interview Mode** | writer + interview |
+| "Build a sourcing strategy from this JD" (existing JD) | **Sourcing Mode** | sourcing alone |
+| "Create hiring screening criteria" | **Screening Mode** | writer + screening |
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 | Task-based | TaskCreate/TaskUpdate | Progress tracking, dependency management |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| job information insufficient | writer tablelevel JD template + guide provide |
-| grade information None | sourcing market value research, 3stage scope proposal |
-| web search failure | day degree based JD/sourcing strategy, "[market data un-reflected]" specify |
-| agent failure | Retry once -> proceed without that deliverable |
-| consistency dayvalue | offer revision request → re-task (versus 2) |
+| Error Type | Strategy |
+|-----------|----------|
+| Insufficient role information | writer provides a standard JD template + tailoring guide |
+| No salary information | sourcing researches market benchmarks and proposes a three-tier range |
+| Web search fails | JD/sourcing strategy from general knowledge, marked "[market data not reflected]" |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable |
+| Consistency mismatch | offer requests a revision → rework (up to 2 rounds) |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: "when developmentspecialist 1people hiring . salary 8~100M, KRW possible, Korean plan hiringand ."
-**expected result**:
-- JD: when competency 5items, capabilityqualityperson hiringposting, assessment standard
-- sourcing: LinkedIn Boolean , value template 3, channelby strategy
-- screening: test + whensystem design task, before screening 5document
-- interview: technical interview + document interview, STAR question 10items+
-- offer: market value versus report, offer, negotiation guide
+### Happy Path
+**Prompt**: "I want to hire one senior backend developer. Salary ₩80M–100M, remote work possible, and I want to hire within a month."
+**Expected result**:
+- JD: 5 senior backend competencies, an attractive job posting, evaluation criteria
+- Sourcing: LinkedIn Boolean queries, 3 outreach templates, strategy per channel
+- Screening: Coding test + system design assignment, 5-question phone screen
+- Interviews: Technical interview (live coding) + culture interview, 10+ STAR questions
+- Offer: Compensation vs. market benchmark, offer letter, negotiation guide
 
-### departmentminute request flow
-**Prompt**: " JD interview question only create it" + JD file
-**expected result**:
-- interview mode (writer + interview)
-- existing JD based competency after structure interview question design
-- writer competency standard plan only report
+### Partial Request Flow
+**Prompt**: "Just make interview questions from this JD" + JD file
+**Expected result**:
+- Interview Mode (writer + interview)
+- Competencies extracted from the existing JD, then structured interview questions designed
+- writer only reinforces the draft competency criteria
 
-### error flow
-**Prompt**: "hiring jobpersondegree "
-**expected result**:
-- writer work content/goal questionas job analysis whenwork
-- company job 3items value proposal
-- minimumKorean information plan JD writing after user confirm request
+### Error Flow
+**Prompt**: "I need to hire but I'm not sure what the role is"
+**Expected result**:
+- writer starts a job analysis by asking about the work and goals
+- Proposes benchmarking 3 similar roles
+- Writes a draft JD from minimal information and asks the user to confirm
 
-## agentby extension skill
+## Agent Extension Skills
 
-| extension skill | | target agent | role |
-|----------|------|-------------|------|
-| competency-model | `.claude/skills/competency-model/SKILL.md` | jd-writer, screening-expert | competency definition, level total, screening matrix |
-| interview-scorecard | `.claude/skills/interview-scorecard/SKILL.md` | interview-designer | structure interview, BEI question , degree |
+| Extension Skill | Path | Target Agent | Role |
+|----------------|------|-------------|------|
+| competency-model | `.claude/skills/competency-model/SKILL.md` | jd-writer, screening-expert | Competency definitions, level system, screening matrix |
+| interview-scorecard | `.claude/skills/interview-scorecard/SKILL.md` | interview-designer | Structured interviews, BEI question bank, bias prevention |
