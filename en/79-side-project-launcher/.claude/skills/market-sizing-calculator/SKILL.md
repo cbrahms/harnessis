@@ -1,151 +1,151 @@
 ---
 name: market-sizing-calculator
-description: "companyproject market scale estimationand revenue model verify market scale totalbasis. 'idea-validator' agent idea marketnature verifyto do when this skill's TAM/SAM/SOM framework, revenue model total, competition analysis matrix must be utilized. 'market scale estimation', 'revenue model verify', 'competition analysis' etc. However, tech stack MVP design is outside this skill's scope."
+description: "Market sizing calculator for estimating a side project's market size and validating its revenue model. The 'idea-validator' agent must use this skill's TAM/SAM/SOM framework, revenue model calculations, and competitive analysis matrix when validating an idea's market potential. Use for 'market size estimation', 'revenue model validation', 'competitive analysis', etc. Note: tech stack selection and MVP design are outside this skill's scope."
 ---
 
-# Market Sizing Calculator — market scale totalbasis
+# Market Sizing Calculator — Market Sizing Calculator
 
-companyproject market opportunity qualityas estimationand revenue possiblenature verify.
+Quantitatively estimates a side project's market opportunity and validates its revenue potential.
 
-## TAM/SAM/SOM framework
+## TAM/SAM/SOM Framework
 
-### and calculation
-
-```
-TAM (Total Addressable Market): overall market scale
- → applicable problem overall re- client × annualbetween expense 
-
-SAM (Serviceable Addressable Market): possible market
- → TAM × degree//platform constraint 
-
-SOM (Serviceable Obtainable Market): actual possible market
- → SAM × realistic market point (1person companyproject: 0.1-1%)
-```
-
-### Top-Down method
+### Definitions and Calculation
 
 ```
-examplewhen: developmentspecialist interview preparation web
+TAM (Total Addressable Market): Total market size
+  → All potential customers with the problem × annual willingness to spend
 
-TAM: before taxtotal developmentspecialist 2,700people × annual $50 expense 
- = $13.500M
+SAM (Serviceable Addressable Market): Reachable market
+  → TAM × region/language/platform constraint filters
 
-SAM: Korean user (Korean developmentspecialist approx. 50people) × $50
- = $2,500
-
-SOM: 1% market point possible (1person operations)
- = $25 only (approx. 3.300M KRW/year)
+SOM (Serviceable Obtainable Market): Realistically obtainable market
+  → SAM × realistic market share (solo side project: 0.1-1%)
 ```
 
-### Bottom-Up method
+### Top-Down Approach
 
 ```
-examplewhen: developmentspecialist interview preparation web
+Example: A web app for developer interview prep
 
-month beforeexchange expected:
- blog/SNS → documentspecialist: month 10,000people
- KRW beforeexchange: 10% = 1,000people
- beforeexchange: 5% = 50people
- month : 9,900KRW
+TAM: 27M software developers worldwide × $50/year willingness to spend
+   = $1.35B
 
-MRR = 50 × 9,900 = 495,000KRW
-ARR = 5940,000 KRW
+SAM: Korean-speaking users (about 500K developers in Korea) × $50
+   = $25M
 
-nature scenario (12months after):
- documentspecialist 3 → MRR 1500,000 KRW → ARR 1,8000,000 KRW
+SOM: 1% achievable market share (solo operation)
+   = $250K (about ₩330M/year)
 ```
 
-## revenue model typeby total
-
-### model (SaaS)
+### Bottom-Up Approach
 
 ```
-core indicator:
- MRR = user × month 
- ARR = MRR × 12
- LTV = ARPU / rate
- CAC = cost / specialist
+Example: A web app for developer interview prep
 
-casebeforenature standard:
- LTV/CAC > 3 
- rate < 5%/month 
- number duration < 12months
+Expected monthly paid conversions:
+  Blog/social → visitors: 10,000/month
+  Sign-up conversion: 10% = 1,000
+  Paid conversion: 5% = 50
+  Monthly subscription: ₩9,900
 
-examplewhen:
- 100people × 9,900KRW/month = MRR 990,000 KRW
- month 5% → pyeongbalanced numberpeople 20months
- LTV = 9,900 × 20 = 198,000KRW
- CAC 30,000KRW → LTV/CAC = 6.6 ✅
+MRR = 50 × ₩9,900 = ₩495,000
+ARR = ₩5.94M
+
+Growth scenario (after 12 months):
+  3× visitors → MRR ₩1.5M → ARR ₩18M
 ```
 
-### premium model (Freemium)
+## Calculations by Revenue Model
+
+### Subscription Model (SaaS)
 
 ```
-free user → beforeexchange: 2-5% (general)
-premium price: free versus feature differentiation
+Key metrics:
+  MRR = paying users × monthly subscription
+  ARR = MRR × 12
+  LTV = ARPU / churn rate
+  CAC = marketing spend / new paying subscribers
 
-examplewhen:
- free 10,000people → beforeexchange 3% = 300people
- month 19,900KRW → MRR 5970,000 KRW
+Health benchmarks:
+  LTV/CAC > 3 (good)
+  Churn < 5%/month (good)
+  Payback period < 12 months
+
+Example:
+  100 users × ₩9,900/month = MRR ₩990K
+  5% monthly churn → average lifetime 20 months
+  LTV = ₩9,900 × 20 = ₩198,000
+  Ad CAC ₩30,000 → LTV/CAC = 6.6 ✅
 ```
 
-### daynature 
+### Freemium Model
 
 ```
-expected = × beforeexchange
+Free user → paid conversion: 2-5% (typical)
+Premium pricing: differentiated features vs. free
 
-examplewhen (degree ):
- blog month document 10,000 × beforeexchange 1% = 100case
- price 29,000KRW → month 2900,000 KRW
+Example:
+  10,000 free → 3% paid conversion = 300
+  ₩19,900/month → MRR ₩5.97M
 ```
 
-## competition analysis matrix
-
-### positioning 
+### One-Time Purchase
 
 ```
-price
- High ┌─────────┐
- │ [competitionB] │ [?opportunity]
- │ │
- │ │
- Low │ [competitionA] │ 
- └─────────┘
- Low High
- feature/differentiation
+Expected sales = exposure × conversion rate
+
+Example (digital product):
+  10,000 blog visits/month × 1% purchase conversion = 100 sales
+  Price ₩29,000 → ₩2.9M/month
 ```
 
-### competition comparisontable
+## Competitive Analysis Matrix
+
+### Positioning Map
+
+```
+Price
+  High ┌─────────┐
+       │ [Comp B]│ [?Opportunity]
+       │         │
+       │         │
+  Low  │ [Comp A]│ [Us]
+       └─────────┘
+       Low      High
+         Features/differentiation
+```
+
+### Competitor Comparison Table
 
 ```markdown
-| item | | competitionA | competitionB | competitionC |
-|------|------|-------|-------|-------|
-| price | free/9.9k | free | $19/month | free |
-| core feature 1 | ✅ | ✅ | ✅ | ❌ |
-| core feature 2 | ✅ | ❌ | ✅ | ✅ |
-| differentiation feature | ✅ | ❌ | ❌ | ❌ |
-| Korean degreeKRW | ✅ | ❌ | ❌ | ✅ |
-| day | ✅ | ❌ | ✅ | ❌ |
+| Item | Us | Comp A | Comp B | Comp C |
+|------|----|--------|--------|--------|
+| Price | Free/₩9.9K | Free | $19/month | Free |
+| Core feature 1 | ✅ | ✅ | ✅ | ❌ |
+| Core feature 2 | ✅ | ❌ | ✅ | ✅ |
+| Differentiating feature | ✅ | ❌ | ❌ | ❌ |
+| Korean language support | ✅ | ❌ | ❌ | ✅ |
+| Mobile | ✅ | ❌ | ✅ | ❌ |
 ```
 
-## companyproject revenue actualcurrent possiblenature score
+## Side Project Revenue Feasibility Score
 
 ```
-actualcurrent possiblenature = (market_size × 0.2) + (differentiation × 0.25) + (executionpossible × 0.3) + (revenuemodel × 0.25)
+Feasibility = (market_size × 0.2) + (differentiation × 0.25) + (executability × 0.3) + (revenue_model × 0.25)
 
-market size: SOM > 100M: 5, 5+: 4, 1+: 3, less than: 2
-differentiation: reportquality: 5, : 4, report: 3, approx.: 2, None: 1
-execution possible: technical report+time minute: 5, learning needed: 3, : 1
-revenue model: verify: 5, company case: 4, actualquality: 3, actual: 2
+Market size: SOM > ₩100M: 5, ₩50M+: 4, ₩10M+: 3, below: 2
+Differentiation: unique: 5, strong: 4, moderate: 3, weak: 2, none: 1
+Executability: have the skills + enough time: 5, learning needed: 3, difficult: 1
+Revenue model: proven: 5, similar precedents: 4, experimental: 3, uncertain: 2
 
-etc.grade:
- 4.0+: 🟢 — number
- 3.0-3.9: 🟡 review — MVP verify
- 2.0-2.9: 🟠 re- — 
- 2.0 less than: 🔴 risk — idea re-
+Grades:
+  4.0+: 🟢 Promising — start right away
+  3.0-3.9: 🟡 Review — validate with an MVP
+  2.0-2.9: 🟠 Reconsider — consider pivoting
+  Below 2.0: 🔴 Risky — explore other ideas
 ```
 
-## reference
+## Notes
 
-- companyproject scale realistic figure usage
-- detailed market analysis: `references/market-analysis-guide.md` reference
+- Use realistic figures appropriate to side-project scale
+- Detailed market analysis: see `references/market-analysis-guide.md`

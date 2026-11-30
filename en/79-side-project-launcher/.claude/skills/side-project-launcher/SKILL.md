@@ -1,122 +1,122 @@
 ---
 name: side-project-launcher
-description: "companyproject basis A pipeline where an agent team collaborates for comprehensive planning. 'companyproject basis', 'company project idea', ' project', 'MVP ', ' reporting ', 'service launch', '1person development', 'indie hacking', 'week project', 'tech stack ', 'company ' etc. companyproject basis before skill usage. existing idea case also tech stack MVP design degreeKRW. However, actual code writing, specialistperson whenplan work, person/from versus is outside this skill's scope."
+description: "A pipeline where an agent team collaborates to comprehensively plan a side project. Use this skill for all side project planning, such as 'plan a side project', 'side project idea', 'toy project', 'I want to build an MVP', 'I want to try building an app', 'launch a service', 'solo development', 'indie hacking', 'weekend project', 'what tech stack should I use', or 'side hustle'. Also supports tech stack selection or MVP design when an idea already exists. Note: writing actual code, producing design mockups, and purchasing domains/servers on the user's behalf are outside this skill's scope."
 ---
 
-# Side Project Launcher — companyproject basis pipeline
+# Side Project Launcher — Side Project Planning Pipeline
 
-ideaverify→tech stack→MVP→developmentroadmap→launchchecklist An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce idea validation → tech stack selection → MVP spec → development roadmap → launch checklist in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| idea-validator | `.claude/agents/idea-validator.md` | market analysis, competition research, differentiation verify | idea-validator |
-| techstack-analyst | `.claude/agents/techstack-analyst.md` | tech stack comparison, recommendation, person design | techstack-analyst |
-| mvp-designer | `.claude/agents/mvp-designer.md` | core feature definition, , | mvp-designer |
-| roadmap-builder | `.claude/agents/roadmap-builder.md` | development schedule, launch strategy, checklist | roadmap-builder |
-| launch-reviewer | `.claude/agents/launch-reviewer.md` | cross-verification, execution possiblenature confirm | launch-reviewer |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| idea-validator | `.claude/agents/idea-validator.md` | Market analysis, competitor research, differentiation validation | idea-validator |
+| techstack-analyst | `.claude/agents/techstack-analyst.md` | Tech stack comparison, recommendation, infrastructure design | techstack-analyst |
+| mvp-designer | `.claude/agents/mvp-designer.md` | Core feature definition, wireframes, spec | mvp-designer |
+| roadmap-builder | `.claude/agents/roadmap-builder.md` | Development schedule, launch strategy, checklist | roadmap-builder |
+| launch-reviewer | `.claude/agents/launch-reviewer.md` | Cross-validation, feasibility check | launch-reviewer |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **idea**: , problem
- - **development competency** (optional): usage possibleKorean technical, development level
- - ** time** (optional): week deploy possible time
- - **budget** (optional): month operations cost Korean
- - **existing file** (optional): basisfrom, etc.
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. If existing files are provided, copy them to `_workspace/`and skip the corresponding Phase
+    - **Idea**: What they want to build, the problem it solves
+    - **Development skills** (optional): Technologies they can use, experience level
+    - **Available time** (optional): Hours per week they can commit
+    - **Budget** (optional): Monthly operating cost limit
+    - **Existing files** (optional): Plans, wireframes, etc.
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing files are provided, copy them to `_workspace/` and skip the corresponding Phase
 5. Determine the **execution mode** based on the scope of the request
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
-| 1 | idea verify | validator | None | `_workspace/01_idea_validation.md` |
-| 2 | tech stack | techstack | task 1 | `_workspace/02_techstack_recommendation.md` |
-| 3 | MVP design | designer | task 1, 2 | `_workspace/03_mvp_spec.md` |
-| 4 | roadmap·launch | roadmap | task 2, 3 | `_workspace/04_roadmap_launch.md` |
-| 5 | launch review | reviewer | task 1~4 | `_workspace/05_review_report.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Idea validation | validator | None | `_workspace/01_idea_validation.md` |
+| 2 | Tech stack selection | techstack | Task 1 | `_workspace/02_techstack_recommendation.md` |
+| 3 | MVP design | designer | Tasks 1, 2 | `_workspace/03_mvp_spec.md` |
+| 4 | Roadmap & launch | roadmap | Tasks 2, 3 | `_workspace/04_roadmap_launch.md` |
+| 5 | Launch review | reviewer | Tasks 1–4 | `_workspace/05_review_report.md` |
 
-**teamKRW between flow:**
-- validator complete → techstackto project type·difficulty, designerto UVP·differentiation point, roadmapto market deliver
-- techstack complete → designerto technical constraint·implementation difficulty, roadmapto learning time·technical risk deliver
-- designer complete → roadmapto featureby time·priority deliver
-- reviewer all deliverable cross-verification. 🔴 required revision findings when Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds)
+**Inter-agent communication flow:**
+- validator done → sends project type and difficulty to techstack, UVP and differentiation points to designer, market timing to roadmap
+- techstack done → sends technical constraints and implementation difficulty to designer, learning time and technical risks to roadmap
+- designer done → sends per-feature time estimates and priorities to roadmap
+- reviewer cross-validates all deliverables. On finding a 🔴 Must Fix: request a revision from the relevant agent → rework → re-verify (up to 2 rounds)
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` Verify all files in the directory
-2. review reportConfirm that all critical revisions from the review report have been addressed
+1. Verify all files in `_workspace/`
+2. Confirm that every 🔴 Must Fix in the review report has been addressed
 3. Report the final summary to the user
 
-## task scaleby mode
+## Scope-Based Modes
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "companyproject overall basis" | **Full pipeline** | 5people beforeKRW |
-| " idea verifyplease do" | **verify mode** | validator + reviewer |
-| "tech stack recommendationplease do" (idea ) | **technical mode** | validator + techstack + reviewer |
-| "MVP " (technical decision) | **MVP mode** | designer + roadmap + reviewer |
-| "launch checklist create it" | **launch mode** | roadmap + reviewer |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Plan my whole side project" | **Full Pipeline** | All 5 agents |
+| "Validate this idea" | **Validation Mode** | validator + reviewer |
+| "Recommend a tech stack" (idea exists) | **Tech Mode** | validator + techstack + reviewer |
+| "Write the MVP spec" (tech decided) | **MVP Mode** | designer + roadmap + reviewer |
+| "Make a launch checklist" | **Launch Mode** | roadmap + reviewer |
 
-**existing file utilization**: user basisfrom, tech stack decision etc. provide applicable stage case.
+**Using existing files**: If the user provides plans, tech stack decisions, etc., skip the corresponding stages.
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 | Task-based | TaskCreate/TaskUpdate | Progress tracking, dependency management |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| idea un-present | trend based idea 3items proposal after optional also |
-| development None | code/code recommendation, learning roadmap included |
-| web search failure | general market degreeas analysis, "data limitation" specify |
-| agent failure | Retry once -> proceed without that deliverable, note the gap in the review report |
-| reviewfrom 🔴 findings | Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds) |
+| Error Type | Strategy |
+|-----------|----------|
+| No idea provided | Propose 3 trend-based ideas and prompt the user to choose |
+| No development experience | Recommend no-code/low-code first, including a learning roadmap |
+| Web search fails | Analyze from general market knowledge, marked "data limited" |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable and note the gap in the review report |
+| 🔴 found in review | Request a revision from the relevant agent → rework → re-verify (up to 2 rounds) |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: "developmentspecialist interview preparation week web companyproject . React week developmentto do ."
-**expected result**:
-- verify: interview preparation market analysis, existing service(LeetCode, ) versus differentiation
-- technical: React + Supabase + Vercel recommendation, free utilization
-- MVP: core feature 3~5items, , data model
-- roadmap: 4week sprint, Product Hunt launch strategy
-- review: overall consistency verify, risk matrix
+### Happy Path
+**Prompt**: "I want to build a web app that helps developers prepare for interviews as a side project. I know React and will develop on weekends."
+**Expected result**:
+- Validation: Interview-prep market analysis, differentiation vs. existing services (LeetCode, Programmers)
+- Tech: React + Supabase + Vercel recommended, using free tiers
+- MVP: 3–5 core features, text wireframes, data model
+- Roadmap: 4-week sprint, Product Hunt launch strategy
+- Review: Full consistency verification, risk matrix
 
-### existing file utilization flow
-**Prompt**: "un- idea verify tech stack also . MVP only " + basisfrom department
-**expected result**:
-- MVP mode: designer + roadmap + reviewer deploy
-- validator, techstack case
+### Existing File Flow
+**Prompt**: "I've already validated the idea and chosen the tech stack. Just write the MVP spec" + attached plan
+**Expected result**:
+- MVP Mode: designer + roadmap + reviewer deployed
+- validator and techstack skipped
 
-### error flow
-**Prompt**: " reporting idea "
-**expected result**:
-- validator user company question or trend based idea 3items proposal
-- optional after Full pipeline progress
-- review report "idea stage" specify
+### Error Flow
+**Prompt**: "I want to build something but I have no ideas"
+**Expected result**:
+- validator asks about the user's interests or proposes 3 trend-based ideas
+- After the user chooses, the full pipeline runs
+- Review report notes "idea exploration stage"
 
-## agentby extension skill
+## Agent Extension Skills
 
-| agent | extension skill | also |
-|---------|----------|------|
-| idea-validator | `market-sizing-calculator` | TAM/SAM/SOM calculation, revenue model verify |
-| techstack-analyst | `techstack-decision-matrix` | tech stack comparison matrix, person cost total |
+| Agent | Extension Skill | Purpose |
+|-------|----------------|---------|
+| idea-validator | `market-sizing-calculator` | TAM/SAM/SOM calculation, revenue model validation |
+| techstack-analyst | `techstack-decision-matrix` | Tech stack comparison matrix, infrastructure cost calculation |

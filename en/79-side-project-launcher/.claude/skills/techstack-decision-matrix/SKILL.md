@@ -1,157 +1,157 @@
 ---
 name: techstack-decision-matrix
-description: "companyproject tech stack systematicas comparison· decision-making matrix. 'techstack-analyst' agent tech stack comparisonand recommendationto do when this skill's assessment standard, cost total, pattern must be utilized. 'tech stack comparison', 'person cost total', ' ' etc. However, market analysis MVP design is outside this skill's scope."
+description: "Decision matrix for systematically comparing and selecting a side project's tech stack. The 'techstack-analyst' agent must use this skill's evaluation criteria, cost calculations, and stack combination patterns when comparing and recommending tech stacks. Use for 'tech stack comparison', 'infrastructure cost calculation', 'stack selection', etc. Note: market analysis and MVP design are outside this skill's scope."
 ---
 
-# TechStack Decision Matrix — tech stack decision-making matrix
+# TechStack Decision Matrix — Tech Stack Decision Matrix
 
-companyproject optimizationdone tech stack comparison, cost calculation, recommendation .
+Tech stack comparisons, cost estimates, and recommended combinations optimized for side projects.
 
-## assessment standard framework (5)
-
-```
-1. learning (Learning Curve): time
-2. development within also (Development Speed): MVPto time
-3. operations cost (Operating Cost): month person cost
-4. extensionnature (Scalability): user increase when response nature
-5. total (Ecosystem): library, , hiring market
-```
-
-## comparison
-
-| framework | learning | within also | total | quality | notes |
-|-----------|------|------|--------|------|------|
-| Next.js | 3/5 | 5/5 | 5/5 | web, SaaS | SSR+API integration |
-| React (Vite) | 3/5 | 4/5 | 5/5 | SPA, dashboard | annualnature |
-| Vue.js | 4/5 | 4/5 | 4/5 | during project | learning |
-| Svelte | 4/5 | 4/5 | 3/5 | nature duringwhen | size minimum |
-| Astro | 4/5 | 5/5 | 3/5 | content/blog | quality company |
-| Flutter Web | 3/5 | 3/5 | 3/5 | platform | day |
-
-## comparison
-
-| framework | learning | within also | nature | quality | notes |
-|-----------|------|------|------|------|------|
-| Next.js API | 4/5 | 5/5 | 3/5 | Full, BFF | integration |
-| FastAPI (Python) | 4/5 | 4/5 | 4/5 | API, AI/ML | type |
-| Express (Node) | 4/5 | 4/5 | 3/5 | API | annualnature |
-| Django | 3/5 | 4/5 | 4/5 | managementspecialist needed when | included |
-| Spring Boot | 2/5 | 3/5 | 5/5 | versusscale whensystem | investment week |
-| Go (Fiber) | 3/5 | 3/5 | 5/5 | nature API | whennature strength |
-
-## data comparison
-
-| DB | type | free | quality | notes |
-|----|------|----------|------|------|
-| Supabase (PostgreSQL) | SQL | 500MB, 50K MAU | CRUD , authentication included | Firebase versusplan |
-| PlanetScale (MySQL) | SQL | 1GB, 1B reads | extensionnature needed when | feature |
-| Firebase Firestore | NoSQL | 1GB, 50K reads/day | actualtime, day | total |
-| MongoDB Atlas | NoSQL | 512MB | annualKorean | JSON |
-| Turso (SQLite) | SQL | 9GB, 500 DB | degree, whenwork | from |
-| Neon (PostgreSQL) | SQL | 3GB | Next.js | from PG |
-
-## person·deployment cost comparison
-
-### free utilization 
+## Evaluation Framework (5 Axes)
 
 ```
-$0/month :
- : Vercel Free (100GB versus)
- DB: Supabase Free (500MB)
- authentication: Supabase Auth (50K MAU)
- storydegree: Supabase Storage (1GB)
- person: fromperson (*.vercel.app)
- email: Resend Free (100/day)
-
-quality: MVP verify, initial user 100people or less
+1. Learning Curve: Time needed to learn something new
+2. Development Speed: Time to reach an MVP
+3. Operating Cost: Monthly infrastructure cost
+4. Scalability: Ease of handling user growth
+5. Ecosystem: Libraries, community, job market
 ```
 
-### cost ($10-30/month)
+## Frontend Comparison
+
+| Framework | Learning | Speed | Ecosystem | Best For | Notes |
+|-----------|----------|-------|-----------|----------|-------|
+| Next.js | 3/5 | 5/5 | 5/5 | Web apps, SaaS | SSR + API integrated |
+| React (Vite) | 3/5 | 4/5 | 5/5 | SPAs, dashboards | Most flexible |
+| Vue.js | 4/5 | 4/5 | 4/5 | Small-to-medium projects | Easy to learn |
+| Svelte | 4/5 | 4/5 | 3/5 | Performance-focused | Smallest bundles |
+| Astro | 4/5 | 5/5 | 3/5 | Content/blogs | Static sites |
+| Flutter Web | 3/5 | 3/5 | 3/5 | Cross-platform | Doubles as mobile |
+
+## Backend Comparison
+
+| Framework | Learning | Speed | Performance | Best For | Notes |
+|-----------|----------|-------|-------------|----------|-------|
+| Next.js API | 4/5 | 5/5 | 3/5 | Full-stack, BFF | Integrated with frontend |
+| FastAPI (Python) | 4/5 | 4/5 | 4/5 | APIs, AI/ML | Type hints |
+| Express (Node) | 4/5 | 4/5 | 3/5 | General-purpose APIs | Flexible |
+| Django | 3/5 | 4/5 | 4/5 | When an admin is needed | Batteries included |
+| Spring Boot | 2/5 | 3/5 | 5/5 | Large-scale systems | Beware of over-investment |
+| Go (Fiber) | 3/5 | 3/5 | 5/5 | High-performance APIs | Strong concurrency |
+
+## Database Comparison
+
+| DB | Type | Free Tier | Best For | Notes |
+|----|------|-----------|----------|-------|
+| Supabase (PostgreSQL) | SQL | 500MB, 50K MAU | CRUD apps, auth included | Firebase alternative |
+| PlanetScale (MySQL) | SQL | 1GB, 1B reads | When scalability is needed | Branching feature |
+| Firebase Firestore | NoSQL | 1GB, 50K reads/day | Real-time, mobile | Google ecosystem |
+| MongoDB Atlas | NoSQL | 512MB | Flexible schemas | JSON-native |
+| Turso (SQLite) | SQL | 9GB, 500 DBs | Edge, quick start | Serverless |
+| Neon (PostgreSQL) | SQL | 3GB | Pairs well with Next.js | Serverless Postgres |
+
+## Infrastructure & Deployment Cost Comparison
+
+### Free-Tier Stack
 
 ```
-: Vercel Pro ($20/month) or Railway ($5~)
+$0/month stack:
+  Hosting: Vercel Free (100GB bandwidth)
+  DB: Supabase Free (500MB)
+  Auth: Supabase Auth (50K MAU)
+  Storage: Supabase Storage (1GB)
+  Domain: Subdomain (*.vercel.app)
+  Email: Resend Free (100/day)
+
+Best for: MVP validation, up to ~100 early users
+```
+
+### Low-Cost Stack ($10-30/month)
+
+```
+Hosting: Vercel Pro ($20/month) or Railway ($5+)
 DB: Supabase Pro ($25/month) or PlanetScale Scaler ($29/month)
-person: annual $12-15
-email: Resend ($20/month)
-monitoring: Sentry Free
+Domain: $12-15/year
+Email: Resend ($20/month)
+Monitoring: Sentry Free
 
-total: $25-50/month (approx. 3-70,000 KRW)
-quality: user 100-1,000people
+Total: $25-50/month (about ₩30K–70K)
+Best for: 100–1,000 paying users
 ```
 
-### ROI total
+### Stack ROI Calculation
 
 ```
-minutebasispoint = month operations / (ARPU × beforeexchange × MAU)
+Break-even = monthly operating cost / (ARPU × paid conversion rate × MAU)
 
-examplewhen:
- month operations: 50,000 KRW
- : 9,900KRW/month
- beforeexchange: 3%
- needed MAU: 5 only / (9,900 × 0.03) = 168people
+Example:
+  Monthly operating cost: ₩50K
+  Subscription: ₩9,900/month
+  Paid conversion: 3%
+  Required MAU: ₩50K / (₩9,900 × 0.03) = 168
 
-168people nature user needed
+168 active users are needed
 ```
 
-## recommendation 
+## Recommended Stack Combinations
 
-### web SaaS (1person developmentspecialist)
-
-```
-✅ recommendation: Next.js + Supabase + Vercel + Tailwind CSS
- - Full integration
- - free whenwork → day
- - authentication·DB·storydegree personKRW
- - learning report, nature 
-```
-
-### day 
+### Web SaaS (solo developer)
 
 ```
-✅ recommendation: Flutter + Firebase + Google Play/App Store
- - iOS + Android when
- - actualtime DB, when within
- - free whenwork → day
-
-versusplan: React Native + Expo + Supabase
+✅ Recommended: Next.js + Supabase + Vercel + Tailwind CSS
+  - Full-stack integration
+  - Start free → scale on paid tiers
+  - Auth, DB, and storage all-in-one
+  - Moderate learning curve, top productivity
 ```
 
-### AI/ML 
+### Mobile App
 
 ```
-✅ recommendation: Next.js + FastAPI + OpenAI API + Vercel + Railway
- - : Next.js (Vercel)
- - AI : FastAPI (Railway)
- - LLM: OpenAI/Anthropic API
- - DB: Supabase ( search pgvector)
+✅ Recommended: Flutter + Firebase + Google Play/App Store
+  - iOS + Android at once
+  - Real-time DB and push notifications built in
+  - Start free → scale on paid tiers
+
+Alternative: React Native + Expo + Supabase
 ```
 
-### content/blog
+### AI/ML Product
 
 ```
-✅ recommendation: Astro + Markdown + Vercel + free CMS
- - when quality creation (, cost)
- - SEO optimization within
- - $0/month operations possible
+✅ Recommended: Next.js + FastAPI + OpenAI API + Vercel + Railway
+  - Frontend: Next.js (Vercel)
+  - AI backend: FastAPI (Railway)
+  - LLM: OpenAI/Anthropic API
+  - DB: Supabase (vector search via pgvector)
 ```
 
-## decision-making matrix capability 
+### Content/Blog
+
+```
+✅ Recommended: Astro + Markdown + Vercel + free CMS
+  - Static generation at build time (fast, low cost)
+  - Built-in SEO optimization
+  - Can run at $0/month
+```
+
+## Decision Matrix Output Format
 
 ```markdown
-## tech stack comparison matrix
+## Tech Stack Comparison Matrix
 
-| standard (duringvalue) | option A | option B | option C |
-|-------------|--------|--------|--------|
-| learning (20%) | 4/5 | 3/5 | 5/5 |
-| developmentwithin also (30%) | 5/5 | 4/5 | 3/5 |
-| operationscost (20%) | 5/5 | 3/5 | 4/5 |
-| extensionnature (15%) | 4/5 | 5/5 | 3/5 |
-| total (15%) | 5/5 | 5/5 | 3/5 |
-| **during total** | **4.6** | **3.9** | **3.7** |
-| **recommendation** | ✅ 1 | 2 | 3 |
+| Criterion (weight) | Option A | Option B | Option C |
+|-------------------|----------|----------|----------|
+| Learning curve (20%) | 4/5 | 3/5 | 5/5 |
+| Development speed (30%) | 5/5 | 4/5 | 3/5 |
+| Operating cost (20%) | 5/5 | 3/5 | 4/5 |
+| Scalability (15%) | 4/5 | 5/5 | 3/5 |
+| Ecosystem (15%) | 5/5 | 5/5 | 3/5 |
+| **Weighted total** | **4.6** | **3.9** | **3.7** |
+| **Recommendation** | ✅ 1st | 2nd | 3rd |
 ```
 
-## reference
+## Notes
 
-- 2024-2025 market standard, price·free possible
-- detailed guide: `references/techstack-details.md` reference
+- Based on the 2024–2025 market; prices and free tiers may change
+- Detailed stack guide: see `references/techstack-details.md`
