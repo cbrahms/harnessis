@@ -1,130 +1,130 @@
 ---
 name: report-generator
-description: "work report agent team to datacollection→analysis→visualization→→summaryto Korean creation Full pipeline. 'work report create it', 'monthbetween report writing', 'minutebasis results reporting', 'project report', 'marketanalysis report', ' report', 'KPI report', 'data analysis report', 'results summary reporting' etc. work report writing before skill usage. existing data analysis result case also visualization, , summary degreeKRW. However, actualtime BI dashboard building, data directly annual, ERP whensystem integration is outside this skill's scope."
+description: "A full pipeline where an agent team collaborates to produce a business report from data collection → analysis → visualization → writing → summary in one pass. Use this skill for all business report writing, such as 'create a business report', 'write a monthly report', 'quarterly results report', 'project report', 'market analysis report', 'management report', 'KPI report', 'data analysis report', or 'results summary'. Also supports visualization, writing, and summarization when existing data or analysis results are available. Note: building real-time BI dashboards, direct database integration, and ERP system integration are outside this skill's scope."
 ---
 
-# Report Generator — work report Full pipeline
+# Report Generator — Full Business Report Pipeline
 
-work report datacollection→analysis→visualization→→summary An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce a business report's data collection → analysis → visualization → writing → summary in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| data-collector | `.claude/agents/data-collector.md` | data , figure , refinement | data-collector |
-| analyst | `.claude/agents/analyst.md` | statistics analysis, trend, insight derive | analyst |
-| visualizer | `.claude/agents/visualizer.md` | chart, , diagram peopletax | visualizer |
-| report-writer | `.claude/agents/report-writer.md` | report structure and | report-writer |
-| executive-summarizer | `.claude/agents/executive-summarizer.md` | management summary, cross-verification | executive-summarizer |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| data-collector | `.claude/agents/data-collector.md` | Data source discovery, figure extraction, cleaning | data-collector |
+| analyst | `.claude/agents/analyst.md` | Statistical analysis, trends, insights | analyst |
+| visualizer | `.claude/agents/visualizer.md` | Chart, table, and diagram specs | visualizer |
+| report-writer | `.claude/agents/report-writer.md` | Report structuring and writing | report-writer |
+| executive-summarizer | `.claude/agents/executive-summarizer.md` | Executive summary, cross-validation | executive-summarizer |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **report week**: regarding reportperson
- - **reporting type**: basis(monthbetween/minutebasis/annualbetween) / project / analysis
- - **reporting target**: management / team / actualspecialist / external
- - **duration**: reporting target duration
- - **existing material** (optional): user provideKorean data, analysis result, before report
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. If existing files are provided, copy them to `_workspace/`and skip the corresponding Phase
-5. Determine the **execution mode** based on the scope of the request ( "task scaleby mode" reference)
+    - **Report topic**: What the report is about
+    - **Report type**: Periodic (monthly/quarterly/annual) / project / analytical
+    - **Audience**: Executives / team leads / practitioners / external
+    - **Period**: The period the report covers
+    - **Existing material** (optional): User-provided data, analysis results, previous reports
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing files are provided, copy them to `_workspace/` and skip the corresponding Phase
+5. Determine the **execution mode** based on the scope of the request (see "Scope-Based Modes" below)
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
-| 1 | data collection | collector | None | `_workspace/01_data_collection.md` |
-| 2 | data analysis | analyst | task 1 | `_workspace/02_analysis_report.md` |
-| 3a | visualization peopletax | visualizer | task 2 | `_workspace/03_visualization_spec.md` |
-| 3b | report | writer | task 2 | `_workspace/04_full_report.md` |
-| 4 | summary and verify | summarizer | task 3a, 3b | `_workspace/05_executive_summary.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Data collection | collector | None | `_workspace/01_data_collection.md` |
+| 2 | Data analysis | analyst | Task 1 | `_workspace/02_analysis_report.md` |
+| 3a | Visualization spec | visualizer | Task 2 | `_workspace/03_visualization_spec.md` |
+| 3b | Report writing | writer | Task 2 | `_workspace/04_full_report.md` |
+| 4 | Summary and validation | summarizer | Tasks 3a, 3b | `_workspace/05_executive_summary.md` |
 
-task 3a(visualization) and 3b ** execution**. task 2(analysis) only dependency.
+Tasks 3a (visualization) and 3b (writing) **run in parallel**. Both depend only on Task 2 (analysis).
 
-**teamKRW between flow:**
-- collector complete → analystto data+quality deliver, visualizerto data deliver
-- analyst complete → visualizerto visualization proposal deliver, writerto insight+ beforeitems proposal deliver
-- visualizer complete → writerto visualization peopletax+ position deliver
-- writer complete → summarizerto report specialist deliver
-- summarizer all deliverable cross-verification. 🔴 required revision findings when Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds)
+**Inter-agent communication flow:**
+- collector done → sends dataset + quality notes to analyst, quantitative data highlights to visualizer
+- analyst done → sends visualization suggestions to visualizer, insights + suggested logical flow to writer
+- visualizer done → sends visualization spec + placements to writer
+- writer done → sends the full report to summarizer
+- summarizer cross-validates all deliverables. On finding a 🔴 Must Fix: request a revision from the relevant agent → rework → re-verify (up to 2 rounds)
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` Verify all files in the directory
-2. verify reportConfirm that all critical revisions from the review report have been addressed
+1. Verify all files in `_workspace/`
+2. Confirm that every 🔴 Must Fix in the validation report has been addressed
 3. Report the final summary to the user:
- - data collection — `01_data_collection.md`
- - analysis report — `02_analysis_report.md`
- - visualization peopletax — `03_visualization_spec.md`
- - final report — `04_full_report.md`
- - management summary — `05_executive_summary.md`
+    - Data collection — `01_data_collection.md`
+    - Analysis report — `02_analysis_report.md`
+    - Visualization spec — `03_visualization_spec.md`
+    - Final report — `04_full_report.md`
+    - Executive summary — `05_executive_summary.md`
 
-## task scaleby mode
+## Scope-Based Modes
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "work report create it", "Full report" | **Full pipeline** | 5people beforeKRW |
-| " data analysis report " (data provide) | **analysis mode** | analyst + visualizer + writer + summarizer |
-| " report summaryplease do" (report provide) | **summary mode** | summarizer |
-| "visualization only please do" (analysis result provide) | **visualization mode** | visualizer + summarizer |
-| " report reviewplease do" | **review mode** | summarizer |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Create a business report", "full report" | **Full Pipeline** | All 5 agents |
+| "Write an analysis report from this data" (data provided) | **Analysis Mode** | analyst + visualizer + writer + summarizer |
+| "Summarize this report" (report provided) | **Summary Mode** | summarizer alone |
+| "Just visualize this" (analysis provided) | **Visualization Mode** | visualizer + summarizer |
+| "Review this report" | **Review Mode** | summarizer alone |
 
-**existing file utilization**: user data, analysis result etc. existing file provide applicable stage case.
+**Using existing files**: If the user provides existing files such as data or analysis results, skip the corresponding stages.
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| web search failure | collection user provide material basedas task, "external data un-secure" specify |
-| data insufficient | report data scope within analysis perform, addition secure possible item specify |
-| agent failure | Retry once -> proceed without that deliverable, verify report specify |
-| verifyfrom 🔴 findings | Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds) |
-| reporting target people | management reporting (PREP structure) basicas applied |
+| Error Type | Strategy |
+|-----------|----------|
+| Web search fails | Collector works from user-provided material, noting "external data not secured" |
+| Insufficient data | Analyze within available data and state which items could be added |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable and note the gap in the validation report |
+| 🔴 found in validation | Request a revision from the relevant agent → rework → re-verify (up to 2 rounds) |
+| Audience unclear | Apply the executive report format (PREP structure) by default |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: "2024year 4minutebasis sales performance report create it. reporting target management."
-**expected result**:
-- data collection: sales related items data, trend collection
-- analysis: beforeyear basis versus, minutebasisby , total pyeongbalanced comparison
-- visualization: sales chart, by proportion KRW chart, KPI 
-- report: PREP structure, management tone, 3items or more
-- summary: 1degree management summary + consistency matrix beforeitem confirm
+### Happy Path
+**Prompt**: "Create a Q4 2024 revenue results report. The audience is executives."
+**Expected result**:
+- Data collection: Revenue-related public data and industry trends collected
+- Analysis: Year-over-year comparison, quarterly trend, comparison with industry average
+- Visualization: Revenue trend line chart, product mix pie chart, KPI table
+- Report: PREP structure, executive tone, 3+ action items
+- Summary: One-page executive summary + all consistency matrix items confirmed
 
-### existing data utilization flow
-**Prompt**: " CSV data analysis report create it" + data file provide
-**expected result**:
-- data collection stage case
-- providedone data `_workspace/01_data_collection.md` organization
-- analyst + visualizer + writer + summarizer deploy
+### Existing Data Flow
+**Prompt**: "Make an analysis report from this CSV data" + data file provided
+**Expected result**:
+- Data collection stage skipped
+- Provided data organized into `_workspace/01_data_collection.md`
+- analyst + visualizer + writer + summarizer deployed
 
-### error flow
-**Prompt**: "market report create it, material "
-**expected result**:
-- collection web searchas items data secure when
-- search failure when general market degree basedas task
-- verify report "data limitation — web search based estimationvalue utilization" specify
+### Error Flow
+**Prompt**: "Make a market trends report — I don't have any material"
+**Expected result**:
+- Collector tries to secure public data via web search
+- If search fails, works from general market knowledge
+- Validation report notes "Data limited — web-search-based estimates used"
 
-## agentby extension skill
+## Agent Extension Skills
 
-| extension skill | | target agent | role |
-|----------|------|-------------|------|
-| data-visualization-guide | `.claude/skills/data-visualization-guide/SKILL.md` | visualizer | chart optional framework, visualization principle, rule |
-| kpi-dashboard-patterns | `.claude/skills/kpi-dashboard-patterns/SKILL.md` | analyst, executive-summarizer | KPI definition, dashboard , minute/trend analysis |
+| Extension Skill | Path | Target Agent | Role |
+|----------------|------|-------------|------|
+| data-visualization-guide | `.claude/skills/data-visualization-guide/SKILL.md` | visualizer | Chart selection framework, visualization principles, color rules |
+| kpi-dashboard-patterns | `.claude/skills/kpi-dashboard-patterns/SKILL.md` | analyst, executive-summarizer | KPI definition, dashboard layout, variance/trend analysis |

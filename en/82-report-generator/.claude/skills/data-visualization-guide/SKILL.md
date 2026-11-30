@@ -1,126 +1,126 @@
 ---
 name: data-visualization-guide
-description: "data visualization guide. visualizer agent chart·graph designto do when reference visualization principle and chart optional framework. 'chart optional', 'visualization guide' request when usage. However, actual BI tool work dashboard building scope outside."
+description: "Data visualization guide. Visualization principles and a chart selection framework that the visualizer agent references when designing charts and graphs. Use for requests such as 'chart selection' or 'visualization guide'. Note: operating actual BI tools and building dashboards are out of scope."
 ---
 
-# Data Visualization Guide — data visualization guide
+# Data Visualization Guide — Data Visualization Guide
 
-visualizer agent chart design quality visualization principle and pattern.
+Visualization principles and patterns that raise the quality of the visualizer agent's chart designs.
 
-## chart optional framework
+## Chart Selection Framework
 
-### data purposeby chart mapping
+### Charts by Data Purpose
 
-| purpose | recommendation chart | data condition |
-|------|----------|-----------|
-| comparison (item between) | versuschart, | week 2~15items |
-| comparison (whentotal) | , chart | time required |
-| composition/ratio | , quality versus, | total=100% |
-| minute | , , point also | annualwithin figure |
-| total | point, chart, | number 2~3items |
-| flow/process | , | stageby figure |
-| degree | , | position data |
+| Purpose | Recommended Charts | Data Conditions |
+|---------|-------------------|-----------------|
+| Comparison (across items) | Bar chart, heatmap | 2–15 categories |
+| Comparison (over time) | Line, area chart | Time axis required |
+| Composition/proportion | Donut, stacked bar, treemap | Sums to 100% |
+| Distribution | Histogram, box plot, scatter plot | Continuous values |
+| Relationship | Scatter plot, bubble chart, heatmap | 2–3 variables |
+| Flow/process | Sankey, waterfall | Values per stage |
+| Geography | Choropleth, bubble map | Location data |
 
-### chart optional decision-making 
+### Chart Selection Decision Tree
 
 ```
-Q1: data number itemsperson?
-├── 1items → minute confirm? → /
-├── 2items → time ? → /
-│ week? → versuschart
-│ annualwithin? → point
-└── 3items+ → chart//pyeongtable
+Q1: How many data variables are there?
+├── 1 → Checking distribution? → Histogram/box plot
+├── 2 → Time axis?   → Line/area
+│       Categorical? → Bar chart
+│       Continuous?  → Scatter plot
+└── 3+ → Bubble chart/heatmap/parallel coordinates
 ```
 
-## Mermaid based chart peopletax pattern
+## Mermaid-Based Chart Spec Patterns
 
-### versuschart (Bar Chart)
+### Bar Chart
 
 ```mermaid
 xychart-beta
- title "monthby sales "
- x-axis ["1month", "2month", "3month", "4month", "5month", "6month"]
- y-axis "sales(00M KRW)" 0 --> 50
- bar [15, 22, 28, 35, 30, 45]
+    title "Monthly Revenue Trend"
+    x-axis ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+    y-axis "Revenue (₩100M)" 0 --> 50
+    bar [15, 22, 28, 35, 30, 45]
 ```
 
-### / chart peopletax template
+### Pie/Donut Chart Spec Template
 
 ```mermaid
-pie title departmentfromby budget allocation
- "development" : 40
- "" : 25
- "operations" : 20
- "personcompany" : 15
+pie title Budget Allocation by Department
+    "Engineering" : 40
+    "Marketing" : 25
+    "Operations" : 20
+    "HR" : 15
 ```
 
-## visualization principle
+## Visualization Principles
 
-### Edward Tufte principle applied
+### Applying Edward Tufte's Principles
 
-| principle | description | applied method |
-|------|------|----------|
-| data- ratio | neededKorean decoration | 3D effect, background pattern prohibited |
-| work number | chart conditionby | departmentfromby/durationby minute |
-| element | work prohibited | Y mustwhen 0 whenwork (versuschart) |
-| data also | between versus information versus | minimization, integration |
+| Principle | Description | How to Apply |
+|-----------|-------------|--------------|
+| Data-ink ratio | Remove unnecessary decoration | No 3D effects or background patterns |
+| Small multiples | Repeat the same chart by condition | Separate panels by department/period |
+| Lie factor | No axis manipulation | Y-axis must start at 0 (bar charts) |
+| Data density | Maximize information per space | Minimize whitespace, consolidate legends |
 
-### usage rule
+### Color Rules
 
-| also | rule |
-|------|------|
-| order data | total basis (example: annualKorean →Korean ) |
-| week data | from minute versus 7items |
-| | core data only , degree |
-| /department | =, =department (documentquality ) |
-| nature | eachor morespecialist , pattern/ |
+| Use | Rule |
+|-----|------|
+| Ordinal data | Lightness steps within one hue (e.g., light blue → dark blue) |
+| Categorical data | At most 7 distinguishable colors |
+| Emphasis | Color only the key data; gray for the rest |
+| Positive/negative | Blue = positive, red = negative (cultural convention) |
+| Accessibility | Account for color vision deficiency; pair with patterns/shapes |
 
-## design tablelevel
+## Table Design Standards
 
-### comparison 
+### Comparison Table
 
-| item | Q1 | Q2 | Q3 | Q4 | YoY |
-|------|-----|-----|-----|-----|---------|
-| sales | 120 | 135 | 142 | 155 | +15.2% |
-| profit | 18 | 22 | 25 | 28 | +22.1% |
+| Item | Q1 | Q2 | Q3 | Q4 | YoY Change |
+|------|-----|-----|-----|-----|-----------|
+| Revenue | 120 | 135 | 142 | 155 | +15.2% |
+| Operating profit | 18 | 22 | 25 | 28 | +22.1% |
 
-**rule**:
-- figure , 
-- (increase=record, decrease=)
-- 1,000 
-- 1 specify
+**Rules**:
+- Right-align numbers, left-align text
+- Color-code rates of change (increase = green, decrease = red)
+- Insert thousands separators
+- State units once in the header
 
-## report typeby visualization 
+## Visualization Sets by Report Type
 
-### monthbetween performance report
-
-```
-required chart tax:
-1. sales — (goal vs results, beforeyear basis)
-2. departmentdocumentby sales — quality versus
-3. KPI naturerate — chart or degree
-4. cost structure — chart
-5. core indicator — scorecard (specialist + beforemonth )
-```
-
-### marketanalysis report
+### Monthly Performance Report
 
 ```
-required chart tax:
-1. market scale — chart (CAGR tablewhen)
-2. competitor point — quality or 
-3. price comparison — numberpyeong versus (competitorby)
-4. SWOT — 2x2 matrix 
-5. positioning — point also (2: price vs quality)
+Required chart set:
+1. Revenue trend — line (target vs. actual, same period last year)
+2. Revenue by segment — stacked bar
+3. KPI attainment — bullet chart or gauge
+4. Cost structure — donut chart
+5. Key metrics — scorecard (number + month-over-month change)
 ```
 
-## quality checklist
+### Market Analysis Report
 
-| item | standard |
-|------|------|
-| title | all chart un- title |
-| | included |
-| source | data source specify |
-| | 3items or more when when required |
-| figure | core data point directly tablewhen |
-| nature | person when also minute possible |
+```
+Required chart set:
+1. Market size trend — area chart (with CAGR)
+2. Competitor share — stacked area or donut
+3. Price comparison — horizontal bar (by competitor)
+4. SWOT — 2x2 matrix table
+5. Positioning map — scatter plot (2 axes: price vs. quality)
+```
+
+## Quality Checklist
+
+| Item | Standard |
+|------|---------|
+| Title | Meaningful title on every chart |
+| Axis labels | Include units |
+| Source | Data source stated |
+| Legend | Required with 3+ series |
+| Value labels | Shown directly on key data points |
+| Accessibility | Distinguishable even in black-and-white print |

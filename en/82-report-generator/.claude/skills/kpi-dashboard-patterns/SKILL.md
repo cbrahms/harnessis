@@ -1,136 +1,136 @@
 ---
 name: kpi-dashboard-patterns
-description: "KPI dashboard design pattern. analyst agent core indicator analysisand executive-summarizer management reporting dashboard compositionto do when reference. 'KPI analysis', 'dashboard design', ' indicator' request when usage. However, actualtime BI whensystem building scope outside."
+description: "KPI dashboard design patterns. Referenced when the analyst agent analyzes key metrics and the executive-summarizer builds dashboards for executive reporting. Use for requests such as 'KPI analysis', 'dashboard design', or 'management metrics'. Note: building real-time BI systems is out of scope."
 ---
 
-# KPI Dashboard Patterns — KPI dashboard design pattern
+# KPI Dashboard Patterns — KPI Dashboard Design Patterns
 
-analyst / executive-summarizer agent indicator analysis and dashboard composition tablelevel pattern.
+Patterns that standardize metric analysis and dashboard construction for the analyst / executive-summarizer agents.
 
-## KPI framework (SMART-R)
+## KPI Definition Framework (SMART-R)
 
-| element | description | examplewhen |
-|------|------|------|
-| **S**pecific | specific target | "monthbetween specialist number" |
-| **M**easurable | quality possible | peopleKorean figure (case, KRW, %) |
-| **A**chievable | nature possibleKorean goal | beforeyear versus +20% |
-| **R**elevant | goal and annual | sales → client secure → specialist |
-| **T**ime-bound | duration specify | monthbetween, minutebasis, annualbetween |
-| **R**esponsible | responsibilityspecialist/departmentfrom degree | team team |
+| Element | Description | Example |
+|---------|-------------|---------|
+| **S**pecific | Specific measurement target | "Monthly new sign-ups" |
+| **M**easurable | Quantitatively measurable | Clear figures (count, ₩, %) |
+| **A**chievable | Attainable target | +20% year over year |
+| **R**elevant | Linked to business goals | Revenue → customer acquisition → sign-ups |
+| **T**ime-bound | Period stated | Monthly, quarterly, annual |
+| **R**esponsible | Owner/department assigned | Team Lead Kim, Marketing |
 
-## dashboard pattern
+## Dashboard Layout Patterns
 
-### pattern 1: management dashboard (Executive)
+### Pattern 1: Executive Dashboard
 
 ```
 ┌─────────────────────────────────────────┐
-│ scorecard (core KPI 4~6items) │
-│ [sales] [profit] [clientnumber] [NPS] │
+│  Scorecard (4–6 key KPIs)               │
+│  [Revenue] [Op. profit] [Customers] [NPS]│
 ├──────────────────┬──────────────────────┤
-│ sales chart │ departmentdocumentby results chart │
-│  │ (quality versus) │
+│  Revenue trend   │  Results by segment  │
+│  (line)          │  (stacked bar)       │
 ├──────────────────┼──────────────────────┤
-│ cost structure │ risk/issue │
-│  │  │
+│  Cost structure  │  Risks/issues        │
+│  (donut)         │  (table)             │
 └──────────────────┴──────────────────────┘
 ```
 
-**principle**:
-- →: summary→detailed (un-)
-- scorecard: current + beforebasis + goal versus naturerate
-- 1degree core, detailed 
+**Principles**:
+- Top → bottom: summary → detail (inverted pyramid)
+- Scorecard: current value + change vs. prior period + attainment vs. target
+- Only the essentials on one page; details via drill-down
 
-### pattern 2: operations dashboard (Operational)
+### Pattern 2: Operational Dashboard
 
 ```
 ┌─────────────────────────────────────────┐
-│ actualtime status (, error, time) │
+│  Live status (traffic, error rate, latency)│
 ├──────────┬──────────┬───────────────────┤
-│ timeby │ dayby │ weekbetween trend │
-│ │ comparison │ │
+│  Hourly  │  Daily   │  Weekly trend     │
+│  trend   │  compare │                   │
 ├──────────┴──────────┴───────────────────┤
-│ /or more degree │
+│  Alerts/anomaly detection log           │
 └─────────────────────────────────────────┘
 ```
 
-## KPI analysis method
+## KPI Analysis Methods
 
-### minute analysis (Variance Analysis)
-
-```
-results vs goal minute:
- minute = results - goal
- minute = (results - goal) / goal × 100
-
-minute etc.grade:
- 🟢 ±5% within: 
- 🟡 ±5~15%: week
- 🔴 15% exceeding: → cause analysis required
-```
-
-### trend analysis
-
-| analysis type | official | also |
-|----------|------|------|
-| MoM (beforemonth) | (month - beforemonth) / beforemonth × 100 | basis tax |
-| YoY (beforeyear) | (month - beforeyear month) / beforeyear month × 100 | totalnature |
-| CAGR | (final/initial)^(1/n) - 1 | basis naturerate |
-| pyeongbalanced | Nduration pyeongbalanced | nature mitigation |
-
-### analysis (Bridge Analysis)
+### Variance Analysis
 
 ```
-beforebasis sales: 10000M
- (+) price person effect: +500M
- (+) increase: +1200M
- (-) exchange impact: -300M
- (-) to doperson increase: -200M
- (=) basis sales: 11200M
+Actual vs. target variance:
+  Variance = actual - target
+  Variance % = (actual - target) / target × 100
+
+Variance grades:
+  🟢 Within ±5%: Normal
+  🟡 ±5–15%: Caution
+  🔴 Over 15%: Warning → root cause analysis required
 ```
 
-degree chart personby basis also visualization.
+### Trend Analysis
 
-## scorecard design
+| Analysis | Formula | Purpose |
+|----------|---------|---------|
+| MoM (month over month) | (this month - last month) / last month × 100 | Short-term trend |
+| YoY (year over year) | (this month - same month last year) / same month last year × 100 | Removes seasonality |
+| CAGR | (final value / initial value)^(1/n) - 1 | Long-term growth rate |
+| Moving average | Average of the last N periods | Smooths volatility |
 
-### day KPI scorecard composition
+### Waterfall Analysis (Bridge Analysis)
+
+```
+Prior-period revenue: ₩10B
+  (+) Price increase effect: +₩500M
+  (+) Volume growth: +₩1.2B
+  (-) FX impact: -₩300M
+  (-) Increased discounts: -₩200M
+  (=) Current-period revenue: ₩11.2B
+```
+
+Visualize each driver's contribution with a bridge chart.
+
+## Scorecard Design
+
+### Single-KPI Scorecard
 
 ```
 ┌──────────────────────┐
-│ sales │ ← indicatorpeople
-│ ₩145.200M │ ← current 
-│ ▲ 12.3% vs beforemonth │ ← 
-│ goal versus 96.8% │ ← naturerate
-│ ████████░░ 96.8% │ ← 
+│  Revenue             │  ← metric name
+│  ₩14.52B             │  ← current value (large font)
+│  ▲ 12.3% vs. last mo.│  ← change (color-coded)
+│  96.8% of target     │  ← attainment
+│  ████████░░ 96.8%    │  ← progress bar
 └──────────────────────┘
 ```
 
-### during KPI comparison
+### Multi-KPI Comparison
 
-| KPI | results | goal | naturerate | tax |
-|-----|------|------|--------|------|
-| sales | 145.200M | 15000M | 96.8% | ↗ |
-| profitrate | 12.3% | 15% | 82.0% | → |
-| client | 1,234people | 1,000people | 123.4% | ↗ |
+| KPI | Actual | Target | Attainment | Trend |
+|-----|--------|--------|-----------|-------|
+| Revenue | ₩14.52B | ₩15B | 96.8% | ↗ |
+| Operating margin | 12.3% | 15% | 82.0% | → |
+| New customers | 1,234 | 1,000 | 123.4% | ↗ |
 | NPS | 72 | 75 | 96.0% | ↘ |
 
-## report typeby KPI tax
+## KPI Sets by Report Type
 
-### monthbetween reporting
+### Monthly Management Report
 
-| category | core KPI | report KPI |
-|---------|---------|---------|
-| financial | sales, profit | salesKRW, EBITDA |
-| client | client, rate | CAC, LTV, NPS |
-| operations | nature, quality | rate, rate |
-| personcompany | rate, hiring | trainingtime, also |
+| Category | Core KPIs | Supporting KPIs |
+|----------|----------|-----------------|
+| Financial | Revenue, operating profit | Cost of sales ratio, EBITDA |
+| Customer | New customers, churn | CAC, LTV, NPS |
+| Operations | Productivity, quality | Utilization, defect rate |
+| HR | Turnover, hiring | Training hours, satisfaction |
 
-## quality checklist
+## Quality Checklist
 
-| item | standard |
-|------|------|
-| KPI | SMART-R 6element |
-| comparison standard | goal/beforebasis/competitor during 1items or more |
-| direction | table/as i.e.when identify |
-| day | chart within dayvalue |
-| data standardday | data date specify |
-| source | data whensystem specify |
+| Item | Standard |
+|------|---------|
+| KPI definition | Meets all 6 SMART-R elements |
+| Comparison basis | At least one of target/prior period/competitor |
+| Direction of change | Immediately visible via arrows/color |
+| Consistent units | Units match within the same chart |
+| Data reference date | Date of latest data stated |
+| Source | Source system for the data stated |
