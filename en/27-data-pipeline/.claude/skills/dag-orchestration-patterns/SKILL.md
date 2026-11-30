@@ -1,15 +1,15 @@
 ---
 name: dag-orchestration-patterns
-description: "Airflow DAG  pattern, of , retry strategy, etc. ,  strategy etc. data pipeline orchestration guide. 'Airflow DAG', 'DAG ', 'of', 'retry strategy', 'etc.', '', 'pipeline orchestration', 'Dagster', 'Prefect' etc. pipeline scheduling  this  for. scheduler-engineerof DAG   -ize. , data  rule of monitoring dashboard this of scope ."
+description: "Data pipeline orchestration guide covering Airflow DAG design patterns, dependency management, retry strategies, idempotency guarantees, and backfill strategies. Use this skill for pipeline scheduling, such as 'Airflow DAG', 'DAG design', 'dependencies', 'retry strategy', 'idempotency', 'backfill', 'pipeline orchestration', 'Dagster', or 'Prefect'. Strengthens scheduler-engineer's DAG design capabilities. Note: defining data quality rules and building monitoring dashboards are outside this skill's scope."
 ---
 
-# DAG Orchestration Patterns — pipeline orchestration pattern guide
+# DAG Orchestration Patterns — Pipeline Orchestration Pattern Guide
 
-Airflow of DAG  patternand operations strategy.
+Airflow-centric DAG design patterns and operational strategies.
 
-## DAG  pattern
+## DAG Design Patterns
 
-### 1. Extract-Load-Transform (ELT) pattern
+### 1. Extract-Load-Transform (ELT) Pattern
 
 ```python
 with DAG("elt_orders", schedule="0 2 * * *", catchup=False) as dag:
@@ -22,10 +22,10 @@ with DAG("elt_orders", schedule="0 2 * * *", catchup=False) as dag:
     extract >> load_raw >> transform >> quality >> notify
 ```
 
-### 2. Fan-out/Fan-in pattern
+### 2. Fan-out/Fan-in Pattern
 
 ```python
-#   parallel  → integrated transformation
+# Parallel extraction from multiple sources → combined transformation
 sources = ["mysql", "postgres", "api"]
 extract_tasks = [
     PythonOperator(task_id=f"extract_{src}", python_callable=extract, op_args=[src])
@@ -37,25 +37,25 @@ transform = PythonOperator(task_id="transform", python_callable=transform_data)
 extract_tasks >> merge >> transform
 ```
 
-### 3.   event pending
+### 3. Sensor-Based Event Waiting
 
 ```python
 wait_for_data = S3KeySensor(
     task_id="wait_for_file",
     bucket_name="data-lake",
     bucket_key="raw/orders/{{ ds }}/data.parquet",
-    timeout=3600,  # 1between pending
+    timeout=3600,  # wait up to 1 hour
     poke_interval=60,
-    mode="reschedule"  # pending   
+    mode="reschedule"  # release the worker while waiting
 )
 ```
 
-## etc.  pattern
+## Idempotency Patterns
 
-### partition replacement ( )
+### Partition Replacement (most recommended)
 
 ```sql
--- date partition before replacement (etc.-based)
+-- Replace the entire date partition (idempotent)
 DELETE FROM analytics.orders WHERE date_partition = '{{ ds }}';
 INSERT INTO analytics.orders
 SELECT * FROM staging.orders WHERE date_partition = '{{ ds }}';
@@ -70,14 +70,14 @@ WHEN MATCHED THEN UPDATE SET t.amount = s.amount, t.updated_at = CURRENT_TIMESTA
 WHEN NOT MATCHED THEN INSERT (id, amount, created_at) VALUES (s.id, s.amount, CURRENT_TIMESTAMP);
 ```
 
-### etc. list
+### Idempotency Checklist
 
-- [ ] such as DAG 2 executionalso result identical?
-- [ ] date parameter(`{{ ds }}`) forto scope limitedlower?
-- [ ] INSERT beforein existing data lower?
-- [ ] external API in  request ID forlower?
+- [ ] Does running the same DAG twice produce identical results?
+- [ ] Is the scope limited using the date parameter (`{{ ds }}`)?
+- [ ] Is existing data cleared before INSERT?
+- [ ] Do external API calls use unique request IDs?
 
-## retry strategy
+## Retry Strategy
 
 ```python
 default_args = {
@@ -89,46 +89,46 @@ default_args = {
 }
 ```
 
-### per retry configuration
+### Per-Task Retry Settings
 
-|  type | retry count | pending between | this |
-|----------|-----------|----------|------|
-| DB  | 3 | 5minutes count backoff | day-based connection  |
-| API  | 5 | 30seconds count backoff | Rate limit, network |
-| transformation (SQL) | 1 | immediate | as error retry of |
-| day as | 3 | 1minutes | network  |
+| Task Type | Retries | Delay | Reason |
+|-----------|---------|-------|--------|
+| DB extraction | 3 | 5 min exponential backoff | Transient connection issues |
+| API call | 5 | 30 s exponential backoff | Rate limits, network |
+| Transformation (SQL) | 1 | Immediate | Retrying logic errors is pointless |
+| File upload | 3 | 1 min | Network instability |
 
-##  strategy
+## Backfill Strategy
 
 ```python
-# safe  configuration
+# Safe backfill configuration
 dag = DAG(
     "daily_orders",
     schedule="0 2 * * *",
     start_date=datetime(2024, 1, 1),
-    catchup=False,  # automatic  inactive
-    max_active_runs=1,  #  execution 
+    catchup=False,  # disable automatic backfill
+    max_active_runs=1,  # prevent concurrent runs
 )
 
-# CLIas manual 
+# Manual backfill via CLI
 # airflow dags backfill daily_orders -s 2024-01-01 -e 2024-01-31
 ```
 
-###  weekofmatter
+### Backfill Cautions
 
-| weekof | people |  |
-|------|------|------|
-|  execution | such as data scope  processing | `max_active_runs=1` |
-| API Rate Limit |  and data request |  size limited,  insert |
-| resource contention | DB/cluster andlower | parallelalso limited, between variance |
-| data  | and data  change | schema -ize processing as |
+| Caution | Description | Mitigation |
+|---------|-------------|-----------|
+| Concurrent runs | Same data range processed twice | `max_active_runs=1` |
+| API rate limits | Bulk historical data requests | Limit batch size, insert sleeps |
+| Resource contention | DB/cluster overload | Limit parallelism, spread over time |
+| Data consistency | Historical data structure changes | Schema evolution handling logic |
 
-## of pattern
+## Dependency Patterns
 
-### Cross-DAG of
+### Cross-DAG Dependency
 
 ```python
-# DAG Aof completed pending
+# Wait for DAG A to complete
 wait_for_upstream = ExternalTaskSensor(
     task_id="wait_for_dag_a",
     external_dag_id="dag_a",
@@ -139,7 +139,7 @@ wait_for_upstream = ExternalTaskSensor(
 )
 ```
 
-### Dataset  of (Airflow 2.4+)
+### Dataset-Based Dependency (Airflow 2.4+)
 
 ```python
 # Producer DAG
@@ -150,12 +150,12 @@ with DAG("produce_orders", schedule="0 2 * * *") as dag:
         task_id="produce", outlets=[orders_dataset]
     )
 
-# Consumer DAG — automatic tree
+# Consumer DAG — triggered automatically
 with DAG("consume_orders", schedule=[orders_dataset]) as dag:
     consume = PythonOperator(task_id="consume", ...)
 ```
 
-## alert strategy
+## Alerting Strategy
 
 ```python
 def failure_callback(context):
@@ -171,9 +171,9 @@ default_args = {
 }
 ```
 
-| event |  | upper |
-|--------|------|------|
-| P0  failure | Slack + PagerDuty |  engineer |
-| SLA  | Slack | data team |
-| retry  | Slack (information) | monitoring  |
-|  completed | Slack | request |
+| Event | Channel | Audience |
+|-------|---------|----------|
+| P0 task failure | Slack + PagerDuty | On-call engineer |
+| SLA miss | Slack | Data team |
+| Retry occurred | Slack (info) | Monitoring channel |
+| Backfill complete | Slack | Requester |
