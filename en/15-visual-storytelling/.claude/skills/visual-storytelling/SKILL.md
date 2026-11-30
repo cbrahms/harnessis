@@ -1,139 +1,139 @@
 ---
 name: visual-storytelling
-description: "Visual Storytellingof Story Design, Text writing, AI Image (Gemini), HTML Layout, Integration Editing an agent team collaborates to production to line. 'Visual Story ', 'in Planning', 'Image+ combination', 'Visual in', 'Story page production', ' Story', 'Visual Planning', 'Image in', ' Story', 'Visual Narrative' etc. Imageand Text Storytelling productionin . Text Image casein Layout Integration . , video Editing, DTP, (JS ) of ."
+description: "A full production pipeline where an agent team collaborates on visual storytelling: story design, text writing, AI image generation (Gemini), HTML layout, and integrated editing. Use this skill for storytelling that combines images and text — 'create a visual story,' 'plan a photo essay,' 'combine images and writing,' 'visual essay,' 'build a story page,' 'interactive story,' 'visual content planning,' 'image essay,' 'web story,' 'visual narrative.' Also supports layout integration when existing text or images are provided. Note: video editing, print DTP, and interactive web app development (JS-based interaction) are outside this skill's scope."
 ---
 
-# Visual Storytelling — Visual Storytelling Full Production Pipeline
+# Visual Storytelling — Full Visual Storytelling Production Pipeline
 
-An agent team collaborates to produce visual story design, text writing, AI image generation, HTML layout, and integrated editing.
+An agent team collaborates to produce a visual story through the pipeline of story design → text writing → AI image generation → HTML layout → integrated editing.
 
 ## Execution Mode
 
 **Agent Team** — 5 members communicate directly via SendMessage and cross-validate each other's work.
 
-## Agent Composition
+## Agent Roster
 
 | Agent | File | Role | subagent_type |
-|---------|------|------|------|
-| story-architect | `.claude/agents/story-architect.md` | Narrative Structure, Scene Design | story-architect |
-| essay-writer | `.claude/agents/essay-writer.md` | Body text, Caption, Quote writing | essay-writer |
-| image-prompter | `.claude/agents/image-prompter.md` | Gemini Image Prompt, | image-prompter |
-| layout-builder | `.claude/agents/layout-builder.md` | HTML/CSS Layout production | layout-builder |
-| editorial-reviewer | `.claude/agents/editorial-reviewer.md` | cross-validate, Verification | editorial-reviewer |
+|-------|------|------|------|
+| story-architect | `.claude/agents/story-architect.md` | Narrative structure, scene design | story-architect |
+| essay-writer | `.claude/agents/essay-writer.md` | Body text, captions, quotes | essay-writer |
+| image-prompter | `.claude/agents/image-prompter.md` | Gemini image prompts, generation | image-prompter |
+| layout-builder | `.claude/agents/layout-builder.md` | HTML/CSS layout production | layout-builder |
+| editorial-reviewer | `.claude/agents/editorial-reviewer.md` | Cross-validation, consistency checks | editorial-reviewer |
 
 ## Workflow
 
-### Phase 1: Preparation (Performed Directly by the Orchestrator)
+### Phase 1: Preparation (Performed directly by the orchestrator)
 
 1. Extract from user input:
- - **Story **: Visual Storyof /
- - **type** (Selection): in/in/BrandStory/
- - **** (Selection): ///intense
- - **Scene ** (Selection): 
- - ** File** (Selection): Text, Image, 
-2. `_workspace/` and `_workspace/images/` generate
-3. Organize input and save to `_workspace/00_input.md`in save
-4. If existing files are present `_workspace/`, copy to _workspace/ and skip the corresponding Phase
-5. Based on the scope of the request **determine the execution mode** ( " per mode" )
+   - **Story Topic**: The visual story's subject/material
+   - **Type** (optional): Essay/photo essay/brand story/travelogue
+   - **Tone & Mood** (optional): Lyrical/documentary/dreamlike/intense
+   - **Scene Count** (optional): Desired length
+   - **Existing Files** (optional): Text, images, references
+2. Create the `_workspace/` and `_workspace/images/` directories
+3. Organize the input and save it as `_workspace/00_input.md`
+4. If existing files are provided, copy them to `_workspace/` and skip the corresponding phase
+5. Determine the **execution mode** based on request scope (see "Scope-Based Modes" below)
 
 ### Phase 2: Team Assembly and Execution
 
- compositionand . between of relationship and :
+Assemble the team and assign tasks. Task dependencies are as follows:
 
-| sequence | | | of | |
-|------|------|------|------|--------|
-| 1 | Story Design | architect | None | `_workspace/01_story_blueprint.md` |
-| 2a | Text writing | writer | 1 | `_workspace/02_essay_text.md` |
-| 2b | Image Prompt· | prompter | 1 | `_workspace/03_image_prompts.md`, `images/` |
-| 3 | HTML Layout | builder | 2a, 2b | `_workspace/04_layout.html` |
-| 4 | Editing Review | reviewer | 2a, 2b, 3 | `_workspace/05_review_report.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|------------|-------------|
+| 1 | Story design | architect | None | `_workspace/01_story_blueprint.md` |
+| 2a | Text writing | writer | Task 1 | `_workspace/02_essay_text.md` |
+| 2b | Image prompts & generation | prompter | Task 1 | `_workspace/03_image_prompts.md`, `images/` |
+| 3 | HTML layout | builder | Tasks 2a, 2b | `_workspace/04_layout.html` |
+| 4 | Editorial review | reviewer | Tasks 2a, 2b, 3 | `_workspace/05_review_report.md` |
 
- 2a(Text)and 2b(Image) **executed in parallel**. 1(Story Design)in ofto whenin when .
+Tasks 2a (text) and 2b (images) run **in parallel**. Both depend only on Task 1 (story design), so they can start simultaneously.
 
-**Inter-team communication flow:**
-- architect complete -> writerTo Sceneper Text Role·Emotion before, prompterTo Visual ·Image concept before, builderTo Scene Structure·ratio before
-- writer complete -> prompterTo Text Emotionand Image before, builderTo Text placement Guide before
-- prompter complete -> builderTo Image File··placement Information before
-- reviewer cross-validate. 🔴 Must Fix when AgentTo → → Verification (vs 2)
+**Inter-agent communication flow:**
+- architect complete → deliver per-scene text roles & emotions to writer, visual motifs & image concepts to prompter, scene structure & ratios to builder
+- writer complete → deliver textual emotion and image-complement direction to prompter, text placement guide to builder
+- prompter complete → deliver image files, aspect ratios, placement info to builder
+- reviewer cross-validates all deliverables. On 🔴 Must Fix: request revision from the responsible agent → rework → re-validate (up to 2 rounds)
 
 ### Phase 3: Integration and Final Deliverables
 
-Reviewof based on :
+Compile the final deliverables based on the reviewer's report:
 
-1. `_workspace/` within File verify
-2. from the review report 🔴 Must Fix reflected verify
-3. summary To :
- - Story lean — `01_story_blueprint.md`
- - in Text — `02_essay_text.md`
- - Image Prompt — `03_image_prompts.md`
- - HTML Layout — `04_layout.html`
- - Review — `05_review_report.md`
- - Image — `images/` 
+1. Verify all files in `_workspace/`
+2. Confirm all 🔴 Must Fix items from the review report have been addressed
+3. Report the final summary to the user:
+   - Story Blueprint — `01_story_blueprint.md`
+   - Essay Text — `02_essay_text.md`
+   - Image Prompts — `03_image_prompts.md`
+   - HTML Layout — `04_layout.html`
+   - Review Report — `05_review_report.md`
+   - Generated Images — `images/` directory
 
-## Modes by Task Scale
+## Scope-Based Modes
 
- of in Agent :
+Adjust the agents deployed based on the scope of the user's request:
 
-| Pattern | mode | Agent |
-|----------------|----------|-------------|
-| "Visual Story ", " to" | **Full Pipeline** | 5 All |
-| "Story Planning " | **Planning mode** | architect + reviewer |
-| " in Image " ( Text) | **Image mode** | prompter + reviewer |
-| "Textand Imageto HTML " ( ) | **Layout mode** | builder + reviewer |
-| " Visual Story " | **Review mode** | reviewer only |
+| User Request Pattern | Execution Mode | Agents Deployed |
+|---------------------|----------------|-----------------|
+| "Create a visual story," "full production" | **Full Pipeline** | All 5 |
+| "Just plan the story" | **Planning Mode** | architect + reviewer |
+| "Generate images for this text" (existing text) | **Image Mode** | prompter + reviewer |
+| "Make HTML from text and images" (existing material) | **Layout Mode** | builder + reviewer |
+| "Review this visual story" | **Review Mode** | reviewer only |
 
-**Using Existing Files**: Text Image , copy the files to `_workspace/`in and of Agent .
+**Using Existing Files**: If the user provides existing text or images, copy them to `_workspace/` and skip that phase's agent.
 
 ## Data Transfer Protocol
 
-| Strategy | | |
-|------|------|------|
-| File-Based | `_workspace/` | Storing and sharing major deliverables |
-| Message-Based | SendMessage | Real-time delivery of key information, revision requests |
-| Task-Based | TaskCreate/TaskUpdate | Progress tracking, dependency management |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Primary deliverable storage and sharing |
+| Message-based | SendMessage | Real-time key information transfer, revision requests |
+| Task-based | TaskCreate/TaskUpdate | Progress tracking, dependency management |
 
-File naming convention: `{}_{Agent}_{}.{}`
+File naming convention: `{order}_{agent}_{deliverable}.{extension}`
 
 ## Error Handling
 
-| in type | Strategy |
-|----------|------|
-| Image | vs Prompt 1 when → when + Prompt Text |
-| | StoryDesign 3 Suggestion after |
-| Agent failure | 1 retry -> if still fails, proceed without that deliverable, note omission in review report |
-| RED found in review | Request revision from relevant agent -> rework -> re-verify (up to 2 times) |
-| Image-Text Emotion conflict | Image Prompt Text |
+| Error Type | Strategy |
+|-----------|----------|
+| Image generation failure | Retry once with alternative prompt → on failure, placeholder + prompt text |
+| Vague topic | Story architect proposes 3 directions, then proceeds |
+| Agent failure | Retry once → if still failing, proceed without that deliverable, note omission in review report |
+| 🔴 found in review | Request revision from responsible agent → rework → re-validate (up to 2 rounds) |
+| Image–text emotional clash | Revise the image prompt or adjust the text tone |
 
 ## Test Scenarios
 
-### Normal Flow
-**Prompt**: "'whenof ' to Visual in . 8Scene "
-**Expected Result**:
-- Story lean: 8Scene Narrative arc, Emotion Curve, Visual ( )
-- in Text: Sceneper narration+Caption+Quote, rhythm Writing style
-- Image: 8 Style , color palette
-- HTML: Responsive Layout, +Text+Quote Pattern combination
-- Review: matrix before Verification
+### Happy Path
+**Prompt**: "Create a lyrical visual essay on the theme 'dawn in the city,' about 8 scenes"
+**Expected Results**:
+- Story blueprint: 8-scene narrative arc, emotion curve, visual motif (dawn-light gradient)
+- Essay text: per-scene narration + captions + quotes, rhythmic prose
+- Images: 8 watercolor-style dawn scenes, consistent color palette
+- HTML: responsive layout combining full-bleed + text + quote patterns
+- Review: all consistency matrix items verified
 
-### Existing File Utilization Flow
-**Prompt**: " in in Image and HTMLto " + Text File
-**Expected Result**:
-- Text `_workspace/02_essay_text.md`to 
-- architect Text Analysisto between lean 
-- prompter + builder + reviewer 
+### Existing File Flow
+**Prompt**: "Generate images to match this essay and build it into HTML" + text file
+**Expected Results**:
+- Existing text copied to `_workspace/02_essay_text.md`
+- architect creates a brief blueprint from text analysis
+- prompter + builder + reviewer deployed
 
 ### Error Flow
-**Prompt**: "Visual Story , "
-**Expected Result**:
-- architect 3 Suggestion (//daily life etc.)
-- to , 6Scene composition
-- Review in the report " " when
+**Prompt**: "Make a visual story, any topic"
+**Expected Results**:
+- architect proposes 3 topic directions (seasons/travel/daily life, etc.)
+- Proceeds with the most universal topic, condensed 6-scene structure
+- Review report notes "topic auto-selected"
 
-## Extended Skills per Agent
+## Agent Extension Skills
 
-per Agentof before Extended Skill:
+Extension skills that deepen individual agents' domain expertise:
 
-| | subject Agent | Role |
-|------|-------------|------|
-| `image-prompt-engineering` | image-prompter | 5-Layer Prompt Structure, Style , Consistency technique |
-| `narrative-structure-patterns` | story-architect | 3/5/hero's journey Structure, Emotion Curve, Visual rhythm |
+| Skill | Target Agent | Role |
+|-------|-------------|------|
+| `image-prompt-engineering` | image-prompter | 5-layer prompt structure, style keywords, consistency techniques |
+| `narrative-structure-patterns` | story-architect | 3-act/5-act/hero's journey structures, emotion curves, visual rhythm |
