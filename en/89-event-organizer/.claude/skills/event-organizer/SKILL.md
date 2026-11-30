@@ -1,125 +1,125 @@
 ---
 name: event-organizer
-description: "event concept basis, venue·logistics, program design, promotion, execution plan, companyafter assessment agent team to Korean creation Full pipeline. 'event basis', 'event preparation', ' basis', 'taxun- preparation', ' design', ' event', 'beforewhen basis', ' basis', 'event program', 'event promotion', 'event checklist', 'event budget' etc. event basis·operations before skill usage. scale team department versusscale to all scale applied possible. However, actual venue exampleapprox., processing, actualtime technical operations, quality person work is outside this skill's scope."
+description: "A full pipeline where an agent team collaborates to produce an event's concept plan, venue/logistics, program design, promotion, execution plan, and post-event evaluation in one pass. Use this skill for all event planning and operations, such as 'plan an event', 'prepare an event', 'plan a conference', 'prepare a seminar', 'design a workshop', 'networking event', 'plan an exhibition', 'plan a festival', 'event program', 'event promotion', 'event checklist', or 'event budget'. Applies to every scale, from small team gatherings to large conferences. Note: actually booking venues, processing payments, operating live streaming technology in real time, and producing physical printed materials are outside this skill's scope."
 ---
 
-# Event Organizer — event basis·operations Full pipeline
+# Event Organizer — Full Event Planning & Operations Pipeline
 
-event concept→venue→program→promotion→execution→companyafterassessment An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce an event's concept → venue → program → promotion → execution → post-event evaluation in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| concept-planner | `.claude/agents/concept-planner.md` | concept, goal, target, budget | concept-planner |
-| logistics-manager | `.claude/agents/logistics-manager.md` | venue, flow of movement, equipment, planbefore | logistics-manager |
-| program-designer | `.claude/agents/program-designer.md` | , tax, speaker | program-designer |
-| promotion-lead | `.claude/agents/promotion-lead.md` | channelstrategy, promotioncontent, etc.record | promotion-lead |
-| evaluation-analyst | `.claude/agents/evaluation-analyst.md` | KPI, document, ROI, | evaluation-analyst |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| concept-planner | `.claude/agents/concept-planner.md` | Concept, goals, target audience, budget | concept-planner |
+| logistics-manager | `.claude/agents/logistics-manager.md` | Venue, attendee flow, equipment, safety | logistics-manager |
+| program-designer | `.claude/agents/program-designer.md` | Timetable, sessions, speakers | program-designer |
+| promotion-lead | `.claude/agents/promotion-lead.md` | Channel strategy, promotional content, registration | promotion-lead |
+| evaluation-analyst | `.claude/agents/evaluation-analyst.md` | KPIs, surveys, ROI, lessons learned | evaluation-analyst |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **event purpose**: for eventperson
- - **event type**: /taxun-///beforewhen/ etc.
- - **scale**: expected attendee number
- - **budget** (optional): total budget or 1person budget
- - **daywhen/venue** (optional): or condition
- - **constraint condition** (optional): number requirements
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. existing material `_workspace/` companyand applicable Phase 
+    - **Event purpose**: What the event is for
+    - **Event type**: Conference/seminar/workshop/networking/exhibition/festival, etc.
+    - **Scale**: Expected number of attendees
+    - **Budget** (optional): Total budget or per-person budget
+    - **Date/venue** (optional): Confirmed or preferred conditions
+    - **Constraints** (optional): Special requirements
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing material is provided, copy it to `_workspace/` and adjust the corresponding Phase
 5. Determine the **execution mode** based on the scope of the request
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
-| 1 | concept basis | planner | None | `_workspace/01_concept_plan.md` |
-| 2a | logistics | logistics | task 1 | `_workspace/02_logistics_plan.md` |
-| 2b | program design | designer | task 1 | `_workspace/03_program_design.md` |
-| 3 | promotion plan | promotion | task 1, 2a, 2b | `_workspace/04_promotion_plan.md` |
-| 4 | assessment framework | analyst | task 1, 2a, 2b, 3 | `_workspace/05_evaluation_framework.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Concept planning | planner | None | `_workspace/01_concept_plan.md` |
+| 2a | Logistics | logistics | Task 1 | `_workspace/02_logistics_plan.md` |
+| 2b | Program design | designer | Task 1 | `_workspace/03_program_design.md` |
+| 3 | Promotion plan | promotion | Tasks 1, 2a, 2b | `_workspace/04_promotion_plan.md` |
+| 4 | Evaluation framework | analyst | Tasks 1, 2a, 2b, 3 | `_workspace/05_evaluation_framework.md` |
 
-task 2a(logistics) and 2b(program) ** execution**. task 1(concept) only dependency.
+Tasks 2a (logistics) and 2b (program) **run in parallel**. Both depend only on Task 1 (concept).
 
-**teamKRW between flow:**
-- planner complete → logisticsto scale·budget·, designerto ·target·message deliver
-- logistics + designer → between↔program consistency confirm
-- logistics + designer complete → promotionto venue·program information deliver
-- promotion complete → analystto promotion KPI deliver
-- analyst all deliverable cross-verification, dayvalue findings when revision request (versus 2)
+**Inter-agent communication flow:**
+- planner done → sends scale, budget, and format to logistics; theme, target audience, and message to designer
+- logistics ↔ designer share with each other → confirm space ↔ program consistency
+- logistics + designer done → send venue and program information to promotion
+- promotion done → sends promotion KPIs to analyst
+- analyst cross-validates all deliverables; on finding a mismatch, requests a revision (up to 2 rounds)
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` Verify all files in the directory
-2. analyst consistency verify result reflected
+1. Verify all files in `_workspace/`
+2. Incorporate the analyst's consistency validation results
 3. Report the final summary to the user
 
-## task scaleby mode
+## Scope-Based Modes
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "event overall basisplease do" | **Full pipeline** | 5people beforeKRW |
-| "program only designplease do" | **program mode** | planner + designer |
-| "event promotion strategy" | **promotion mode** | planner + promotion |
-| "event checklist only create it" | **checklist mode** | logistics |
-| "companyafter assessment report create it" (event complete after) | **assessment mode** | analyst |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Plan the whole event" | **Full Pipeline** | All 5 agents |
+| "Just design the program" | **Program Mode** | planner + designer |
+| "Just the event promotion strategy" | **Promotion Mode** | planner + promotion |
+| "Just make an event checklist" | **Checklist Mode** | logistics alone |
+| "Make a post-event evaluation report" (after the event) | **Evaluation Mode** | analyst alone |
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 | Task-based | TaskCreate/TaskUpdate | Progress tracking, dependency management |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| event information insufficient | planner typeby basic template provide, "[detailed needed]" specify |
-| budget un- | 3degree scale(/during/versus)by scenario provide |
-| venue un- | logistics requirements checklist and recommendation standard provide |
-| agent failure | Retry once -> proceed without that deliverable |
-| consistency dayvalue | analyst revision request → re-task (versus 2) |
+| Error Type | Strategy |
+|-----------|----------|
+| Insufficient event information | planner provides a default template by event type, marked "[needs detail]" |
+| Budget undecided | Provide scenarios for three scales (small/medium/large) |
+| Venue undecided | logistics provides a requirements checklist and recommendation criteria |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable |
+| Consistency mismatch | analyst requests a revision → rework (up to 2 rounds) |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: "200people scale AI technical basisplease do. budget 50,000 KRW, fromfrom next itemsand ."
-**expected result**:
-- concept: AI ·case, SMART goal, budget allocation
-- logistics: from 200people venue requirements, flow of movement, D-day timeline
-- program: +tax 5~6items, speaker , MC when
-- promotion: D-60 timeline, SNS when, email when
-- assessment: KPI total, documentdegree, ROI analysis framework
+### Happy Path
+**Prompt**: "Plan a 200-person AI technology conference. Budget is ₩50M, and I'd like to hold it in Seoul next month."
+**Expected result**:
+- Concept: AI conference theme and slogan, SMART goals, budget allocation
+- Logistics: Venue requirements for 200 people in Seoul, attendee flow, D-day timeline
+- Program: Keynote + 5–6 sessions, speaker profiles, MC cue sheet
+- Promotion: D-60 timeline, social media series, email sequence
+- Evaluation: KPI measurement system, survey, ROI analysis framework
 
-### departmentminute request flow
-**Prompt**: "next week team program only . 20people, ."
-**expected result**:
-- program mode (planner + designer)
-- , , 
-- scale betweenKorean deliverable
+### Partial Request Flow
+**Prompt**: "Just put together the program for next week's team workshop. 20 people, half a day."
+**Expected result**:
+- Program Mode (planner + designer)
+- Half-day workshop timetable, icebreakers, interactive activities
+- Concise outputs tailored to a small group
 
-### error flow
-**Prompt**: "event basisplease do, also "
-**expected result**:
-- planner event type 5degree proposal (purposeby)
-- each typeby scale/budget/duration guideperson provide
-- user optional after Full pipeline progress
+### Error Flow
+**Prompt**: "Plan an event — nothing has been decided yet"
+**Expected result**:
+- planner proposes 5 event types (by purpose)
+- Scale/budget/duration guidelines provided for each type
+- After the user chooses, the full pipeline runs
 
-## agentby extension skill
+## Agent Extension Skills
 
-| extension skill | | target agent | role |
-|----------|------|-------------|------|
-| budget-planning | `.claude/skills/budget-planning/SKILL.md` | concept-planner, logistics-manager | budget category, calculation template, from guide |
-| venue-evaluation | `.claude/skills/venue-evaluation/SKILL.md` | logistics-manager | venue assessment scorecard, company checklist, totalapprox. confirm |
+| Extension Skill | Path | Target Agent | Role |
+|----------------|------|-------------|------|
+| budget-planning | `.claude/skills/budget-planning/SKILL.md` | concept-planner, logistics-manager | Budget categories, estimate template, sponsorship guide |
+| venue-evaluation | `.claude/skills/venue-evaluation/SKILL.md` | logistics-manager | Venue evaluation scorecard, site visit checklist, contract checks |
