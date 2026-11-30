@@ -1,128 +1,127 @@
 ---
 name: open-source-launcher
-description: "open source project launching  code , documentation , license , community until inthisbefore teamthis to countlower  launching pipeline. 'open source items ', 'project open source-ize', 'GitHub items ', 'open source license ', 'README ', 'CONTRIBUTING guide only', 'open source community ', ' ', 'CI/CD setup', 'code items before ' etc. open source launching beforein this  for. READMEonly necessarylower license only necessary inalso supported. , actual  creation, GitHub configuration API , package tree deployment execution this of scope ."
+description: "A full launch pipeline where an agent team collaborates to prepare an open-source project launch — code cleanup, documentation, license selection, and community building. Use this skill for all open-source launch work, such as 'prepare for open-source release', 'open-source this project', 'prepare for GitHub release', 'choose an open-source license', 'write a README', 'create a CONTRIBUTING guide', 'design an open-source community', 'release preparation', 'set up CI/CD', or 'pre-release code check'. Also supports cases where only a README or only a license review is needed. Note: actually creating repositories, calling GitHub settings APIs, and publishing to package registries are outside this skill's scope."
 ---
 
-# Open Source Launcher — open source project launching pipeline
+# Open Source Launcher — Open-Source Project Launch Pipeline
 
-open source projectof code→documentation→license→community inthisbefore teamthis to  in .
+An agent team collaborates to prepare an open-source project's code cleanup → documentation → licensing → community in one pass.
 
-## execution 
+## Execution Mode
 
-**inthisbefore team** — 5peoplethis SendMessageas direct and  verification.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## inthisbefore setup
+## Agent Roster
 
-| inthisbefore | day | role | type |
-|---------|------|------|------|
-| code-organizer | `.claude/agents/code-organizer.md` | , refactoring, code | code-organizer |
-| doc-writer | `.claude/agents/doc-writer.md` | README, contributionguide, APIdocumentation | doc-writer |
-| license-specialist | `.claude/agents/license-specialist.md` | license, compatibility, -based | license-specialist |
-| community-manager | `.claude/agents/community-manager.md` | governance, CoC, thistemplate, CI/CD | community-manager |
-| launch-reviewer | `.claude/agents/launch-reviewer.md` | verification, launchingalso, finallist | launch-reviewer |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| code-organizer | `.claude/agents/code-organizer.md` | Restructuring, refactoring, code standards | code-organizer |
+| doc-writer | `.claude/agents/doc-writer.md` | README, contribution guide, API docs | doc-writer |
+| license-specialist | `.claude/agents/license-specialist.md` | License selection, compatibility, legal review | license-specialist |
+| community-manager | `.claude/agents/community-manager.md` | Governance, CoC, issue templates, CI/CD | community-manager |
+| launch-reviewer | `.claude/agents/launch-reviewer.md` | Cross-validation, launch readiness, final checklist | launch-reviewer |
 
-## workflow
+## Workflow
 
-### Phase 1:  (this direct count)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
-1. user from :
-    - **project code**: open source-izeto code or 
-    - **project target**: library/framework/also/this
-    - **upper user**:  this project forto authorization
-    - **license ** (optional): upperfor allowed ,   etc.
-    - **existing documentation** (optional): this the README, documentation
-2. `_workspace/`  project rootin creation
-3.  to `_workspace/00_input.md`in 
-4. existing daythis  `_workspace/`in and corresponding Phase cases
-5. request scopein  **execution  decision**
+1. Extract from user input:
+    - **Project code**: The code or repository to open-source
+    - **Project type**: Library/framework/tool/application
+    - **Target users**: Who will use this project
+    - **License preference** (optional): Whether commercial use is allowed, copyleft preference, etc.
+    - **Existing docs** (optional): Already-written README or documentation
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing files are provided, copy them to `_workspace/` and skip the corresponding Phase
+5. Determine the **execution mode** based on the scope of the request
 
-### Phase 2: team setup and execution
+### Phase 2: Team Assembly and Execution
 
-|  |  | responsible | of |  |
-|------|------|------|------|--------|
-| 1 | code  | code-organizer |  | `_workspace/01_code_organization.md` |
-| 2a | documentation  | doc-writer |  1 | `_workspace/02_documentation.md` |
-| 2b | license  | license-specialist |  1 | `_workspace/03_license_review.md` |
-| 3 | community setup | community-manager |  1, 2a, 2b | `_workspace/04_community_setup.md` |
-| 4 | launching review | launch-reviewer |  1~3 | `_workspace/05_launch_report.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Code cleanup | code-organizer | None | `_workspace/01_code_organization.md` |
+| 2a | Documentation | doc-writer | Task 1 | `_workspace/02_documentation.md` |
+| 2b | License review | license-specialist | Task 1 | `_workspace/03_license_review.md` |
+| 3 | Community setup | community-manager | Tasks 1, 2a, 2b | `_workspace/04_community_setup.md` |
+| 4 | Launch review | launch-reviewer | Tasks 1–3 | `_workspace/05_launch_report.md` |
 
- 2a(documentation)and 2b(license) **parallel execution**.
+Tasks 2a (documentation) and 2b (licensing) **run in parallel**.
 
-**team between  :**
-- organizer completed → doc-writerto project ·API before, licenseto dependency  before, communityto /test procedure before
-- doc-writer completed → communityto CONTRIBUTINGand this template consistency confirmation request
-- license completed → doc-writerto license section content before, communityto CLA/DCO before
-- community completed → reviewerto before configuration before
-- reviewer all   verification. 🔴 required modification   corresponding inthisbeforeto modification request →  → verification (maximum 2)
+**Inter-agent communication flow:**
+- organizer done → sends project structure and API to doc-writer, dependency list to license, build/test procedures to community
+- doc-writer done → asks community to confirm consistency between CONTRIBUTING and issue templates
+- license done → sends license section content to doc-writer, CLA/DCO to community
+- community done → sends the full setup to reviewer
+- reviewer cross-validates all deliverables. On finding a 🔴 Must Fix: request a revision from the relevant agent → rework → re-verify (up to 2 rounds)
 
-### Phase 3: integrated and final 
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` and `_workspace/generated_files/` within all day confirmation
-2. review reportof 🔴 required modificationthis   confirmation
-3. final  userto report:
-    - code  — `01_code_organization.md`
-    - documentation package — `02_documentation.md`
-    - license — `03_license_review.md`
-    - community — `04_community_setup.md`
-    - launching report — `05_launch_report.md`
-    - creation day — `generated_files/` (README, LICENSE, CONTRIBUTING, CI etc.)
+1. Verify all files in `_workspace/` and `_workspace/generated_files/`
+2. Confirm that every 🔴 Must Fix in the review report has been addressed
+3. Report the final summary to the user:
+    - Code cleanup — `01_code_organization.md`
+    - Documentation package — `02_documentation.md`
+    - Licensing — `03_license_review.md`
+    - Community — `04_community_setup.md`
+    - Launch report — `05_launch_report.md`
+    - Generated files — `generated_files/` (README, LICENSE, CONTRIBUTING, CI, etc.)
 
-##  per 
+## Scope-Based Modes
 
-| user request pattern | execution  |  inthisbefore |
-|----------------|----------|-------------|
-| "open source launching before " | ** launching** | 5people before |
-| "README " | **documentation ** | doc-writer + reviewer |
-| "license " | **license ** | license-specialist + reviewer |
-| "CI/CD setup" | **CI ** | community-manager + reviewer |
-| "open source items before " | **review ** | reviewer  |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Prepare the full open-source launch" | **Full Launch** | All 5 agents |
+| "Write a README" | **Docs Mode** | doc-writer + reviewer |
+| "Review the license" | **License Mode** | license-specialist + reviewer |
+| "Set up CI/CD" | **CI Mode** | community-manager + reviewer |
+| "Check before open-source release" | **Review Mode** | reviewer alone |
 
-## data before as
+## Data Transfer Protocol
 
-| strategy |  | foralso |
-|------|------|------|
-| day  | `_workspace/`  | week   and shared |
-| creation day | `_workspace/generated_files/` | projectin actual to day |
-| message  | SendMessage | real-time core information before, modification request |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
+| Generated files | `_workspace/generated_files/` | Files to actually place in the project |
+| Message-based | SendMessage | Real-time key information transfer, revision requests |
 
-## error 
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| code provided | day open source project templateand list provided |
-| project language people | for configuration(EditorConfig, gitignore)as in progress, languageper   |
-| license  |  package or license change   |
-| inthisbefore failure | 1 retry → failure  corresponding  this in progress, review reportin  people |
-| reviewfrom 🔴  | corresponding inthisbeforein modification request →  → verification (maximum 2) |
+| Error Type | Strategy |
+|-----------|----------|
+| No code provided | Provide a general open-source project template and checklist |
+| Project language unknown | Proceed with general-purpose settings (EditorConfig, gitignore), listing per-language options |
+| License conflict | Present replacement packages or license-change options |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable and note the gap in the review report |
+| 🔴 found in review | Request a revision from the relevant agent → rework → re-verify (up to 2 rounds) |
 
-## test 
+## Test Scenarios
 
-### normal 
-****: "this Python CLI also open sourceas itemslower . MIT licenseas, PyPIin deploymentand ."
-** result**:
-- code: pyproject.toml setup,  -ize,  , .gitignore
-- documentation: README(badge+Quick Start+API), CONTRIBUTING, CHANGELOG
-- license: MIT , dependency compatibility confirmation, LICENSE day creation
-- community: GitHub Actions CI, PyPI deployment workflow, this/PR template
-- review: beforeitem  , launching final list
+### Happy Path
+**Prompt**: "I want to open-source this Python CLI tool under the MIT license and publish it to PyPI."
+**Expected result**:
+- Code cleanup: pyproject.toml setup, structure standardization, secret scan, .gitignore
+- Docs: README (badges + Quick Start + API), CONTRIBUTING, CHANGELOG
+- Licensing: MIT selected, dependency compatibility confirmed, LICENSE file generated
+- Community: GitHub Actions CI, PyPI publishing workflow, issue/PR templates
+- Review: Full consistency matrix, final launch checklist
 
-### existing day for 
-****: "README this existing, license and CI setup" + README 
-** result**:
-- existing README `_workspace/generated_files/README.md`as 
-- license  + CI  : license + community + reviewer 
+### Existing File Flow
+**Prompt**: "I already have a README — review the license and set up CI" + attached README
+**Expected result**:
+- Existing README copied to `_workspace/generated_files/README.md`
+- License Mode + CI Mode combined: license + community + reviewer deployed
 
-### error 
-****: "open source , code    "
-** result**:
-- code   day open source listand template  provided
-- "code provided after detailed analysis possible" people
-- for project  + documentation template + license  provided
+### Error Flow
+**Prompt**: "Get this ready for open source — the code isn't cleaned up yet"
+**Expected result**:
+- Without code, provide a general open-source checklist and template set
+- State "detailed analysis possible once code is provided"
+- Provide a general project structure + doc templates + license comparison table up front
 
+## Agent Extension Skills
 
-## inthisbeforeper extension 
-
-|  | as | -ize upper inthisbefore | role |
-|------|------|-----------------|------|
-| license-compatibility-matrix | `.claude/skills/license-compatibility-matrix/SKILL.md` | license-specialist | license compatibility , SPDX,  license,  resolution |
-| community-health-metrics | `.claude/skills/community-health-metrics/SKILL.md` | community-manager, doc-writer | CHAOSS metric, GitHub configuration, this/PR template, contribution onboarding |
+| Skill | Path | Enhanced Agent | Role |
+|-------|------|---------------|------|
+| license-compatibility-matrix | `.claude/skills/license-compatibility-matrix/SKILL.md` | license-specialist | License compatibility matrix, SPDX, dual licensing, conflict resolution |
+| community-health-metrics | `.claude/skills/community-health-metrics/SKILL.md` | community-manager, doc-writer | CHAOSS metrics, GitHub configuration, issue/PR templates, contributor onboarding |

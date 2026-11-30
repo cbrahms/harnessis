@@ -1,29 +1,29 @@
 ---
 name: license-compatibility-matrix
-description: "open source license compatibility , licenseper ofmatter,  license strategy, SPDX identification guide. 'license compatibility', 'license optional', 'MIT', 'Apache', 'GPL', 'LGPL', 'BSD', ' license', 'SPDX', 'license ' etc. open source license related   this  for. license-specialistof license analysis  -ize. , -based this actual license day creation this of scope ."
+description: "Guide to the open-source license compatibility matrix, per-license obligations, dual-licensing strategy, and SPDX identifiers. Use this skill for open-source licensing decisions, such as 'license compatibility', 'choosing a license', 'MIT', 'Apache', 'GPL', 'LGPL', 'BSD', 'dual license', 'SPDX', or 'license conflict'. Strengthens license-specialist's license analysis capabilities. Note: legal advice and generating actual license files are outside this skill's scope."
 ---
 
-# License Compatibility Matrix — open source license compatibility guide
+# License Compatibility Matrix — Open-Source License Compatibility Guide
 
-open source license optional, compatibility analysis, dependency license  resolution  before guide.
+A practical guide to choosing open-source licenses, analyzing compatibility, and resolving dependency license conflicts.
 
-## week license 
+## Major License Comparison
 
-| license | type | upperfor for | modification items |   | network  |
-|---------|------|----------|----------|----------|-------------|
-| MIT |  | O | X | X | X |
-| Apache 2.0 |  | O | X | O | X |
-| BSD 2-Clause |  | O | X | X | X |
-| BSD 3-Clause |  | O | X | X | X |
-| MPL 2.0 |   | O | day  | O | X |
-| LGPL 2.1/3.0 |   | O | libraryonly | X | X |
-| GPL 2.0/3.0 |   | cases | O (before) | O(v3) | X |
-| AGPL 3.0 |   | cases | O (before) | O | O |
+| License | Type | Commercial Use | Disclose Modifications | Patent Protection | Network Clause |
+|---------|------|---------------|-----------------------|-------------------|----------------|
+| MIT | Permissive | O | X | X | X |
+| Apache 2.0 | Permissive | O | X | O | X |
+| BSD 2-Clause | Permissive | O | X | X | X |
+| BSD 3-Clause | Permissive | O | X | X | X |
+| MPL 2.0 | Weak copyleft | O | Per file | O | X |
+| LGPL 2.1/3.0 | Weak copyleft | O | Library only | X | X |
+| GPL 2.0/3.0 | Strong copyleft | Conditional | O (entire work) | O (v3) | X |
+| AGPL 3.0 | Strong copyleft | Conditional | O (entire work) | O | O |
 
-## compatibility 
+## Compatibility Matrix
 
 ```
-project license ↓  |  dependency license →
+Project license ↓   |  Dependency license →
                     | MIT | Apache | BSD | MPL | LGPL | GPL | AGPL
 ────────────────────┼─────┼────────┼─────┼─────┼──────┼─────┼──────
 MIT                 | ✅  | ✅     | ✅  | ✅  | ✅   | ❌  | ❌
@@ -34,40 +34,40 @@ LGPL 3.0            | ✅  | ✅     | ✅  | ✅  | ✅   | ✅  | ❌
 GPL 3.0             | ✅  | ✅     | ✅  | ✅  | ✅   | ✅  | ❌
 AGPL 3.0            | ✅  | ✅     | ✅  | ✅  | ✅   | ✅  | ✅
 
-✅  | ❌  | ✅* cases 
+✅ Compatible | ❌ Incompatible | ✅* Conditionally compatible
 ```
 
-**core rule:**
-- GPL dependency for → project before GPL -basedfor (this and)
-- AGPL dependency for → network servicealso  items of
-- Apache 2.0 ↔ GPL 2.0  (  )
+**Key rules:**
+- Using a GPL dependency → the entire project falls under the GPL (viral effect)
+- Using an AGPL dependency → source disclosure is required even for network services
+- Apache 2.0 ↔ GPL 2.0 are incompatible (patent clause conflict)
 
-## license optional ofdecision tree
+## License Selection Decision Tree
 
 ```
-project target
-├── maximum   → MIT or Apache 2.0
-│   ├──   necessary → Apache 2.0
-│   └── maximum simple → MIT
-├── modification items  (day ) → MPL 2.0
-├── library,  allowed → LGPL 3.0
-├──  before items  → GPL 3.0
-├── SaaS included items  → AGPL 3.0
-└──  license (OSS + upperfor) → GPL + Commercial
+Project goal
+├── Want maximum adoption → MIT or Apache 2.0
+│   ├── Need patent protection → Apache 2.0
+│   └── Maximum simplicity → MIT
+├── Want modifications disclosed (per file) → MPL 2.0
+├── Library, linking allowed → LGPL 3.0
+├── Want all derivatives disclosed → GPL 3.0
+├── Want disclosure including SaaS → AGPL 3.0
+└── Dual license (OSS + commercial) → GPL + Commercial
 ```
 
-## dependency license  resolution
+## Resolving Dependency License Conflicts
 
-###  patternand resolution
+### Conflict Patterns and Resolutions
 
-|  |  | resolution |
-|------|------|------|
-| MIT project + GPL dependency | GPL before |  package  or GPL transition |
-| Apache + GPL 2.0 |    | GPL 3.0 before for |
-| upperfor product + AGPL dependency |  items of |  package or license  |
-|  GPL before  | before compatibility | "GPL 2.0 or later" for |
+| Conflict | Problem | Resolution |
+|----------|---------|-----------|
+| MIT project + GPL dependency | GPL propagation | Find a replacement package or switch to GPL |
+| Apache + GPL 2.0 | Patent clause incompatibility | Use the GPL 3.0 version |
+| Commercial product + AGPL dependency | Source disclosure obligation | Replacement package or purchase a license |
+| Mixed GPL versions | Version compatibility | Use "GPL 2.0 or later" |
 
-### license audit also
+### License Audit Tools
 
 ```bash
 # Node.js
@@ -79,51 +79,51 @@ pip-licenses --format=json --with-urls
 # Go
 go-licenses check ./...
 
-# for
+# General purpose
 scancode-toolkit --json-pp output.json src/
 ```
 
-## SPDX license 
+## SPDX License Expressions
 
 ```
-# day license
+# Single license
 SPDX-License-Identifier: MIT
 
-# OR (optional possible)
+# OR (choice of either)
 SPDX-License-Identifier: MIT OR Apache-2.0
 
-# AND ( license  compliant)
+# AND (comply with both licenses)
 SPDX-License-Identifier: MIT AND BSD-3-Clause
 
-# WITH (outside included)
+# WITH (with an exception)
 SPDX-License-Identifier: GPL-2.0-only WITH Classpath-exception-2.0
 ```
 
-##  license strategy
+## Dual-Licensing Strategy
 
 ```
 Community Edition: AGPL 3.0
-├──  for possible
-├── modification + service provided   items of
-└── items/ open source projectin suitable
+├── Free to use
+├── Source disclosure required when modifying + offering as a service
+└── Suited to individuals/small open-source projects
 
-Enterprise Edition: upperfor license
-├── AGPL of 
-├── addition /supported included
-└──  customer upper
+Enterprise Edition: Commercial license
+├── Exempt from AGPL obligations
+├── Includes extra features/support
+└── Targets enterprise customers
 
-success : MongoDB(SSPL), Redis(RSALv2), MySQL(GPL+Commercial)
+Examples: MongoDB (SSPL), Redis (RSALv2), MySQL (GPL + Commercial)
 ```
 
-## license of list
+## License Obligation Checklist
 
 ```markdown
-project deployment before confirmation:
-- [ ] all dependencyof license identification completed
-- [ ] license compatibility  verification completed
-- [ ] LICENSE dayin all 3 license included
-- [ ]  (NOTICE) day  (Apache 2.0 required)
-- [ ] GPL dependency for   items 
-- [ ] SPDX identification  dayin included
-- [ ] package.json/pyproject.tomlin license  people
+Check before distributing the project:
+- [ ] Licenses identified for all dependencies
+- [ ] License compatibility matrix verified
+- [ ] All third-party licenses included in the LICENSE file
+- [ ] Copyright notice (NOTICE) file written (required by Apache 2.0)
+- [ ] Source disclosure prepared if using GPL dependencies
+- [ ] SPDX identifiers included in source files
+- [ ] License field specified in package.json/pyproject.toml
 ```
