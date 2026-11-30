@@ -1,112 +1,112 @@
 ---
 name: rhetoric-patterns
-description: "numbercompany pattern library. speech-writer and debate-preparer agent persuasioncapability speech and buildingto do when reference. 'numbercompany', ' structure', 'persuasion technique' request when usage. However, actual presentation nature training scope outside."
+description: "Rhetoric pattern library. Referenced by the speech-writer and debate-preparer agents when building persuasive speeches and arguments. Use for requests such as 'rhetoric', 'argument structure', or 'persuasion techniques'. Note: actual presentation coaching and voice training are out of scope."
 ---
 
-# Rhetoric Patterns — numbercompany pattern library
+# Rhetoric Patterns — Rhetoric Pattern Library
 
-speech-writer / debate-preparer agent persuasioncapability numbercompany pattern.
+Rhetorical patterns that make the speech-writer / debate-preparer agents more persuasive.
 
-## speech structure pattern
+## Speech Structure Patterns
 
-### pattern 1: Monroe's Motivated Sequence
+### Pattern 1: Monroe's Motivated Sequence
 
-| stage | purpose | technique |
-|------|------|------|
-| 1. Attention (week) | during | statistics, story, question |
-| 2. Need (needed) | problem person | currentactual when, data present |
-| 3. Satisfaction  | present | specific approach, quality description |
-| 4. Visualization (visualization) | un- | nature/failure scenario |
-| 5. Action (action) | action also | specific , CTA |
+| Step | Purpose | Techniques |
+|------|---------|-----------|
+| 1. Attention | Capture interest | Shocking statistic, story, question |
+| 2. Need | Recognize the problem | Face reality, present data |
+| 3. Satisfaction | Present the solution | Concrete plan, logical explanation |
+| 4. Visualization | Imagine the future | Success/failure scenarios |
+| 5. Action | Prompt action | Concrete first step, CTA |
 
-**quality**: persuasion/proposal presentation, investment value, speech
+**Best for**: Persuasive/proposal talks, investor pitches, policy speeches
 
-### pattern 2: PREP (Point-Reason-Example-Point)
-
-```
-Point: " complete "
-Reason: "current un- cost annualbetween 30% increaseand basis whendocument"
-Example: "competitor A after person cost 40% reduction"
-Point: "according tofrom 3minutebasisto beforeexchange complete "
-```
-
-**quality**: , Q&A answer, meeting 
-
-### pattern 3: problem--profit (PSB)
+### Pattern 2: PREP (Point-Reason-Example-Point)
 
 ```
-Problem: current [problem] because [departmentquality result] occurrenceand 
-Solution: [proposal] through problem to do number 
-Benefit: through [specific profit] number 
+Point: "We need to complete our cloud migration this year."
+Reason: "Because our on-premises costs are rising 30% a year."
+Example: "Competitor A cut infrastructure costs by 40% after migrating."
+Point: "So we need to complete the cloud transition by Q3 this year."
 ```
 
-### pattern 4: story 
+**Best for**: Short remarks, Q&A answers, comments in meetings
+
+### Pattern 3: Problem–Solution–Benefit (PSB)
 
 ```
-1. day (situation setting)
-2. before (etc./problem)
-3. beforeexchangepoint (insight/decision)
-4. (action/result)
-5. (message)
+Problem: Right now, [problem] is causing [negative outcome].
+Solution: [Proposal] can solve this problem.
+Benefit: Through this, we can gain [specific benefit].
 ```
 
-## 3element
-
-| element | description | applied technique |
-|------|------|----------|
-| **Ethos**  | specialist qualification/ also | experience grade, specialistnature, nature |
-| **Pathos** (emotion) | audience emotion | story, , wheneach material |
-| **Logos**  | quality basis | data, statistics, persontotal |
-
-### presentation typeby proportion
-
-| presentation type | Ethos | Pathos | Logos |
-|----------|-------|--------|-------|
-| basisspeech | 30% | 40% | 30% |
-| investment value | 20% | 20% | 60% |
-| basisdepartment | 20% | 50% | 30% |
-| presentation | 30% | 10% | 60% |
-| crisis response | 40% | 30% | 30% |
-
-## structure (debate)
-
-### Toulmin model
+### Pattern 4: Storytelling Arc
 
 ```
-Claim (argument): [/]
- ← Data (basis): [companyactual/]
- ← Warrant (report): [basis→argument annual ]
- ← Backing : [report basis]
- ← Qualifier (Korean): "versusdepartmentminute case", "generalas"
- ← Rebuttal (counterargument): "However, [example situation]from..."
+1. Ordinary world (set the scene)
+2. Challenge (conflict/problem)
+3. Turning point (insight/decision)
+4. Change (action/result)
+5. Lesson (message)
 ```
 
-### counterargument response strategy
+## Aristotle's Three Appeals
 
-| strategy | description | examplewhen |
-|------|------|------|
-| acceptance after beforeexchange | daydepartment person after core re- | ", degree only duringKorean ..." |
-| | point beforeexchange | "cost not investment " |
-| response | versus present | "actual data report..." |
-| conditiondepartment acceptance | limitationquality person | " situationfrom degree, context..." |
+| Appeal | Description | Techniques |
+|--------|-------------|-----------|
+| **Ethos** (credibility) | Speaker's qualifications/trustworthiness | Mention experience, expertise, fairness |
+| **Pathos** (emotion) | Emotional resonance with the audience | Stories, analogies, visuals |
+| **Logos** (logic) | Logical grounds | Data, statistics, cause and effect |
 
-## numbercompanyquality value
+### Weighting by Talk Type
 
-| value | description | examplewhen |
-|------|------|------|
-| (Anaphora) | sentence whenwork | " to do number . ." |
-| versus (Antithesis) | versus structure | "work eachdegree tax, tax" |
-| minute (Rule of Three) | 3items | ", and, planbefore" |
-| numbercompany question (Rhetorical Q) | question | " ?" |
-| (Analogy) | Korean | "data whenversus " |
-| specialist utilization | specific figure | "3 1case company ..." |
+| Talk Type | Ethos | Pathos | Logos |
+|-----------|-------|--------|-------|
+| Keynote | 30% | 40% | 30% |
+| Investor pitch | 20% | 20% | 60% |
+| Motivational | 20% | 50% | 30% |
+| Academic | 30% | 10% | 60% |
+| Crisis response | 40% | 30% | 30% |
 
-## quality checklist
+## Argument Structure (for debates)
 
-| item | standard |
-|------|------|
-| structure | peopleKorean whenwork-duringbetween- |
-| core message | 1sentenceas summary possible |
-| Ethos/Pathos/Logos | 3element balanced |
-| CTA | specific action |
-| time qualitynature | minute 150(Korean standard) |
+### Toulmin Model
+
+```
+Claim: [conclusion/position]
+  ← Data: [facts/evidence]
+  ← Warrant: [logic connecting the data to the claim]
+  ← Backing: [support for the warrant]
+  ← Qualifier: "in most cases," "generally"
+  ← Rebuttal: "except in [exceptional situations]..."
+```
+
+### Strategies for Responding to Objections
+
+| Strategy | Description | Example |
+|----------|-------------|---------|
+| Concede and pivot | Grant part of it, then re-emphasize the core | "That's true, but what matters more is..." |
+| Reframing | Shift the perspective | "We should see this as an investment, not a cost" |
+| Counter-evidence | Present contrary evidence | "If you look at the actual data..." |
+| Conditional concession | Limited acknowledgment | "That holds in some situations, but in our context..." |
+
+## Rhetorical Devices
+
+| Device | Description | Example |
+|--------|-------------|---------|
+| Anaphora | Repeat the start of sentences | "We can do this. We must do this." |
+| Antithesis | Contrasting structure | "Don't think small — dream big" |
+| Rule of Three | List in threes | "Fast, accurate, and safe" |
+| Rhetorical question | Question with a known answer | "Is this really the best we can do?" |
+| Analogy | Compare to something familiar | "Data is the oil of the new era" |
+| Numbers | Concrete figures | "One cyberattack every 3 seconds..." |
+
+## Quality Checklist
+
+| Item | Standard |
+|------|---------|
+| Structure | Clear beginning–middle–end |
+| Key message | Summarizable in one sentence |
+| Ethos/Pathos/Logos | All three appeals balanced |
+| CTA | Concrete call to action |
+| Timing fit | ~150 words per minute |

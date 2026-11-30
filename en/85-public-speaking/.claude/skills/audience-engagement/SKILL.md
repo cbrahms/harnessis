@@ -1,108 +1,108 @@
 ---
 name: audience-engagement
-description: "audience strategy library. audience-analyst and rehearsal-coach agent audience analysis and presentation preparation to do when reference. 'audience analysis', 'presentation ', 'stage annual' request when usage. However, specialistperson scope outside."
+description: "Audience engagement strategy library. Referenced by the audience-analyst and rehearsal-coach agents for audience analysis and presentation preparation. Use for requests such as 'audience analysis', 'presentation nerves', or 'stagecraft'. Note: slide design and video editing are out of scope."
 ---
 
-# Audience Engagement — audience strategy
+# Audience Engagement — Audience Engagement Strategies
 
-audience-analyst / rehearsal-coach agent audience analysis and design competency .
+Strengthens the audience analysis and engagement design capabilities of the audience-analyst / rehearsal-coach agents.
 
-## audience analysis framework
+## Audience Analysis Framework
 
-### 5W audience analysis
+### 5W Audience Analysis
 
-| element | question | analysis point |
-|------|------|-----------|
-| Who | person | grade, specialistnature, personKRW, annualversus |
-| What | expected | information, , , person |
-| Why | | specialist/, basis, company |
-| Where | environmentperson | versus/person, venue, timeversus |
-| Worry | person | person, versus basis, |
+| Element | Question | What to Analyze |
+|---------|----------|-----------------|
+| Who | Who are they? | Seniority, expertise, headcount, age range |
+| What | What do they expect? | Information, inspiration, solutions, entertainment |
+| Why | Why are they attending? | Voluntary/mandatory, motivation, interests |
+| Where | What is the setting? | In person/online, venue, time of day |
+| Worry | What concerns them? | Sources of resistance, grounds for opposition, conflicts of interest |
 
-### audience typeby strategy
+### Strategy by Audience Type
 
-| audience type | nature | strategy |
-|----------|------|------|
-| quality | un- , degreedegree | action during, emotion |
-| duringquality | information insufficient, un-decision | data during, present |
-| qualityversusquality | versus | based , pointquality persuasion |
-| | Korean | value , minute degree |
-| expert | degree level | analysis, wheneach |
-| expert | backgrounddegree insufficient | /case, specialist minimization |
+| Audience Type | Characteristics | Strategy |
+|--------------|-----------------|----------|
+| Friendly | Already agrees, supportive | Focus on the call to action, emotional alignment |
+| Neutral | Lacks information, undecided | Data-driven, present both sides |
+| Hostile | Opposed | Establish common ground first, persuade gradually |
+| Mixed | Varied positions | Emphasize shared values, prevent division |
+| Expert | High knowledge level | Deep analysis, fresh perspectives |
+| Non-expert | Lacks background | Analogies/examples, minimize jargon |
 
-## technique ( 30)
+## Opening Techniques (first 30 seconds)
 
-| technique | examplewhen | and |
-|------|------|------|
-| statistics | "year Koreanfrom X only case..." | problem person |
-| quality question | "minute during Y Korean minute?" | also |
-| itemsperson story | "3year before ..." | empathy/ |
-| people | " " | basis |
-| current annual | " specialist whenfrom..." | i.e.whennature |
-| person | " ..." | |
+| Technique | Example | Effect |
+|-----------|---------|--------|
+| Shocking statistic | "Every year in Korea, X thousand cases of..." | Problem awareness |
+| Provocative question | "How many of you have experienced Y?" | Draws participation |
+| Personal story | "Three years ago, I..." | Empathy/credibility |
+| Counterintuitive claim | "What we thought we knew is wrong" | Curiosity |
+| In-the-room connection | "On your way here today..." | Immediacy |
+| Quotation | "Steve Jobs once said..." | Authority |
 
-## technique (degree 60)
+## Closing Techniques (final 60 seconds)
 
-| technique | description |
-|------|------|
-| KRWpoint | story provide |
-| action | "withinday when X reporttax" |
-| un- vision | "1year after ..." |
-| core | 3items core message re-organization |
-| question | questionas each also |
+| Technique | Description |
+|-----------|-------------|
+| Full circle | Provide the ending to the opening story |
+| Call to action | "When you get to work tomorrow, try X" |
+| Future vision | "A year from now, we will..." |
+| Key repetition | Restate the 3 key messages |
+| Lingering question | Prompt reflection with an open question |
 
-## presentation management
+## Managing Presentation Nerves
 
-### quality technique
+### Physical Techniques
 
-| technique | method | |
-|------|------|--------|
-| | 4 basis-7 withinbasis | presentation 5minute before |
-| | basis 2minute | presentation 10minute before |
-| degree technique | basis, each during | stage |
-| when | quality audience 3people each | presentation during |
+| Technique | Method | Timing |
+|-----------|--------|--------|
+| Diaphragmatic breathing | Inhale 4 seconds – exhale 7 seconds | 5 minutes before |
+| Power pose | Arms spread wide for 2 minutes | 10 minutes before |
+| Grounding | Press both feet into the floor, focus on sensation | On stage |
+| Eye-contact anchors | A triangle of 3 friendly audience members | During the talk |
 
-### persondegreequality technique
+### Cognitive Techniques
 
-| technique | method |
-|------|------|
-| | " = degree" |
-| visualization | naturequality presentation complete |
-| scenario | " degree? → also " |
-| preparation | " minute preparation" |
+| Technique | Method |
+|-----------|--------|
+| Reframing | "Nerves = energy" |
+| Visualization | Picture successfully finishing the talk |
+| Worst-case scenario | "What's the worst that could happen? → I'd still be okay" |
+| Preparation confidence | "I've prepared enough" |
 
-## quality communication
+## Nonverbal Communication
 
-### Mehrabian (emotion deliver standard)
+### Mehrabian's Rule (for conveying feelings)
 
-| channel | proportion | core |
-|------|------|------|
-| (content) | 7% | message clarity |
-| nature (tone/within) | 38% | approx./within/ |
-| wheneach (table/) | 55% | /when/specialisttax |
+| Channel | Share | Focus |
+|---------|-------|-------|
+| Verbal (content) | 7% | Message clarity |
+| Vocal (tone/pace) | 38% | Emphasis/pace/pauses |
+| Visual (expression/gesture) | 55% | Gestures/eye contact/posture |
 
-### stage utilization
+### Using the Stage
 
 ```
-stage 3:
-├── : /problem basis
-├── during: core message/current
-└── : un-//vision
+Three stage zones:
+├── Left: past/problem stories
+├── Center: key message/present
+└── Right: future/solution/vision
 
- rule:
-- point beforeexchange when 
-- core message duringfrom
-- Q&A audience directionas 
-- during degree 
+Movement rules:
+- Change zones when switching points
+- Deliver key messages from center
+- Move toward the audience for Q&A
+- Don't talk while moving
 ```
 
-## quality checklist
+## Quality Checklist
 
-| item | standard |
-|------|------|
-| audience analysis | 5W identify |
-| | 30 within during |
-| core message | 3items within |
-| | CTA included |
-| time allocation | minute 150, 2minute |
-| rehearsal | minimum 3, 1 |
+| Item | Standard |
+|------|---------|
+| Audience analysis | All 5Ws identified |
+| Opening | Captures attention within 30 seconds |
+| Key messages | 3 or fewer |
+| Closing | Includes a CTA |
+| Timing | ~150 words per minute, ~2 minutes per slide |
+| Rehearsal | At least 3 times, one of them recorded |
