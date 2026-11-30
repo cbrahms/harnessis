@@ -1,134 +1,134 @@
 ---
 name: checklist-design
-description: "checklist design principle. checklist-designer agent execution inspectiontable and quality designto do when reference. 'checklist design', 'quality ', 'inspectiontable writing' request when usage. However, checklist development specialist whensystem building scope outside."
+description: "Checklist design principles. Referenced by the checklist-designer agent when designing execution checklists and quality gates. Use for requests such as 'checklist design', 'quality gate', or 'write an inspection checklist'. Note: developing checklist apps and building automation systems are out of scope."
 ---
 
-# Checklist Design — checklist design principle
+# Checklist Design — Checklist Design Principles
 
-checklist-designer agent checklist quality design principle and pattern.
+Design principles and patterns that raise the quality of the checklist-designer agent's checklists.
 
-## checklist type classification
+## Checklist Types
 
-### Atul Gawande classification (The Checklist Manifesto)
+### Atul Gawande's Classification (The Checklist Manifesto)
 
-| type | description | usage timing |
-|------|------|----------|
-| DO-CONFIRM | task after confirm | specialist basis00M dependency degree |
-| READ-DO | orderversus execution | reportspecialist/basis task/risk task |
-| COMMUNICATION | team between information deliver | personnumberpersontotal, versus |
+| Type | Description | When to Use |
+|------|-------------|-------------|
+| DO-CONFIRM | Confirm after doing | Experts work from memory but prevent omissions |
+| READ-DO | Read and execute in order | Novices/infrequent tasks/high-risk tasks |
+| COMMUNICATION | Pass information between teams | Handoffs, shift changes |
 
-### SOP annualtotal type
+### SOP-Linked Types
 
-| checklist type | SOP mapping | examplewhen |
-|---------------|---------|------|
-| companybefore inspection | procedure whenwork before preparation confirm | equipment inspection, re- preparation |
-| stageby confirm | each procedure stage complete confirm | , quality company |
-| complete verify | procedure after result confirm | final number, personnumber standard |
-| basis company | cyclequality operations status inspection | monthbetween planbefore inspection, minutebasis company |
+| Checklist Type | SOP Mapping | Examples |
+|---------------|-------------|----------|
+| Pre-check | Confirm preparation before starting the procedure | Equipment check, material preparation |
+| Step confirmation | Confirm each procedure step is complete | Process check, quality inspection |
+| Completion verification | Confirm results after the procedure ends | Final inspection, acceptance criteria |
+| Periodic audit | Periodic operational status check | Monthly safety inspection, quarterly audit |
 
-## checklist writing 7principle
+## 7 Principles of Checklist Writing
 
 ### 1. MECE (Mutually Exclusive, Collectively Exhaustive)
-- item between during None
-- overall 
-- categoryby 
+- No overlap between items
+- Full coverage with nothing missing
+- Grouped by category
 
-### 2. item = confirm
-** example**: "from status and annual confirm"
-** example**: "from process execution duringpersondegree confirm" + " ping confirm"
+### 2. One Item = One Check
+**Bad**: "Check the server status and network connection"
+**Good**: "Confirm the server process is running" + "Confirm the network responds to ping"
 
-### 3. verify possibleKorean standard specify
-** example**: " also qualityKoreandegree confirm"
-** example**: " also 18~22°C scopepersondegree confirm ( position: during from)"
+### 3. State Verifiable Criteria
+**Bad**: "Check that the temperature is appropriate"
+**Good**: "Confirm the temperature is within 18–22°C (measured at: center sensor)"
 
-### 4. 5~9item rule (Killer Items during)
-- overall item during core risk item only by
-- 9item exceeding when category minute
-- " also planbeforeKorean item" 
+### 4. 5–9 Item Rule (focus on killer items)
+- Select only the critical-risk items from the full list
+- Split into categories if over 9 items
+- Boldly remove "items that are safe to drop"
 
-### 5. order = task flow
-- actual task order and dayvalue
-- dependency total reflected (A complete after B)
+### 5. Order = Workflow
+- Matches the actual work order
+- Reflects dependencies (B after A is complete)
 
-### 6. example processing 
-- fail when action procedure specify
-- standard included
+### 6. Exception Paths
+- State the action to take on failure
+- Include escalation criteria
 
-### 7. cyclequality items
-- usage feedback reflected (minutebasis 1)
-- company/personwhen after i.e.when 
+### 7. Periodic Revision
+- Incorporate usage feedback (quarterly)
+- Update immediately after accidents/incidents
 
-## checklist template
+## Checklist Templates
 
-### READ-DO checklist (stageby execution)
-
-```markdown
-# [taskpeople] checklist
-- version: v1.0 | final revision: 2025-01-15 | person: 
-
-## companybefore preparation
--  needed tool/re- preparation?
--  task authority confirm?
--  before stage deliverable personnumber?
-
-## execution stage
--  stage 1: [specific action] → standard: [figure/condition]
--  stage 2: [specific action] → standard: [figure/condition]
--  stage 3: [specific action] → standard: [figure/condition]
-
-## complete confirm
--  deliverable standard : [standard]
--  next stage person responsibleto persontotal?
-
-## fail when action
-- standard un- item → [person responsible]to reporting
-- re-task needed when → [procedure] reference
-```
-
-### DO-CONFIRM checklist (companyafter confirm)
+### READ-DO Checklist (step-by-step execution)
 
 ```markdown
-# [taskpeople] confirm checklist
-- daywhen: ______ | confirmspecialist: ______
+# [Task name] Checklist
+- Version: v1.0 | Last modified: 2025-01-15 | Approved by: [Approver]
 
-| # | confirm item | standard | result | notes |
-|---|----------|------|------|------|
-| 1 | [item] | [standard] | □pass □fail | |
-| 2 | [item] | [standard] | □pass □fail | |
+## Preparation
+- [ ] Are the required tools/materials ready?
+- [ ] Is work authorization confirmed?
+- [ ] Have the previous step's outputs been handed over?
 
-- total ___case during pass ___case, fail ___case
-- fail action: ___________________
+## Execution Steps
+- [ ] Step 1: [specific action] → Criterion: [value/condition]
+- [ ] Step 2: [specific action] → Criterion: [value/condition]
+- [ ] Step 3: [specific action] → Criterion: [value/condition]
+
+## Completion Check
+- [ ] Does the output meet the criterion: [criterion]
+- [ ] Has it been handed over to the next step's owner?
+
+## On Failure
+- Items below standard → report to [owner]
+- If rework is needed → see [procedure]
 ```
 
-## quality design
+### DO-CONFIRM Checklist (after-the-fact confirmation)
 
-### standard setting
+```markdown
+# [Task name] Confirmation Checklist
+- Date/time: ______ | Checked by: ______
 
-| element | description |
-|------|------|
-| standard | company basis for minimum condition |
-| required item | mustwhen item (1case also failure when fail) |
-| optional item | fail also conditiondepartment and possible |
-| and standard | required 100% + optional N% or more |
-| conditiondepartment and | when action plan when Koreanwhenquality |
+| # | Check Item | Criterion | Result | Notes |
+|---|-----------|-----------|--------|-------|
+| 1 | [item] | [criterion] | □Pass □Fail | |
+| 2 | [item] | [criterion] | □Pass □Fail | |
 
-### review process
-
-```
-1. deliverable ( specialistto)
-2. checklist based review
-3. : PASS / CONDITIONAL / FAIL
-4. CONDITIONAL: when deadline setting → re-company
-5. FAIL: before stage exchange → re-task
+- ___ passed and ___ failed out of ___ total
+- Corrective action for failures: ___________________
 ```
 
-## checklist quality checklist
+## Quality Gate Design
 
-| item | standard |
-|------|------|
-| item number | category 5~9items |
-| verify standard | all item quality standard |
-| example | fail when action specify |
-| responsibilityspecialist | confirmspecialist/approver specify |
-| version information | version, date, approver |
-| consistency | SOP procedure document and day |
+### Setting Gate Criteria
+
+| Element | Description |
+|---------|-------------|
+| Entry criteria | Minimum conditions to undergo gate review |
+| Mandatory items | Must pass (a single failure means fail) |
+| Optional items | Conditional pass possible even if failed |
+| Pass criteria | 100% of mandatory + at least N% of optional |
+| Conditional pass | Temporarily allowed when a corrective action plan is submitted |
+
+### Gate Review Process
+
+```
+1. Submit outputs (to the gate owner)
+2. Checklist-based review
+3. Verdict: PASS / CONDITIONAL / FAIL
+4. CONDITIONAL: set a correction deadline → re-review
+5. FAIL: return to the previous step → rework
+```
+
+## Checklist Quality Meta-Checklist
+
+| Item | Standard |
+|------|---------|
+| Item count | 5–9 per category |
+| Verification criteria | Quantitative criterion on every item |
+| Exception path | Action on failure stated |
+| Responsible party | Checker/approver stated |
+| Version information | Version, date, approver |
+| Terminology consistency | Same terms as the SOP procedure |

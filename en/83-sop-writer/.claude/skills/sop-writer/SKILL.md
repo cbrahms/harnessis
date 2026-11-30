@@ -1,128 +1,128 @@
 ---
 name: sop-writer
-description: "standard operating procedure(SOP) agent team to processanalysis→procedure document→checklist→training materials→versionmanagementto Korean creation Full pipeline. 'SOP create it', 'standard operating procedurefrom writing', 'work procedurefrom', 'task ', 'operations procedure', 'procedure document writingplease do', 'checklist create it', 'work process document' etc. SOP writing before skill usage. existing process document procedure document·checklist·training materials writing degreeKRW. However, actual BPM whensystem building, workflow specialist development, ISO authentication company versus is outside this skill's scope."
+description: "A full pipeline where an agent team collaborates to produce a Standard Operating Procedure (SOP) from process analysis → procedure → checklists → training materials → version control in one pass. Use this skill for all SOP writing, such as 'create an SOP', 'write a standard operating procedure', 'work procedure', 'operations manual', 'operating procedure', 'write a procedure document', 'make a checklist', or 'document a business process'. If existing process documents are available, supports writing the procedure, checklists, and training materials. Note: building real BPM systems, developing workflow automation engines, and handling ISO certification audits on the user's behalf are outside this skill's scope."
 ---
 
-# SOP Writer — standard operating procedure Full pipeline
+# SOP Writer — Full Standard Operating Procedure Pipeline
 
-standard operating procedure(SOP) processanalysis→procedure document→checklist→training materials→versionmanagement An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce an SOP's process analysis → procedure → checklists → training materials → version control in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| process-analyst | `.claude/agents/process-analyst.md` | current work flow analysis, SIPOC, RACI | process-analyst |
-| procedure-writer | `.claude/agents/procedure-writer.md` | stageby procedure document writing, decision-making minutebasis | procedure-writer |
-| checklist-designer | `.claude/agents/checklist-designer.md` | execution inspectiontable, quality design | checklist-designer |
-| training-developer | `.claude/agents/training-developer.md` | training guide, scenario annual, assessment document | training-developer |
-| version-controller | `.claude/agents/version-controller.md` | version management, cross-verification | version-controller |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| process-analyst | `.claude/agents/process-analyst.md` | Current workflow analysis, SIPOC, RACI | process-analyst |
+| procedure-writer | `.claude/agents/procedure-writer.md` | Step-by-step procedure, decision branches | procedure-writer |
+| checklist-designer | `.claude/agents/checklist-designer.md` | Execution checklists, quality gate design | checklist-designer |
+| training-developer | `.claude/agents/training-developer.md` | Training guide, scenario exercises, assessment questions | training-developer |
+| version-controller | `.claude/agents/version-controller.md` | Version control, cross-validation | version-controller |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **target process**: work/procedure regarding SOPperson
- - **applied scope**: target departmentfrom/team/
- - ** requirement** (optional): related , authentication(ISO, HACCP etc.)
- - **existing document** (optional): current , work technicalfrom, 
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. If existing files are provided, copy them to `_workspace/`and skip the corresponding Phase
+    - **Target process**: Which work/procedure the SOP covers
+    - **Scope**: Target departments/teams/organization
+    - **Regulatory requirements** (optional): Relevant laws, certifications (ISO, HACCP, etc.)
+    - **Existing documents** (optional): Current manuals, job descriptions, policy handbooks
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing files are provided, copy them to `_workspace/` and skip the corresponding Phase
 5. Determine the **execution mode** based on the scope of the request
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
-| 1 | process analysis | analyst | None | `_workspace/01_process_analysis.md` |
-| 2 | procedure document writing | writer | task 1 | `_workspace/02_procedure_document.md` |
-| 3a | checklist design | designer | task 2 | `_workspace/03_checklists.md` |
-| 3b | training materials work | developer | task 2 | `_workspace/04_training_materials.md` |
-| 4 | version management and verify | controller | task 3a, 3b | `_workspace/05_version_control.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Process analysis | analyst | None | `_workspace/01_process_analysis.md` |
+| 2 | Procedure writing | writer | Task 1 | `_workspace/02_procedure_document.md` |
+| 3a | Checklist design | designer | Task 2 | `_workspace/03_checklists.md` |
+| 3b | Training materials | developer | Task 2 | `_workspace/04_training_materials.md` |
+| 4 | Version control and validation | controller | Tasks 3a, 3b | `_workspace/05_version_control.md` |
 
-task 3a(checklist) and 3b(training materials) ** execution**. task 2(procedure document) only dependency.
+Tasks 3a (checklists) and 3b (training) **run in parallel**. Both depend only on Task 2 (procedure).
 
-**teamKRW between flow:**
-- analyst complete → writerto process flow+RACI+example deliver, designerto quality degreepoint deliver
-- writer complete → designerto verify standard deliver, developerto difficulty stage+actualnumber case deliver
-- designer complete → developerto checklist usage deliver
-- controller all deliverable cross-verification. 🔴 required revision findings when Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds)
+**Inter-agent communication flow:**
+- analyst done → sends process flowchart + RACI + exception paths to writer, quality gate points to designer
+- writer done → sends verification criteria to designer, difficult steps + common mistakes to developer
+- designer done → sends checklist usage instructions to developer
+- controller cross-validates all deliverables. On finding a 🔴 Must Fix: request a revision from the relevant agent → rework → re-verify (up to 2 rounds)
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` Verify all files in the directory
-2. verify reportConfirm that all critical revisions from the review report have been addressed
+1. Verify all files in `_workspace/`
+2. Confirm that every 🔴 Must Fix in the validation report has been addressed
 3. Report the final summary to the user:
- - process analysis — `01_process_analysis.md`
- - tablelevel procedure document — `02_procedure_document.md`
- - checklist tax — `03_checklists.md`
- - training materials — `04_training_materials.md`
- - version management and verify — `05_version_control.md`
+    - Process analysis — `01_process_analysis.md`
+    - Standard procedure — `02_procedure_document.md`
+    - Checklist set — `03_checklists.md`
+    - Training materials — `04_training_materials.md`
+    - Version control and validation — `05_version_control.md`
 
-## task scaleby mode
+## Scope-Based Modes
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "SOP create it", "procedure document overall" | **Full pipeline** | 5people beforeKRW |
-| " process procedure document only " | **procedure document mode** | analyst + writer + controller |
-| "checklist only create it" (procedure document provide) | **checklist mode** | designer + controller |
-| "training materials create it" (procedure document provide) | **training mode** | developer + controller |
-| " procedure document reviewplease do" | **review mode** | controller |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Create an SOP", "full procedure" | **Full Pipeline** | All 5 agents |
+| "Just write the procedure for this process" | **Procedure Mode** | analyst + writer + controller |
+| "Just make checklists" (procedure provided) | **Checklist Mode** | designer + controller |
+| "Make training materials" (procedure provided) | **Training Mode** | developer + controller |
+| "Review this procedure" | **Review Mode** | controller alone |
 
-**existing file utilization**: user existing procedure document, etc. provide applicable stage case.
+**Using existing files**: If the user provides existing procedures, manuals, etc., skip the corresponding stages.
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| existing document None | user person based process re-composition, tablelevel reference |
-| requirement people | applicable day framework web searchas research |
-| agent failure | Retry once -> proceed without that deliverable, verify report specify |
-| verifyfrom 🔴 findings | Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds) |
-| process | process minuteto eacheach SOP creation |
+| Error Type | Strategy |
+|-----------|----------|
+| No existing documents | Reconstruct the process through user interviews (chat), referencing industry standards |
+| Regulatory requirements unclear | Research the industry's general regulatory framework with web search |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable and note the gap in the validation report |
+| 🔴 found in validation | Request a revision from the relevant agent → rework → re-verify (up to 2 rounds) |
+| Process too complex | Split into subprocesses and produce an SOP for each |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: " KRW joining processing process SOP create it. personcompanyteam target 50person scale company."
-**expected result**:
-- process analysis: hiring→joiningfrom→whensystemetc.record→equipmentdegreegrade→training→OJT flow
-- procedure document: stageby detailed procedure + RACI + decision-making minutebasis
-- checklist: joining before/day/1weekday/1months inspectiontable
-- training materials: personcompanyperson responsible training guide + scenario annual + assessment document
-- verify: consistency matrix beforeitem confirm
+### Happy Path
+**Prompt**: "Create an SOP for onboarding new employees. It's for the HR team at a 50-person company."
+**Expected result**:
+- Process analysis: Flowchart of offer confirmed → onboarding paperwork → system registration → equipment issue → training → OJT
+- Procedure: Detailed step-by-step procedure + RACI + decision branches
+- Checklists: Pre-start / day one / first week / first month checklists
+- Training: HR staff training guide + scenario exercises + assessment questions
+- Validation: All consistency matrix items confirmed
 
-### existing document utilization flow
-**Prompt**: " work checklist training materials create it" + file provide
-**expected result**:
-- process analysis and procedure document writing case
-- providedone `_workspace/02_procedure_document.md` organization
-- designer + developer + controller deploy
+### Existing Document Flow
+**Prompt**: "Make checklists and training materials from this work manual" + manual file provided
+**Expected result**:
+- Process analysis and procedure writing skipped
+- Provided manual organized into `_workspace/02_procedure_document.md`
+- designer + developer + controller deployed
 
-### error flow
-**Prompt**: " team work SOP create it, related document "
-**expected result**:
-- analysis work content regarding userto question
-- answer basedas process re-composition
-- verify report "user person based writing — current verify needed" specify
+### Error Flow
+**Prompt**: "Create an SOP for our team's work — there are no related documents"
+**Expected result**:
+- Analyst asks the user about the work
+- Process reconstructed from the answers
+- Validation report notes "Written from user interviews — needs on-the-floor validation"
 
-## agentby extension skill
+## Agent Extension Skills
 
-| extension skill | | target agent | role |
-|----------|------|-------------|------|
-| process-mapping | `.claude/skills/process-mapping/SKILL.md` | process-analyst | SIPOC, VSM, RACI, Swim Lane mapping method |
-| checklist-design | `.claude/skills/checklist-design/SKILL.md` | checklist-designer | checklist type, 7principle, quality design |
+| Extension Skill | Path | Target Agent | Role |
+|----------------|------|-------------|------|
+| process-mapping | `.claude/skills/process-mapping/SKILL.md` | process-analyst | SIPOC, VSM, RACI, swim lane mapping methodology |
+| checklist-design | `.claude/skills/checklist-design/SKILL.md` | checklist-designer | Checklist types, 7 principles, quality gate design |
