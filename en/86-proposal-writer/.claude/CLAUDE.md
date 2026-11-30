@@ -1,37 +1,37 @@
 # Proposal Writer Harness
 
-proposal clientanalysis→solutiondesign→price→differentiation→specialistperson A harness where an agent team collaborates to produce deliverables.
+A harness where an agent team collaborates to produce a proposal: client analysis → solution design → pricing → differentiation → design.
 
-## structure
+## Structure
 
 ```
 .claude/
 ├── agents/
-│ ├── client-analyst.md — client analysis (, decision-makingstructure, competitionsituation)
-│ ├── solution-architect.md — solution design (technical/service composition, implementation plan)
-│ ├── pricing-strategist.md — price strategy (KRW, price model, ROI)
-│ ├── differentiator.md — differentiation strategy (USP, competitionadvantage, reference)
-│ └── proposal-designer.md — proposal integration and cross-verification (composition, specialistperson, QA)
+│   ├── client-analyst.md        — Client analysis (needs, decision structure, competitive landscape)
+│   ├── solution-architect.md    — Solution design (technology/service composition, implementation plan)
+│   ├── pricing-strategist.md    — Pricing strategy (cost, pricing model, ROI)
+│   ├── differentiator.md        — Differentiation strategy (USP, competitive advantage, references)
+│   └── proposal-designer.md     — Proposal integration and cross-validation (structure, design, QA)
 ├── skills/
-│ ├── proposal-writer/
-│ │ └── SKILL.md — Orchestrator (team , workflow, error handling)
-│ ├── roi-calculator/
-│ │ └── SKILL.md — ROI calculation framework (pricing-strategist extension)
-│ └── win-theme-builder/
-│ └── SKILL.md — Win Theme building (differentiator extension)
-└── CLAUDE.md — file
+│   ├── proposal-writer/
+│   │   └── SKILL.md             — Orchestrator (team coordination, workflow, error handling)
+│   ├── roi-calculator/
+│   │   └── SKILL.md             — ROI calculation framework (extends pricing-strategist)
+│   └── win-theme-builder/
+│       └── SKILL.md             — Win theme building (extends differentiator)
+└── CLAUDE.md                    — This file
 ```
 
-## usage
+## Usage
 
-`/proposal-writer` skill , "proposal create it" specialistannual request.
+Trigger the `/proposal-writer` skill, or make a natural language request such as "write a proposal."
 
-## deliverable
+## Deliverables
 
-all deliverable `_workspace/` save:
-- `00_input.md` — user input organization
-- `01_client_analysis.md` — client analysis report
-- `02_solution_design.md` — solution designfrom
-- `03_pricing_model.md` — price strategyfrom
-- `04_differentiation.md` — differentiation strategyfrom
-- `05_final_proposal.md` — final proposal and verify report
+All deliverables are stored in the `_workspace/` directory:
+- `00_input.md` — Organized user input
+- `01_client_analysis.md` — Client analysis report
+- `02_solution_design.md` — Solution design
+- `03_pricing_model.md` — Pricing strategy
+- `04_differentiation.md` — Differentiation strategy
+- `05_final_proposal.md` — Final proposal and validation report

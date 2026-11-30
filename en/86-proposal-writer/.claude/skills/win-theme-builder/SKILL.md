@@ -1,110 +1,110 @@
 ---
 name: win-theme-builder
-description: "Win Theme building framework. differentiator and client-analyst agent proposal core differentiation message buildingto do when reference. 'Win Theme', 'differentiation strategy', 'competition advantage' request when usage. However, competitor report collection scope outside."
+description: "Win theme building framework. Referenced by the differentiator and client-analyst agents when building a proposal's core differentiation messages. Use for requests such as 'win theme', 'differentiation strategy', or 'competitive advantage'. Note: gathering competitor intelligence and bid rigging are out of scope."
 ---
 
-# Win Theme Builder — Win Theme building framework
+# Win Theme Builder — Win Theme Building Framework
 
-differentiator / client-analyst agent proposal differentiation strategy .
+Strengthens the proposal differentiation strategy of the differentiator / client-analyst agents.
 
-## Win Theme definition
+## Defining a Win Theme
 
 ```
-Win Theme = client core + only differentiation competency + people possibleKorean basis
+Win theme = client's core need + our unique differentiating capability + provable evidence
 
-official:
-"[client] [core task] basis for
- [ differentiation competency]as
- [quality performance] nature"
+Formula:
+"To solve [core challenge], [client]
+ will achieve [quantified result]
+ through [our differentiating capability]."
 ```
 
-## Win Theme development process
+## Win Theme Development Process
 
-### 1stage: client Hot Button analysis
+### Step 1: Analyze the Client's Hot Buttons
 
-| analysis item | | analysis point |
-|----------|------|-----------|
-| official requirements | RFP/RFI | specifydone assessment standard, duringvalue |
-| official | companybefore un-, total | , valuequality context |
-| decision-making structure | , stakeholder | finaldecisionspecialist priority |
-| failure | failure case | and degree |
+| What to Analyze | Source | Focus |
+|----------------|--------|-------|
+| Formal requirements | RFP/RFI | Stated evaluation criteria and weights |
+| Informal needs | Pre-meetings, industry trends | Real concerns, political context |
+| Decision structure | Org chart, stakeholders | Final decision-maker's priorities |
+| Fear of failure | Past failures | What they don't want to repeat |
 
-### 2stage: competition positioning
+### Step 2: Competitive Positioning
 
-| minute | | competition A | competition B |
-|------|------|--------|--------|
-| strength 1 | ★★★ | ★★ | ★ |
-| strength 2 | ★★ | ★★★ | ★★ |
-| weakness 1 | ★ | ★★ | ★★★ |
+| | Us | Competitor A | Competitor B |
+|---|----|-------------|-------------|
+| Strength 1 | ★★★ | ★★ | ★ |
+| Strength 2 | ★★ | ★★★ | ★★ |
+| Weakness 1 | ★ | ★★ | ★★★ |
 
-**Ghost strategy** (competitor weakness between departmenteach):
-- directly prohibited
-- " X competency duringKorean ..." between 
-- assessment standard strength reflectedrecord 
+**Ghosting strategy** (indirectly highlighting competitor weaknesses):
+- No direct disparagement
+- Emphasize indirectly in the form "Why our X capability matters..."
+- Frame things so the evaluation criteria reflect our strengths
 
-### 3stage: Win Theme sentence structure
+### Step 3: Structure the Win Theme Statements
 
-#### Theme typeby pattern
+#### Patterns by Theme Type
 
-| type | pattern | examplewhen |
-|------|------|------|
-| results based | "Xcase company projectfrom done..." | "47case buildingas done specialistnature" |
-| technical based | "day X provide..." | "day actualtime analysis degreeKRW platform" |
-| team based | "Xyear experience expert Npeople..." | "pyeongbalanced 15year experience PM 3people before deploy" |
-| cost based | "X% TCO..." | "competition versus 30% 5year TCO" |
-| risk based | "X through risk ..." | "stageby verifyas implementation risk minimization" |
+| Type | Pattern | Example |
+|------|---------|---------|
+| Track record | "Proven across X similar projects..." | "Expertise proven across 47 financial-sector implementations" |
+| Technology | "The only one that offers X..." | "The only platform that supports real-time analytics" |
+| Team | "N experts with X years of experience..." | "3 dedicated PMs averaging 15 years of experience" |
+| Cost | "With X% lower TCO..." | "5-year TCO 30% lower than competitors" |
+| Risk | "Eliminating risk through X..." | "Minimizing implementation risk through stage-by-stage verification" |
 
-## proposal overall Win Theme consistency
+## Win Theme Consistency Across the Proposal
 
 ### Theme Matrix
 
-| Win Theme | Executive Summary | solution | price | reference | team composition |
-|-----------|------------------|--------|------|---------|--------|
-| Theme 1: specialistnature | ○ | ○ | | ○ | ○ |
-| Theme 2: cost | ○ | | ○ | ○ | |
-| Theme 3: riskmanagement | ○ | ○ | | | ○ |
+| Win Theme | Executive Summary | Solution | Pricing | References | Team |
+|-----------|------------------|----------|---------|-----------|------|
+| Theme 1: Expertise | ○ | ○ | | ○ | ○ |
+| Theme 2: Cost efficiency | ○ | | ○ | ○ | |
+| Theme 3: Risk management | ○ | ○ | | | ○ |
 
-**principle**: all Win Theme proposal all key section through .
+**Principle**: Every win theme should run through every major section of the proposal.
 
-## differentiation type
+## Types of Differentiation Evidence
 
-| type | persuasioncapability | examplewhen |
-|----------|--------|------|
-| quality results | ★★★★★ | "clientcompany sales 23% increase" |
-| client recommendationfrom | ★★★★ | "XX CIO recommendationfrom" |
-| authentication/number | ★★★★ | "AWS Advanced Partner" |
-| /IP | ★★★ | "related 3case report" |
-| case annual | ★★★ | "company project detailed case" |
-| team capability | ★★ | "teamKRW pyeongbalanced experience 12year" |
+| Evidence Type | Persuasiveness | Example |
+|--------------|---------------|---------|
+| Quantified results | ★★★★★ | "Client revenue up 23%" |
+| Client testimonial | ★★★★ | "Letter of recommendation from XX Group's CIO" |
+| Certifications/awards | ★★★★ | "AWS Advanced Partner" |
+| Patents/IP | ★★★ | "3 related patents held" |
+| Case study | ★★★ | "Detailed case from a similar project" |
+| Team background | ★★ | "Team members average 12 years of experience" |
 
-## Executive Summary Win Theme 
+## Inserting Win Themes into the Executive Summary
 
 ```markdown
-## Executive Summary structure
+## Executive Summary Structure
 
-1. client situation empathy (2~3sentence)
- → "company Korean [task] "
+1. Empathize with the client's situation (2–3 sentences)
+   → "We deeply understand the [challenge] your organization faces."
 
-2. Win Theme 1 (1document)
- → [core competency] +  + [expected performance]
+2. Declare Win Theme 1 (1 paragraph)
+   → [core capability] + [evidence] + [expected result]
 
-3. Win Theme 2 (1document)
- → [core competency] +  + [expected performance]
+3. Declare Win Theme 2 (1 paragraph)
+   → [core capability] + [evidence] + [expected result]
 
-4. Win Theme 3 (1document)
- → [core competency] +  + [expected performance]
+4. Declare Win Theme 3 (1 paragraph)
+   → [core capability] + [evidence] + [expected result]
 
-5. vision present (2~3sentence)
- → " proposal actualcurrent [un- status]"
+5. Present the vision (2–3 sentences)
+   → "When this proposal is realized, [future state]."
 ```
 
-## quality checklist
+## Quality Checklist
 
-| item | standard |
-|------|------|
-| Theme number | 2~4items (exceeding when duringcapability minute) |
-| client annual | each Theme client Hot Button and mapping |
-| differentiation | competitor argumentto do number content |
-| | each Theme quality 1items or more |
-| consistency | proposal before section Theme |
-| Ghost | competitor weakness between departmenteach |
+| Item | Standard |
+|------|---------|
+| Number of themes | 2–4 (more dilutes focus) |
+| Client connection | Each theme mapped to a client hot button |
+| Differentiation | Content competitors can't easily claim |
+| Evidence | At least 1 quantified proof point per theme |
+| Consistency | Themes run through every section of the proposal |
+| Ghosting | Competitor weaknesses highlighted indirectly |

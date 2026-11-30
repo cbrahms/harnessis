@@ -1,131 +1,131 @@
 ---
 name: proposal-writer
-description: "proposal agent team to clientanalysis→solutiondesign→price→differentiation→specialistpersonto Korean creation Full pipeline. 'proposal create it', 'proposal writing', 'RFP response', ' proposal', 'technical proposal', 'company proposal', 'project proposal', ' proposal', 'service proposal', 'solution proposal' etc. proposal writing before skill usage. existing client analysis solution design price·differentiation·integration writing degreeKRW. However, actual whensystem etc.record, beforespecialisttotalapprox., quality proposal person/person is outside this skill's scope."
+description: "A full pipeline where an agent team collaborates to produce a proposal from client analysis → solution design → pricing → differentiation → design in one pass. Use this skill for all proposal writing, such as 'write a proposal', 'create a proposal', 'RFP response', 'sales proposal', 'technical proposal', 'business proposal', 'project proposal', 'bid proposal', 'service proposal', or 'solution proposal'. If client analysis or solution design already exists, supports pricing, differentiation, and integration. Note: registering in actual bidding systems, e-contracting, and physically printing/binding proposals are outside this skill's scope."
 ---
 
-# Proposal Writer — proposal writing Full pipeline
+# Proposal Writer — Full Proposal Writing Pipeline
 
-proposal clientanalysis→solutiondesign→price→differentiation→specialistperson An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce a proposal's client analysis → solution design → pricing → differentiation → design in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| client-analyst | `.claude/agents/client-analyst.md` | client , decision-makingstructure, competitionsituation | client-analyst |
-| solution-architect | `.claude/agents/solution-architect.md` | solution composition, implementation plan, WBS | solution-architect |
-| pricing-strategist | `.claude/agents/pricing-strategist.md` | KRW, price model, ROI | pricing-strategist |
-| differentiator | `.claude/agents/differentiator.md` | USP, competitionadvantage, Win Theme | differentiator |
-| proposal-designer | `.claude/agents/proposal-designer.md` | integration composition, specialistperson, cross-verification | proposal-designer |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| client-analyst | `.claude/agents/client-analyst.md` | Client needs, decision structure, competitive landscape | client-analyst |
+| solution-architect | `.claude/agents/solution-architect.md` | Solution composition, implementation plan, WBS | solution-architect |
+| pricing-strategist | `.claude/agents/pricing-strategist.md` | Cost, pricing model, ROI | pricing-strategist |
+| differentiator | `.claude/agents/differentiator.md` | USP, competitive advantage, win themes | differentiator |
+| proposal-designer | `.claude/agents/proposal-designer.md` | Integration, design, cross-validation | proposal-designer |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **client**: clientcompanypeople, , scale
- - **proposal target**: /service/project
- - **RFP** (optional): RFP/RFI document
- - **competition situation** (optional): competitor
- - **existing material** (optional): before proposal, company itemsfrom, results material
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. If existing files are provided, copy them to `_workspace/`and skip the corresponding Phase
+    - **Client**: Company name, industry, size
+    - **What is being proposed**: Product/service/project
+    - **RFP** (optional): RFP/RFI document
+    - **Competitive situation** (optional): Known competitors
+    - **Existing material** (optional): Previous proposals, company profile, track record
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing files are provided, copy them to `_workspace/` and skip the corresponding Phase
 5. Determine the **execution mode** based on the scope of the request
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
-| 1 | client analysis | analyst | None | `_workspace/01_client_analysis.md` |
-| 2a | solution design | architect | task 1 | `_workspace/02_solution_design.md` |
-| 2b | differentiation strategy | differentiator | task 1 | `_workspace/04_differentiation.md` |
-| 3 | price strategy | strategist | task 1, 2a | `_workspace/03_pricing_model.md` |
-| 4 | proposal integration and verify | designer | task 2a, 2b, 3 | `_workspace/05_final_proposal.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Client analysis | analyst | None | `_workspace/01_client_analysis.md` |
+| 2a | Solution design | architect | Task 1 | `_workspace/02_solution_design.md` |
+| 2b | Differentiation strategy | differentiator | Task 1 | `_workspace/04_differentiation.md` |
+| 3 | Pricing strategy | strategist | Tasks 1, 2a | `_workspace/03_pricing_model.md` |
+| 4 | Proposal integration and validation | designer | Tasks 2a, 2b, 3 | `_workspace/05_final_proposal.md` |
 
-task 2a(solution) and 2b(differentiation) ** execution**. task 1(clientanalysis) only dependency.
+Tasks 2a (solution) and 2b (differentiation) **run in parallel**. Both depend only on Task 1 (client analysis).
 
-**teamKRW between flow:**
-- analyst complete → architectto requirements+technicalenvironment deliver, differentiatorto competitionanalysis+company deliver, strategistto budget+priceinformation deliver
-- architect complete → strategistto KRW element deliver, differentiatorto technical gapbypoint deliver
-- differentiator complete → strategistto value message deliver
-- strategist complete → designerto price strategyfrom deliver
-- designer all deliverable cross-verification. 🔴 required revision findings when Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds)
+**Inter-agent communication flow:**
+- analyst done → sends requirements + technical environment to architect, competitive analysis + interests to differentiator, budget + pricing information to strategist
+- architect done → sends cost elements to strategist, technical differentiators to differentiator
+- differentiator done → sends value messages to strategist
+- strategist done → sends the pricing strategy to designer
+- designer cross-validates all deliverables. On finding a 🔴 Must Fix: request a revision from the relevant agent → rework → re-verify (up to 2 rounds)
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` Verify all files in the directory
-2. verify reportConfirm that all critical revisions from the review report have been addressed
+1. Verify all files in `_workspace/`
+2. Confirm that every 🔴 Must Fix in the validation report has been addressed
 3. Report the final summary to the user:
- - client analysis — `01_client_analysis.md`
- - solution design — `02_solution_design.md`
- - price strategy — `03_pricing_model.md`
- - differentiation strategy — `04_differentiation.md`
- - final proposal — `05_final_proposal.md`
+    - Client analysis — `01_client_analysis.md`
+    - Solution design — `02_solution_design.md`
+    - Pricing strategy — `03_pricing_model.md`
+    - Differentiation strategy — `04_differentiation.md`
+    - Final proposal — `05_final_proposal.md`
 
-## task scaleby mode
+## Scope-Based Modes
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "proposal create it", "RFP response" | **Full pipeline** | 5people beforeKRW |
-| " RFP solution designplease do" | **solution mode** | analyst + architect + designer |
-| "price only " (solution provide) | **price mode** | strategist + designer |
-| " proposal differentiation point reportplease do" | **differentiation mode** | differentiator + designer |
-| " proposal reviewplease do" | **review mode** | designer |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Write a proposal", "RFP response" | **Full Pipeline** | All 5 agents |
+| "Design a solution for this RFP" | **Solution Mode** | analyst + architect + designer |
+| "Just work out the pricing" (solution provided) | **Pricing Mode** | strategist + designer |
+| "Strengthen this proposal's differentiators" | **Differentiation Mode** | differentiator + designer |
+| "Review this proposal" | **Review Mode** | designer alone |
 
-**existing file utilization**: user RFP, existing proposal, company itemsfrom provide applicable content reflected.
+**Using existing files**: If the user provides an RFP, existing proposal, or company profile, reflect that content.
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| client information insufficient | /scalefrom file , userto core information question |
-| RFP None | user inputfrom requirements , proposal structure applied |
-| specialistcompany information None | userto strength/results question, minimum information differentiation composition |
-| web search failure | user provide material based task, "external data un-secure" specify |
-| agent failure | Retry once -> proceed without that deliverable |
-| verifyfrom 🔴 findings | Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds) |
+| Error Type | Strategy |
+|-----------|----------|
+| Insufficient client information | Infer a profile from industry/size and ask the user for key information |
+| No RFP | Extract requirements from user input and apply a general proposal structure |
+| No information about our company | Ask the user about strengths/track record and build differentiation from minimal information |
+| Web search fails | Work from user-provided material, noting "external data not secured" |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable |
+| 🔴 found in validation | Request a revision from the relevant agent → rework → re-verify (up to 2 rounds) |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: "Acompany ERP whensystem proposal create it. duringbasis sales 50000M scale. competitor SAP ."
-**expected result**:
-- client analysis: Acompany , Pain Point, decision-making structure, SAP/ competition analysis
-- solution: ERP , composition, implementation schedule, WBS
-- price: KRW analysis, 3degree price option, ROI(investment number duration)
-- differentiation: Win Theme 3items, SAP/ versus advantage matrix
-- proposal: integration proposal + specialistperson guide + consistency matrix confirm
+### Happy Path
+**Prompt**: "Write a proposal to implement an ERP system at Company A. They're a mid-sized manufacturer with about ₩50B in revenue. Competitors are SAP and Douzone."
+**Expected result**:
+- Client analysis: Understanding of Company A's business, pain points, decision structure, SAP/Douzone competitive analysis
+- Solution: ERP architecture, module composition, implementation schedule, WBS
+- Pricing: Cost analysis, 3 pricing options, ROI (payback period)
+- Differentiation: 3 win themes, advantage matrix vs. SAP/Douzone
+- Proposal: Integrated proposal + design guide + consistency matrix confirmed
 
-### RFP based flow
-**Prompt**: " RFP proposal create it" + RFP file provide
-**expected result**:
-- RFP requirements itemby minute → responsetable writing
-- all requirements regarding solution mapping
-- RFP assessment standard proposal structure
+### RFP-Based Flow
+**Prompt**: "Write a proposal for this RFP" + RFP file provided
+**Expected result**:
+- RFP broken down item by item → compliance matrix written
+- Solution mapped to every requirement
+- Proposal structured around the RFP's evaluation criteria
 
-### error flow
-**Prompt**: "proposal create it"
-**expected result**:
-- client/proposal target people → userto confirm question
-- answer basedas task progress
-- verify report "client information estimation based — confirm after revision needed" specify
+### Error Flow
+**Prompt**: "Write me a proposal"
+**Expected result**:
+- Client/subject unclear → ask the user clarifying questions
+- Proceed based on the answers
+- Validation report notes "client information estimated — revise after confirmation"
 
-## agentby extension skill
+## Agent Extension Skills
 
-| extension skill | | target agent | role |
-|----------|------|-------------|------|
+| Extension Skill | Path | Target Agent | Role |
+|----------------|------|-------------|------|
 | roi-calculator | `.claude/skills/roi-calculator/SKILL.md` | pricing-strategist, solution-architect | ROI/TCO/NPV/IRR calculation, scenario analysis |
-| win-theme-builder | `.claude/skills/win-theme-builder/SKILL.md` | differentiator, client-analyst | Win Theme building, competition positioning, Ghost strategy |
+| win-theme-builder | `.claude/skills/win-theme-builder/SKILL.md` | differentiator, client-analyst | Win theme building, competitive positioning, ghosting strategy |

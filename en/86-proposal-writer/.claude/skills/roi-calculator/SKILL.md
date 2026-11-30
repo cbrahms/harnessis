@@ -1,140 +1,140 @@
 ---
 name: roi-calculator
-description: "ROI calculation framework. pricing-strategist and solution-architect agent proposal investment versus revenue to do when reference. 'ROI total', 'costanalysis', 'TCO' request when usage. However, financial company tax scope outside."
+description: "ROI calculation framework. Referenced by the pricing-strategist and solution-architect agents when quantifying return on investment in a proposal. Use for requests such as 'ROI calculation', 'cost-benefit analysis', or 'TCO'. Note: financial audits and tax consulting are out of scope."
 ---
 
-# ROI Calculator — ROI calculation framework
+# ROI Calculator — ROI Calculation Framework
 
-pricing-strategist / solution-architect agent investmentrevenue analysis tablelevel.
+Standardizes return-on-investment analysis for the pricing-strategist / solution-architect agents.
 
-## ROI basic official
-
-```
-ROI = (profit / totalinvestmentcost) × 100
-
-profit = total revenue - total cost
-totalinvestmentcost = initial investment + operations cost
-```
-
-## TCO (Total Cost of Ownership) analysis
-
-### cost category
-
-| category | item | calculation standard |
-|---------|------|----------|
-| initial investment | , , building | daywhen |
-| implementation cost | , , training | project duration |
-| operations cost | maintenancereportnumber, personcase, person | annualbetween |
-| cost | nature , opportunitycost, risk | estimation |
-
-### TCO comparison template
-
-| cost item | current(AS-IS) | proposal(TO-BE) | gap |
-|----------|-----------|-----------|------|
-| initial investment | ₩0 | ₩500M | +₩500M |
-| annualbetween operations | ₩300M | ₩100M | -₩200M |
-| 3year TCO | ₩900M | ₩800M | -₩100M |
-| 5year TCO | ₩1500M | ₩1000M | -₩500M |
-
-## Payback Period (investmentnumberduration)
+## Basic ROI Formula
 
 ```
- investmentnumberduration = initial investment / annualbetween currentflow
+ROI = (net gain / total investment) × 100
 
-examplewhen:
- initial investment: ₩500M
- annualbetween reduction: ₩200M
- Payback = 5 / 2 = 2.5year
+Net gain = total return (benefits) - total cost
+Total investment = initial investment + operating costs
 ```
 
-## NPV (currentvalue)
+## TCO (Total Cost of Ownership) Analysis
+
+### Cost Categories
+
+| Category | Items | Basis |
+|----------|-------|-------|
+| Initial investment | Licenses, hardware, build | One-time |
+| Implementation | Consulting, customization, training | Project duration |
+| Operations | Maintenance, labor, infrastructure | Annual |
+| Hidden costs | Lost productivity, opportunity cost, risk | Estimated |
+
+### TCO Comparison Template
+
+| Cost Item | Current (AS-IS) | Proposed (TO-BE) | Difference |
+|-----------|----------------|------------------|-----------|
+| Initial investment | ₩0 | ₩500M | +₩500M |
+| Annual operating cost | ₩300M | ₩100M | -₩200M |
+| 3-year TCO | ₩900M | ₩800M | -₩100M |
+| 5-year TCO | ₩1.5B | ₩1B | -₩500M |
+
+## Payback Period
 
 ```
-NPV = Σ [CF_t / (1+r)^t] - initialinvestment
+Simple payback period = initial investment / annual net cash flow
 
-CF_t = tyear also currentflow
-r = to doperson (report WACC or goalrevenuerate)
-t = annualgap (1~N)
-
-judgment standard:
- NPV > 0 → investment value 
- NPV < 0 → investment basiseach
+Example:
+  Initial investment: ₩500M
+  Annual savings: ₩200M
+  Payback = 500 / 200 = 2.5 years
 ```
 
-### NPV total template
+## NPV (Net Present Value)
 
-| annual also | currentflow | to dopersontotalnumber(10%) | currentvalue |
-|------|---------|-------------|---------|
+```
+NPV = Σ [CF_t / (1+r)^t] - initial investment
+
+CF_t = net cash flow in year t
+r = discount rate (usually WACC or target return)
+t = year (1–N)
+
+Decision rule:
+  NPV > 0 → worth investing
+  NPV < 0 → reject the investment
+```
+
+### NPV Calculation Template
+
+| Year | Cash Flow | Discount Factor (10%) | Present Value |
+|------|-----------|----------------------|---------------|
 | 0 | -₩500M | 1.000 | -₩500M |
-| 1 | ₩1.500M | 0.909 | ₩1.3600M |
-| 2 | ₩200M | 0.826 | ₩1.6500M |
-| 3 | ₩2.500M | 0.751 | ₩1.8800M |
-| 4 | ₩2.500M | 0.683 | ₩1.7100M |
-| 5 | ₩2.500M | 0.621 | ₩1.5500M |
-| **NPV** | | | **₩3.1500M** |
+| 1 | ₩150M | 0.909 | ₩136M |
+| 2 | ₩200M | 0.826 | ₩165M |
+| 3 | ₩250M | 0.751 | ₩188M |
+| 4 | ₩250M | 0.683 | ₩171M |
+| 5 | ₩250M | 0.621 | ₩155M |
+| **NPV** | | | **₩315M** |
 
-## IRR (withindepartmentrevenuerate)
+## IRR (Internal Rate of Return)
 
 ```
-IRR = NPV = 0 to doperson
+IRR = the discount rate at which NPV = 0
 
-judgment standard:
- IRR > WACC → investment value 
- IRR > goalrevenuerate → investment capabilityquality
+Decision rule:
+  IRR > WACC → worth investing
+  IRR > target return → attractive investment
 
-tablecurrent:
- " investment IRR 28%, 
- company revenuerate 15% "
+How to phrase it:
+  "This investment's IRR of 28%
+   comfortably exceeds the company's 15% hurdle rate."
 ```
 
-## naturequality 
+## Quantifying Qualitative Benefits
 
-### categoryby calculation method
+### Calculation by Benefit Category
 
-| type | calculation method | examplewhen |
-|----------|----------|------|
-| time reduction | reduction time × whengrade × annualbetween number | 20h × ₩5 only × 50 = ₩5 only |
-| error decrease | error casenumber decrease × case cost | 100case × ₩50 only = ₩5 only |
-| nature | processing increase × case revenue | +200case × ₩10 only = ₩2 only |
-| rate decrease | decrease personKRW × hiringcost | 5people × ₩2 only = ₩100M |
-| client | NPS → re- → sales | between estimation |
+| Benefit Type | Calculation | Example |
+|-------------|------------|---------|
+| Time savings | Hours saved × hourly rate × occurrences per year | 20h × ₩50K × 50 = ₩50M |
+| Error reduction | Reduction in errors × cost per error | 100 × ₩500K = ₩50M |
+| Productivity gain | Increase in throughput × revenue per unit | +200 × ₩100K = ₩20M |
+| Lower turnover | Fewer departures × hiring cost | 5 × ₩20M = ₩100M |
+| Customer satisfaction | NPS gain → repurchase rate → revenue | Indirect estimate |
 
-## scenario analysis
+## Scenario Analysis
 
-| scenario | | ROI | Payback |
-|---------|------|-----|---------|
-| reportnumberquality (Pessimistic) | 50%, cost 120% | 85% | 3.2year |
-| basic (Base) | 100%, cost 100% | 180% | 2.1year |
-| quality (Optimistic) | 130%, cost 90% | 290% | 1.4year |
+| Scenario | Assumptions | ROI | Payback |
+|----------|------------|-----|---------|
+| Pessimistic | 50% of benefits, 120% of costs | 85% | 3.2 years |
+| Base | 100% of benefits, 100% of costs | 180% | 2.1 years |
+| Optimistic | 130% of benefits, 90% of costs | 290% | 1.4 years |
 
-**proposal **: reportnumberquality scenariofrom also investment value persuasioncapability .
+**Proposal recommendation**: The case is only persuasive if investment value holds even in the pessimistic scenario.
 
-## proposal ROI tablecurrent guide
+## Guide to Presenting ROI in a Proposal
 
-### Korean degree ROI summary
+### One-Page ROI Summary
 
 ```
 ┌──────────────────────────────┐
-│ investment summary │
-│ total investment: ₩500M │
-│ 3year ROI: 180% │
-│ Payback: 2.1year │
-│ NPV: ₩3.1500M (to doperson 10%) │
-│ │
-│ core Top 3: │
-│ 1. operations reduction: annual ₩200M │
-│ 2. nature : annual ₩8 only │
-│ 3. error cost decrease: annual ₩5 only │
+│  Investment Summary          │
+│  Total investment: ₩500M     │
+│  3-year ROI: 180%            │
+│  Payback: 2.1 years          │
+│  NPV: ₩315M (10% discount)   │
+│                              │
+│  Top 3 benefits:             │
+│  1. Opex savings: ₩200M/yr   │
+│  2. Productivity: ₩80M/yr    │
+│  3. Fewer errors: ₩50M/yr    │
 └──────────────────────────────┘
 ```
 
-## quality checklist
+## Quality Checklist
 
-| item | standard |
-|------|------|
-| cost completeness | TCO 4versus category |
-| basis | each calculation specify |
-| scenario | reportnumberquality/basic/quality 3items |
-| to doperson | basis specify (WACC etc.) |
-| whentotal | minimum 3year, recommended 5year |
-| risk | key also analysis |
+| Item | Standard |
+|------|---------|
+| Cost completeness | Covers all 4 TCO categories |
+| Benefit support | Calculation logic stated for each benefit |
+| Scenarios | Pessimistic/base/optimistic |
+| Discount rate | Basis stated (WACC, etc.) |
+| Time horizon | At least 3 years, 5 recommended |
+| Risk | Sensitivity analysis on key assumptions |
