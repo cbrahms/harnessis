@@ -1,137 +1,137 @@
 ---
 name: crisis-communication
-description: "crisis situation occurrence when situationidentify, messagestrategy, press release, Q&A, monitoringto agent team to integration crisis package Korean creation Full pipeline. 'crisis response', 'crisis communication', 'press release writing', 'crisismanagement', 'crisis management', 'grade response', ' response', 'basisspecialist preparation', 'official document', 'crisis strategy', 'companydocument writing', ' response', 'data response', 'companycase company response' etc. crisis situation communication before skill usage. crisis type degree also crisis response framework provide. However, actual rate specialistdocument, insurance , company/company versus, actualtime SNS monitoring API annual is outside this skill's scope."
+description: "A full pipeline where, when a crisis occurs, an agent team collaborates to produce an integrated crisis communication package — situation assessment, message strategy, press release, Q&A, and monitoring — in one pass. Use this skill for all organizational crisis communication, such as 'crisis response', 'crisis communication', 'write a press release', 'crisis management', 'emergency response', 'media response', 'prepare for a press conference', 'official statement', 'crisis communication strategy', 'write an apology', 'recall response', 'data breach response', or 'incident response'. Provides a general-purpose crisis response framework even when the crisis type isn't specified. Note: actual legal advice, insurance claims, representation in criminal/civil litigation, and real-time social media monitoring API integration are outside this skill's scope."
 ---
 
-# Crisis Communication — crisis Full pipeline
+# Crisis Communication — Full Crisis Communication Pipeline
 
-crisis situation situationidentify→messagestrategy→press release→Q&A→monitoring An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce a crisis's situation assessment → message strategy → press release → Q&A → monitoring in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| situation-analyst | `.claude/agents/situation-analyst.md` | companyactualtotal, stakeholder, crisisetc.grade | situation-analyst |
-| message-strategist | `.claude/agents/message-strategist.md` | coremessage, tone, channelstrategy | message-strategist |
-| press-release-writer | `.claude/agents/press-release-writer.md` | press release, officialdocument, withindepartmentdegree | press-release-writer |
-| qa-preparer | `.claude/agents/qa-preparer.md` | expectedquestion, answerguide, when | qa-preparer |
-| media-monitor | `.claude/agents/media-monitor.md` | tracking, 2gapcrisisdegree, judgment | media-monitor |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| situation-analyst | `.claude/agents/situation-analyst.md` | Facts, stakeholders, crisis level | situation-analyst |
+| message-strategist | `.claude/agents/message-strategist.md` | Key messages, tone, channel strategy | message-strategist |
+| press-release-writer | `.claude/agents/press-release-writer.md` | Press releases, official statements, internal notices | press-release-writer |
+| qa-preparer | `.claude/agents/qa-preparer.md` | Anticipated questions, answer guide, briefing sheet | qa-preparer |
+| media-monitor | `.claude/agents/media-monitor.md` | Sentiment tracking, secondary crisis detection, end-of-crisis judgment | media-monitor |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **crisis situation**: day occurrence
- - ** information**: people, scale, 
- - **current status**: press coverage department, withindepartment persondegree timing, initial response department
- - **constraint condition** (optional): legal issue, matters, time constraint
- - **existing document** (optional): existing press release, withindepartment report etc.
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. existing document `_workspace/` companyand applicable Phase 
-5. Determine the **execution mode** based on the scope of the request ( "task scaleby mode" reference)
+    - **Crisis situation**: What happened
+    - **Organization**: Name, size, industry
+    - **Current status**: Whether the press has reported it, when it became known internally, whether there's been an initial response
+    - **Constraints** (optional): Legal issues, regulatory matters, time constraints
+    - **Existing documents** (optional): Existing press releases, internal reports, etc.
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing documents are provided, copy them to `_workspace/` and adjust the corresponding Phase
+5. Determine the **execution mode** based on the scope of the request (see "Scope-Based Modes" below)
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-team compositionand task to do. task between dependency total next and :
+Assemble the team and assign tasks. Task dependencies are as follows:
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
-| 1 | situation analysis | analyst | None | `_workspace/01_situation_analysis.md` |
-| 2 | message strategy | strategist | task 1 | `_workspace/02_message_strategy.md` |
-| 3a | press release writing | writer | task 1, 2 | `_workspace/03_press_release.md` |
-| 3b | Q&A preparation | preparer | task 1, 2 | `_workspace/04_qa_briefing.md` |
-| 4 | monitoring plan | monitor | task 1, 2, 3a, 3b | `_workspace/05_monitoring_plan.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Situation analysis | analyst | None | `_workspace/01_situation_analysis.md` |
+| 2 | Message strategy | strategist | Task 1 | `_workspace/02_message_strategy.md` |
+| 3a | Press release | writer | Tasks 1, 2 | `_workspace/03_press_release.md` |
+| 3b | Q&A preparation | preparer | Tasks 1, 2 | `_workspace/04_qa_briefing.md` |
+| 4 | Monitoring plan | monitor | Tasks 1, 2, 3a, 3b | `_workspace/05_monitoring_plan.md` |
 
-task 3a(press release) and 3b(Q&A) ** execution**. task 2(messagestrategy) only dependency when whenworkto do number .
+Tasks 3a (press release) and 3b (Q&A) **run in parallel**. Both depend only on Task 2 (message strategy), so they can start simultaneously.
 
-**teamKRW between flow:**
-- analyst complete → strategistto crisisetc.grade·stakeholder· deliver
-- strategist complete → writerto coremessage·tone·No-Go Phrases deliver, preparerto stakeholderby message deliver
-- writer complete → preparerto official documentplan deliver (Q&A consistency secure)
-- preparer complete → monitorto expected question pattern deliver
-- monitor all deliverable cross-verificationto message consistency, scenario, inspection
+**Inter-agent communication flow:**
+- analyst done → sends crisis level, stakeholders, and facts to strategist
+- strategist done → sends key messages, tone, and No-Go Phrases to writer; per-stakeholder messages to preparer
+- writer done → sends official wording to preparer (to keep Q&A consistent)
+- preparer done → sends anticipated question patterns to monitor
+- monitor cross-validates all deliverables, checking message consistency, missing scenarios, and timing conflicts
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
- verify result basedas final deliverable organization:
+Organize the final deliverables based on the monitor's validation:
 
-1. `_workspace/` Verify all files in the directory
-2. message consistency issue findings applicable agent revision request (versus 2)
+1. Verify all files in `_workspace/`
+2. If message consistency issues are found, request revisions from the relevant agent (up to 2 rounds)
 3. Report the final summary to the user:
- - situation analysis report — `01_situation_analysis.md`
- - message strategyfrom — `02_message_strategy.md`
- - press release/document — `03_press_release.md`
- - Q&A when — `04_qa_briefing.md`
- - monitoring plan — `05_monitoring_plan.md`
+    - Situation analysis report — `01_situation_analysis.md`
+    - Message strategy — `02_message_strategy.md`
+    - Press release/statement — `03_press_release.md`
+    - Q&A briefing sheet — `04_qa_briefing.md`
+    - Monitoring plan — `05_monitoring_plan.md`
 
-## task scaleby mode
+## Scope-Based Modes
 
-user request scope according to deploy agent :
+Adjust the deployed agents based on the scope of the user's request:
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "crisis response overall preparationplease do", "Full package" | **Full pipeline** | 5people beforeKRW |
-| "press release only " | **press release mode** | analyst + strategist + writer |
-| "basisspecialist Q&A preparationplease do" | **Q&A mode** | analyst + strategist + preparer |
-| "crisis situation analysis only please do" | **analysis mode** | analyst |
-| " press release reviewplease do" (existing file) | **review mode** | strategist + monitor |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Prepare the full crisis response", "full package" | **Full Pipeline** | All 5 agents |
+| "Just write the press release" | **Press Release Mode** | analyst + strategist + writer |
+| "Prepare press conference Q&A" | **Q&A Mode** | analyst + strategist + preparer |
+| "Just analyze the crisis situation" | **Analysis Mode** | analyst alone |
+| "Review this press release" (existing file) | **Review Mode** | strategist + monitor |
 
-**existing file utilization**: user existing press release, withindepartment report etc. provide, applicable file `_workspace/` qualityKorean position companyand applicable stage case.
+**Using existing files**: If the user provides existing press releases, internal reports, etc., copy them to the appropriate location in `_workspace/` and skip the corresponding stages.
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 | Task-based | TaskCreate/TaskUpdate | Progress tracking, dependency management |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| crisis information insufficient | analyst scenario basedas task, "[information limitation]" specify |
-| web search failure | company crisis type day patternas versus, report " un-confirm" specify |
-| legal judgment needed | ⚖️ tablebasis after ratereview needed matters by also organization, reportnumberquality version |
-| agent failure | Retry once -> proceed without that deliverable, final reporting specify |
-| message day findings | applicable agent revision request → re-task (versus 2) |
+| Error Type | Strategy |
+|-----------|----------|
+| Insufficient crisis information | analyst works from hypothetical scenarios, marking "[Limited information]" |
+| Web search fails | Substitute general patterns for similar crisis types, noting "precedents unconfirmed" in the report |
+| Legal judgment needed | Mark with ⚖️, list items requiring legal review separately, and provide a conservative version alongside |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable and note the gap in the final report |
+| Message inconsistency found | Request a revision from the relevant agent → rework (up to 2 rounds) |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: " company from client itemspersoninformation 5 only case . press coverage before withindepartmentfrom 30minute before findings. crisis response communication overall preparationplease do."
-**expected result**:
-- situation analysis: data crisisetc.grade Critical , itemspersoninformationreport risk, stakeholder 6items or more
-- message strategy: 3C core message, response, No-Go Phrases 5items or more
-- press release: + press release + CEO fromKorean
-- Q&A: categoryby expected question 20items or more, question response
-- monitoring: channelby , standard, crisis judgment standard
+### Happy Path
+**Prompt**: "50,000 customers' personal data leaked from our company's app. It hasn't hit the press yet; we found it internally 30 minutes ago. Prepare our full crisis communication response."
+**Expected result**:
+- Situation analysis: Data breach rated Critical, Personal Information Protection Act violation risk, 6+ stakeholder groups
+- Message strategy: 3C key messages, golden-hour response, 5+ No-Go Phrases
+- Press release: Holding statement + formal press release + CEO letter
+- Q&A: 20+ anticipated questions by category, trap question responses
+- Monitoring: Keywords by channel, alert thresholds, criteria for declaring the crisis over
 
-### departmentminute request flow
-**Prompt**: "withinday basisspecialistperson Q&A only grade preparationplease do. situation ."
-**expected result**:
-- Q&A mode beforeexchange (analyst + strategist + preparer)
-- question (planbeforenature, report, scope, cause, re-degree)
-- versusperson 1-degree + degree document
+### Partial Request Flow
+**Prompt**: "We have a press conference tomorrow — urgently prepare just the Q&A. The situation is a product recall."
+**Expected result**:
+- Switch to Q&A Mode (analyst + strategist + preparer)
+- Recall-specific questions (safety, compensation, recall scope, cause, prevention)
+- Spokesperson one-page card + bridge phrases
 
-### error flow
-**Prompt**: "crisis response preparationplease do, situation SNSfrom "
-**expected result**:
-- analyst "[information limitation]" specify after SNS crisis type scenario 3items present
-- each scenarioby core message preparation
-- i.e.when provide
+### Error Flow
+**Prompt**: "Prepare a crisis response — I'm not really sure what's going on, but social media is blowing up"
+**Expected result**:
+- analyst marks "[Limited information]" and presents 3 hypothetical social media crisis scenarios
+- Key message variants prepared for each scenario
+- General-purpose holding statement provided immediately
 
-## agentby extension skill
+## Agent Extension Skills
 
-| extension skill | | target agent | role |
-|----------|------|-------------|------|
-| stakeholder-mapping | `.claude/skills/stakeholder-mapping/SKILL.md` | situation-analyst, message-strategist | stakeholder mapping, crisis etc.grade, timeline |
-| media-response-templates | `.claude/skills/media-response-templates/SKILL.md` | press-release-writer, qa-preparer | press release template, Q&A ABT structure, prohibited tablecurrent |
+| Extension Skill | Path | Target Agent | Role |
+|----------------|------|-------------|------|
+| stakeholder-mapping | `.claude/skills/stakeholder-mapping/SKILL.md` | situation-analyst, message-strategist | Stakeholder mapping, crisis levels, timeline |
+| media-response-templates | `.claude/skills/media-response-templates/SKILL.md` | press-release-writer, qa-preparer | Press release templates, Q&A ABT structure, forbidden phrases |

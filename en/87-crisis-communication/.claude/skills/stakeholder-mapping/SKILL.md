@@ -1,86 +1,88 @@
 ---
 name: stakeholder-mapping
-description: "crisis stakeholder mapping framework. situation-analyst and message-strategist agent crisis when stakeholderby response strategy establishto do when reference. 'stakeholder analysis', 'crisis etc.grade', 'impact assessment' request when usage. However, rate specialistdocument versus scope outside."
+description: "Crisis stakeholder mapping framework. Referenced by the situation-analyst and message-strategist agents when developing per-stakeholder response strategies during a crisis. Use for requests such as 'stakeholder analysis', 'crisis level', or 'impact assessment'. Note: legal advice and litigation representation are out of scope."
 ---
 
-# Stakeholder Mapping — crisis stakeholder mapping
+# Stakeholder Mapping — Crisis Stakeholder Mapping
 
-situation-analyst / message-strategist agent stakeholder analysis competency .
+Strengthens the stakeholder analysis capabilities of the situation-analyst / message-strategist agents.
 
-## crisis etc.grade classification total
+## Crisis Level Classification
 
-| etc.grade | standard | response time | decision-makingspecialist |
-|------|------|----------|----------|
-| Level 1 (un-) | withindepartment impact, media Low | 24time | departmentfrom |
-| Level 2 (report) | client impact, degree media | 12time | department/KRW |
-| Level 3 (each) | versusscale impact, before media | 4time | C-Level |
-| Level 4 (crisis) | people/planbefore, basis within | 1time | CEO + company |
+| Level | Criteria | Response Time | Decision-Maker |
+|-------|----------|--------------|----------------|
+| Level 1 (Minor) | Internal impact, low media interest | 24 hours | Department head |
+| Level 2 (Moderate) | Customer impact, local media | 12 hours | Division head/executive |
+| Level 3 (Severe) | Large-scale impact, national media | 4 hours | C-level |
+| Level 4 (Crisis) | Life/safety, threat to the company's survival | 1 hour | CEO + board |
 
-## stakeholder impact- matrix
-
-```
- 
- High Low
- ┌───────────┬───────────┐
-│ coremanagement │ maintenance │
-│ (degreewithin) │ (basisreporting) │
-├───────────┼───────────┤
-capability│ informationprovide │ monitoring │
-│ (peopleitems) │  │
- └───────────┴───────────┘
-```
-
-### crisis when stakeholder classification
-
-| stakeholder | company | core message | channel | frequency |
-|----------|--------|-----------|----------|------|
-| moat/ | planbefore, report, | company, degreeKRW approx.within | directly versus | i.e.when+degreewithin |
-| KRW | , planbefore, information | companyactual, role, actiondegree | withindepartment channel | i.e.when |
-| client | service, | impactscope, responseaction | official channel | 4time within |
-| media | companyactual, responsibility, response | official, timeline | press release/basisspecialist | rulequality |
-| basis | levelnumber, action | reporting, company | official reporting | deadline |
-| investmentspecialist | financial impact, | impact assessment, responseplan | IR when | 24time within |
-| degreecompany | planbefore, environment | impact, plan | degree media, description | 48time within |
-
-## crisis communication timeline
-
-### Golden Hour ( 1time)
+## Stakeholder Influence–Interest Matrix
 
 ```
-0~15minute: companyactual confirm, crisis etc.grade judgment
-15~30minute: crisisresponseteam , initial information collection
-30~45minute: core message plan, withindepartment report
-45~60minute: external initial naturepeople presentation (minimum "persondegree+researchduring")
+                  Interest
+              High          Low
+         ┌────────────┬────────────┐
+   High  │ Manage     │ Keep       │
+         │ closely    │ satisfied  │
+Influ-   │ (ongoing)  │ (periodic) │
+ence     ├────────────┼────────────┤
+         │ Keep       │ Monitor    │
+   Low   │ informed   │ (observe)  │
+         │ (open)     │            │
+         └────────────┴────────────┘
 ```
 
-### 24time response roadmap
+### Stakeholder Classification in a Crisis
 
-| time | | deliverable |
-|------|------|--------|
-| 0~1h | initial response | withindepartment reportdocument, initial naturepeople |
-| 1~4h | companyactual identify | situation report v1 |
-| 4~8h | official response | press release, Q&A |
-| 8~12h | stakeholder | client degree, KRW message |
-| 12~24h | response action presentation | improvement plan, afterwithin press coverage |
+| Stakeholder | Concerns | Key Message | Channel | Frequency |
+|-------------|----------|-------------|---------|-----------|
+| Victims/families | Safety, compensation, sincerity | Apology, commitment to support | In person | Immediately + ongoing |
+| Employees | Job security, safety, information | Facts, roles, guidelines for action | Internal channels | Immediately |
+| Customers | Service, trust | Scope of impact, response measures | Official channels | Within 4 hours |
+| Media | Facts, accountability, response | Official position, timeline | Press release/press conference | Regularly |
+| Regulators | Compliance, measures | Report, willingness to cooperate | Official report | Statutory deadline |
+| Investors | Financial impact, governance | Impact assessment, response plan | IR disclosure | Within 24 hours |
+| Local community | Safety, environment | Impact, recovery plan | Local media, briefing sessions | Within 48 hours |
 
-## message strategy
+## Crisis Communication Timeline
 
-### crisis typeby tone
+### Golden Hour (first hour)
 
-| crisis type | responsibility also | tone | core element |
-|----------|----------|-----|----------|
-| moat (specialistannualre- etc.) | Low | annual, | degreeKRW, , capability |
-| company (intent None) | duringbetween | , responsibility | companyactual, action, re- degree |
-| actual (intent actual) | High | company, responsibility | person, report, improvement |
-| intentquality (, ) | High | company and | before person, structure items |
+```
+0–15 min: Confirm facts, determine crisis level
+15–30 min: Convene the crisis response team, gather initial information
+30–45 min: Draft key messages, notify internally
+45–60 min: Issue initial external statement (at minimum "aware + investigating")
+```
 
-## quality checklist
+### 24-Hour Response Roadmap
 
-| item | standard |
-|------|------|
-| crisis etc.grade | 4stage during peopleKorean classification |
-| stakeholder | 7versus analysis |
-| message differentiation | stakeholderby message |
-| timeline | Golden Hour response included |
-| tone consistency | crisis type tone |
-| | etc.grade standard specify |
+| Time | Activity | Output |
+|------|----------|--------|
+| 0–1h | Initial response | Internal notice, initial statement |
+| 1–4h | Establish facts | Situation report v1 |
+| 4–8h | Official response | Press release, Q&A |
+| 8–12h | Stakeholder communication | Customer notice, employee message |
+| 12–24h | Announce response measures | Improvement plan, follow-up release |
+
+## Message Framing Strategy
+
+### Tone by Crisis Type
+
+| Crisis Type | Degree of Responsibility | Tone | Key Elements |
+|------------|-------------------------|------|--------------|
+| Victim (natural disaster, etc.) | Low | Compassion, resolve | Support, recovery, resilience |
+| Accidental (no intent) | Medium | Regret, responsibility | Facts, measures, prevention |
+| Negligent (no intent, but at fault) | High | Apology, accountability | Admission, compensation, improvement |
+| Intentional (cover-up, violation) | Very high | Sincere apology | Full admission, structural reform |
+
+## Quality Checklist
+
+| Item | Standard |
+|------|---------|
+| Crisis level | Clearly classified into one of the 4 levels |
+| Stakeholders | All 7 groups analyzed |
+| Message differentiation | Tailored message per stakeholder |
+| Timeline | Includes golden-hour response |
+| Tone consistency | Tone matches the crisis type |
+| Escalation | Criteria for raising the level stated |
