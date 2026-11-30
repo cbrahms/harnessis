@@ -1,141 +1,141 @@
 ---
 name: api-doc-standards
-description: "API document writing tablelevel and pattern library. doc-writer agent REST/GraphQL/gRPC API document writingto do when reference tablelevel. 'API document tablelevel', 'API reference writing' request when usage. However, OpenAPI Spec specialist creation API test execution scope outside."
+description: "API documentation standards and pattern library. The standard the doc-writer agent references when writing REST/GraphQL/gRPC API documentation. Use for requests such as 'API documentation standards' or 'write an API reference'. Note: auto-generating OpenAPI specs and running API tests are out of scope."
 ---
 
-# API Doc Standards — API document writing tablelevel
+# API Doc Standards — API Documentation Standards
 
-doc-writer agent API document quality tablelevel and pattern.
+Specifications and patterns that standardize the quality of the doc-writer agent's API documentation.
 
-## REST API document required section
+## Required Sections for REST API Docs
 
 ```
-1. overview — API purpose, target user, basic URL
-2. authentication — authentication method, /
-3. — request/ format, degree, error code
-4. endpoint reference — by CRUD
-5. error processing — error code , 
-6. change capability — versionby changematters
+1. Overview — API purpose, target users, base URL
+2. Authentication — auth method, obtaining/refreshing tokens
+3. Common conventions — request/response format, pagination, error codes
+4. Endpoint reference — CRUD per resource
+5. Error handling — error code table, troubleshooting
+6. Changelog — changes per version
 ```
 
-## endpoint document template
+## Endpoint Documentation Template
 
 ```markdown
 ## POST /api/v1/users
 
-user creation.
+Creates a user.
 
-### request
+### Request
 
-****
-| | | required |
-|------|-----|------|
-| Authorization | Bearer {token} | O |
-| Content-Type | application/json | O |
+**Headers**
+| Header | Value | Required |
+|--------|-------|----------|
+| Authorization | Bearer {token} | Yes |
+| Content-Type | application/json | Yes |
 
-**body text**
-| | type | required | description | constraintcondition |
-|------|------|------|------|---------|
-| email | string | O | email | RFC 5322, 254specialist |
-| name | string | O | name | 2~50specialist |
-| role | string | X | role | admin/user/viewer, basic: user |
+**Body**
+| Field | Type | Required | Description | Constraints |
+|-------|------|----------|-------------|-------------|
+| email | string | Yes | Email | RFC 5322, 254 chars |
+| name | string | Yes | Name | 2–50 chars |
+| role | string | No | Role | admin/user/viewer, default: user |
 
-### 
+### Response
 
-**nature (201 Created)**
+**Success (201 Created)**
 { "id": "usr_abc123", "email": "...", "name": "..." }
 
-**error**
-| status | code | description |
-|------|------|------|
-| 400 | INVALID_EMAIL | email |
-| 409 | DUPLICATE_EMAIL | during email |
-| 422 | VALIDATION_ERROR | nature |
+**Errors**
+| Status | Code | Description |
+|--------|------|-------------|
+| 400 | INVALID_EMAIL | Invalid email format |
+| 409 | DUPLICATE_EMAIL | Email already exists |
+| 422 | VALIDATION_ERROR | Validation error |
 ```
 
-## error tablelevel 
+## Standard Error Response Format
 
 ```json
 {
- "error": {
- "code": "RESOURCE_NOT_FOUND",
- "message": "requestKorean number .",
- "details": [{ "field": "user_id", "reason": "re-degree " }],
- "request_id": "req_xyz789"
- }
+  "error": {
+    "code": "RESOURCE_NOT_FOUND",
+    "message": "The requested resource could not be found.",
+    "details": [{ "field": "user_id", "reason": "does not exist" }],
+    "request_id": "req_xyz789"
+  }
 }
 ```
 
-## HTTP status code mapping
+## HTTP Status Code Mapping
 
-| scope | un- | usage code |
-|------|------|----------|
-| 2xx | nature | 200, 201, 204 |
-| 4xx | error | 400, 401, 403, 404, 409, 422, 429 |
-| 5xx | from error | 500, 502, 503 |
+| Range | Meaning | Codes Used |
+|-------|---------|-----------|
+| 2xx | Success | 200, 201, 204 |
+| 4xx | Client error | 400, 401, 403, 404, 409, 422, 429 |
+| 5xx | Server error | 500, 502, 503 |
 
-## degree document tablelevel
+## Pagination Documentation Standard
 
-### from based (recommended)
+### Cursor-Based (recommended)
 
-| un- | type | basic | description |
-|---------|------|-------|------|
-| limit | integer | 20 | item number (1~100) |
-| cursor | string | - | next degree from |
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| limit | integer | 20 | Number of items (1–100) |
+| cursor | string | - | Cursor for the next page |
 
- : `has_more`, `next_cursor`
+Response metadata: `has_more`, `next_cursor`
 
-### based
+### Offset-Based
 
-| un- | type | basic | description |
-|---------|------|-------|------|
-| page | integer | 1 | degree |
-| per_page | integer | 20 | item number |
-| sort | string | created_at | standard |
-| order | string | desc | direction |
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| page | integer | 1 | Page number |
+| per_page | integer | 20 | Number of items |
+| sort | string | created_at | Sort field |
+| order | string | desc | Sort direction |
 
-## authentication section tablelevel
+## Authentication Section Standard
 
 ```markdown
-## authentication
-all API request Bearer needed.
+## Authentication
+All API requests require a Bearer token.
 
-### : POST /auth/token
-### usage: Authorization: Bearer {access_token}
-### : POST /auth/refresh ( when)
+### Obtain a token: POST /auth/token
+### Use the token: Authorization: Bearer {access_token}
+### Refresh the token: POST /auth/refresh (when expired)
 
-| status code | cause | action |
-|----------|------|------|
-| 401 | / | re-grade |
-| 403 | authority insufficient | role confirm |
+| Status Code | Cause | Action |
+|-------------|-------|--------|
+| 401 | Token missing/expired | Reissue |
+| 403 | Insufficient permissions | Check role |
 ```
 
-## Rate Limiting document tablelevel
+## Rate Limiting Documentation Standard
 
-| | limitation | |
-|------|------|------|
-| Free | 100 | minute |
-| Pro | 1,000 | minute |
-| Enterprise | 10,000 | minute |
+| Plan | Limit | Unit |
+|------|-------|------|
+| Free | 100 | Per minute |
+| Pro | 1,000 | Per minute |
+| Enterprise | 10,000 | Per minute |
 
- : `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`
-exceeding when: 429 + `Retry-After` 
+Response headers: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`
+When exceeded: 429 + `Retry-After` header
 
-## document tablelevel
+## Versioning Documentation Standard
 
-- URL version: `/api/v1/`, `/api/v2/`
-- exchange: /endpoint/option un- addition
-- exchange impossible: deletion, structure change, required un- addition → version needed
-- basis example: minimum 6months before
+- URL path versioning: `/api/v1/`, `/api/v2/`
+- Backward compatible: adding new fields/endpoints/optional parameters
+- Breaking: removing fields, changing structure, adding required parameters → requires a new version
+- Deprecation notice: at least 6 months in advance
 
-## document quality checklist
+## Documentation Quality Checklist
 
-| item | standard |
-|------|------|
-| examplewhen | all endpoint request++error |
-| type | string, integer, boolean, array, object |
-| required/optional | all un- tablewhen |
-| constraintcondition | , , pattern |
-| authentication | endpointby needed authority |
-| SDK example | cURL + 1items or more |
-| change capability | date + change + impact scope |
+| Item | Standard |
+|------|---------|
+| Examples | Request + response + error for every endpoint |
+| Types | string, integer, boolean, array, object |
+| Required/optional | Marked on every parameter |
+| Constraints | Length, allowed values, patterns |
+| Auth | Required permissions per endpoint |
+| SDK examples | cURL + at least one language |
+| Changelog | Date + change + scope of impact |

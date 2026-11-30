@@ -1,39 +1,39 @@
 # Technical Writer Harness
 
-technical document writing structuredesign→→diagram→review→versionmanagement A harness where an agent team collaborates to produce deliverables.
+A harness where an agent team collaborates to produce technical documentation: structure design → writing → diagrams → review → version control.
 
-## structure
+## Structure
 
 ```
 .claude/
 ├── agents/
-│ ├── info-architect.md — information design (structure design, table of contents, reader analysis)
-│ ├── doc-writer.md — specialist (body text writing, code example, )
-│ ├── diagram-maker.md — diagram writing (Mermaid, wheneach material)
-│ ├── tech-reviewer.md — technical reviewer (accuracy, completeness, consistency verify)
-│ └── version-controller.md — version management (change capability, data, deployment)
+│   ├── info-architect.md      — Information architecture (structure design, table of contents, audience analysis)
+│   ├── doc-writer.md          — Writer (body text, code examples, tutorials)
+│   ├── diagram-maker.md       — Diagrams (Mermaid, visual aids)
+│   ├── tech-reviewer.md       — Technical reviewer (accuracy, completeness, consistency checks)
+│   └── version-controller.md  — Version control (change history, metadata, publishing)
 ├── skills/
-│ ├── technical-writer/
-│ │ └── SKILL.md — Orchestrator (team , workflow, error handling)
-│ ├── diagram-patterns/
-│ │ └── SKILL.md — Mermaid diagram pattern library (diagram-maker extension)
-│ ├── api-doc-standards/
-│ │ └── SKILL.md — API document writing tablelevel (doc-writer extension)
-│ └── code-example-patterns/
-│ └── SKILL.md — code example pattern library (doc-writer extension)
-└── CLAUDE.md — file
+│   ├── technical-writer/
+│   │   └── SKILL.md           — Orchestrator (team coordination, workflow, error handling)
+│   ├── diagram-patterns/
+│   │   └── SKILL.md           — Mermaid diagram pattern library (extends diagram-maker)
+│   ├── api-doc-standards/
+│   │   └── SKILL.md           — API documentation standards (extends doc-writer)
+│   └── code-example-patterns/
+│       └── SKILL.md           — Code example pattern library (extends doc-writer)
+└── CLAUDE.md                  — This file
 ```
 
-## usage
+## Usage
 
-`/technical-writer` skill , "technical document writingplease do" specialistannual request.
+Trigger the `/technical-writer` skill, or make a natural language request such as "write technical documentation."
 
-## deliverable
+## Deliverables
 
-all deliverable `_workspace/` save:
-- `00_input.md` — user input organization
-- `01_doc_structure.md` — document structure designfrom
-- `02_doc_draft.md` — document body text plan
-- `03_diagrams.md` — diagram 
-- `04_review_report.md` — technical review report
-- `05_version_meta.md` — version management data
+All deliverables are stored in the `_workspace/` directory:
+- `00_input.md` — Organized user input
+- `01_doc_structure.md` — Document structure design
+- `02_doc_draft.md` — Document body draft
+- `03_diagrams.md` — Diagram collection
+- `04_review_report.md` — Technical review report
+- `05_version_meta.md` — Version control metadata
