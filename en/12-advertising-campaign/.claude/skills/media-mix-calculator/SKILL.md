@@ -1,130 +1,130 @@
 ---
 name: media-mix-calculator
-description: "Media mix Design when GRP/CPM/CPC/CPA/ROAS etc. core Metrics Calculation Formula, Budget allocation Model, Per-channel Benchmark Extended Skill. ' Metrics Calculation', 'CPM Calculation', 'ROAS Analysis', 'Budget allocation', ' comparison', 'Per-channel Benchmark' etc. of Analysis . , ad Platform whenbetween Optimization of ."
+description: "A media-planner extension skill providing calculation formulas for core media metrics (GRP/CPM/CPC/CPA/ROAS), budget allocation models, and per-channel benchmark data for media mix design. Use when quantitative media planning analysis is needed — 'calculate media metrics,' 'CPM calculation,' 'ROAS analysis,' 'budget allocation,' 'media efficiency comparison,' 'per-channel benchmarks,' and similar requests. Note: actual ad platform integration and real-time bid optimization are outside this skill's scope."
 ---
 
-# Media Mix Calculator — Media Metrics Calculation & Budget Allocation Models
+# Media Mix Calculator — Media Metrics & Budget Allocation Models
 
-Core metric calculation formulas, budget allocation frameworks, and per-channel benchmark data used by the media-planner agent when establishing media plans.
+Core metric formulas, budget allocation frameworks, and per-channel benchmark data that the media-planner agent applies when building media plans.
 
-## subject Agent
+## Target Agents
 
-`media-planner` — of Formulaand Benchmark in apply.
+`media-planner` — applies this skill's formulas and benchmarks directly to media planning.
 
-## core Metrics Calculation Formula
+## Core Media Metric Formulas
 
-### & Metrics
+### Reach & Frequency Metrics
 
-| Metrics | Formula | description |
-|------|------|------|
-| **GRP** | `(%) x ` | ad |
-| **TRP** | `Target (%) x ` | Target subject |
-| **Reach** | ` / Target x 100` | 1 ratio |
-| **Frequency** | ` / ` | 1 |
-| **Effective Frequency** | to 3~7 | Message in |
+| Metric | Formula | Description |
+|--------|---------|-------------|
+| **GRP** | `reach(%) x frequency` | Total ad exposure volume |
+| **TRP** | `target reach(%) x frequency` | Exposure volume within the target |
+| **Reach** | `unique exposed users / target population x 100` | Share exposed at least once |
+| **Frequency** | `total impressions / reached users` | Average exposures per person |
+| **Effective Frequency** | typically 3–7 | Minimum exposures needed for message recall |
 
-### Metrics
+### Cost Efficiency Metrics
 
-| Metrics | Formula | |
-|------|------|------|
-| **CPM** | `ad / x 1,000` | 1,000 |
-| **CPC** | `ad / ric` | ric 1 |
-| **CTR** | `ric / x 100` | vs ric |
-| **CPA** | `ad / before` | before 1 |
-| **CPL** | `ad / ` | 1 |
-| **CPI** | `ad / ` | 1 |
+| Metric | Formula | Interpretation |
+|--------|---------|----------------|
+| **CPM** | `ad spend / impressions x 1,000` | Cost per 1,000 impressions |
+| **CPC** | `ad spend / clicks` | Cost per click |
+| **CTR** | `clicks / impressions x 100` | Click-through rate |
+| **CPA** | `ad spend / conversions` | Cost per conversion |
+| **CPL** | `ad spend / leads` | Cost per lead |
+| **CPI** | `ad spend / installs` | Cost per app install |
 
-### Metrics
+### Profitability Metrics
 
-| Metrics | Formula | |
-|------|------|------|
-| **ROAS** | `ad / ad x 100` | ad vs (300%+ goal) |
-| **ROI** | `( - ) / x 100` | |
-| **LTV:CAC** | ` / ` | 3:1 before |
-| **Payback Period** | `CAC / ARPU` | CAC between () |
+| Metric | Formula | Interpretation |
+|--------|---------|----------------|
+| **ROAS** | `ad revenue / ad spend x 100` | Revenue vs ad spend (target 300%+) |
+| **ROI** | `(revenue - cost) / cost x 100` | Return based on net profit |
+| **LTV:CAC** | `customer lifetime value / customer acquisition cost` | 3:1 or higher is healthy |
+| **Payback Period** | `CAC / monthly ARPU` | Months to recover CAC |
 
-## Budget allocation Model
+## Budget Allocation Models
 
-### Model 1: allocation
+### Model 1: Funnel-Based Allocation
 
-| Campaign goal | (Top) | (Mid) | before(Bot) | |
-|------------|----------|----------|----------|--------|
-| **Brand ** | 50% | 30% | 15% | 5% |
-| **** | 30% | 35% | 25% | 10% |
-| **** | 10% | 20% | 55% | 15% |
-| **** | 10% | 15% | 25% | 50% |
+| Campaign Goal | Awareness (Top) | Consideration (Mid) | Conversion (Bot) | Retention |
+|---------------|-----------------|--------------------|--------------------|-----------|
+| **Brand launch** | 50% | 30% | 15% | 5% |
+| **Growth stage** | 30% | 35% | 25% | 10% |
+| **Performance** | 10% | 20% | 55% | 15% |
+| **Retention** | 10% | 15% | 25% | 50% |
 
-### Model 2: 70-20-10 
+### Model 2: The 70-20-10 Rule
 
-| | ratio | |
-|------|------|------|
-| **Verification channel** | 70% | and and channel |
-| ** channel** | 20% | channel |
-| ** channel** | 10% | to channel/ st |
+| Category | Share | Purpose |
+|----------|-------|---------|
+| **Proven channels** | 70% | Channels with demonstrated past performance |
+| **Expansion channels** | 20% | Channels with growth potential |
+| **Experimental channels** | 10% | Testing new channels/formats |
 
-### Model 3: SOV (Share of Voice) 
+### Model 3: SOV (Share of Voice) Based
 
-- SOV > SOM(market) → market (Excess SOV )
-- SOV SOM 10%p → between SOM 0.7%p (FMCG )
-- Brand goal SOMof 2 SOV 
+- SOV > SOM (market share) → market share growth (Excess SOV rule)
+- SOV 10%p above SOM → roughly 0.7%p annual SOM growth (FMCG basis)
+- New brands: recommend SOV at 2x the target SOM
 
-## Per-channel Benchmark ( market )
+## Per-Channel Benchmarks (Korean market)
 
-### digital ad
+### Digital Advertising
 
-| channel | CPM | CPC | CTR | CPA |
-|------|---------|---------|---------|---------|
-| Google | - | ₩500~2,000 | 3~8% | ₩10,000~50,000 |
-| Google GDN | ₩1,000~3,000 | ₩100~500 | 0.3~1.0% | ₩20,000~80,000 |
-| SA | - | ₩300~3,000 | 5~12% | ₩8,000~40,000 |
-| Meta (FB/IG) | ₩3,000~10,000 | ₩200~1,500 | 0.8~2.5% | ₩15,000~60,000 |
-| YouTube | ₩2,000~5,000 | CPV ₩15~50 | VTR 15~35% | ₩20,000~100,000 |
-| | ₩2,000~6,000 | ₩150~800 | 0.5~2.0% | ₩15,000~50,000 |
-| TikTok | ₩1,500~5,000 | ₩100~600 | 1.0~3.0% | ₩10,000~40,000 |
+| Channel | Avg CPM | Avg CPC | Avg CTR | Avg CPA |
+|---------|---------|---------|---------|---------|
+| Google Search | - | ₩500–2,000 | 3–8% | ₩10,000–50,000 |
+| Google GDN | ₩1,000–3,000 | ₩100–500 | 0.3–1.0% | ₩20,000–80,000 |
+| Naver SA | - | ₩300–3,000 | 5–12% | ₩8,000–40,000 |
+| Meta (FB/IG) | ₩3,000–10,000 | ₩200–1,500 | 0.8–2.5% | ₩15,000–60,000 |
+| YouTube | ₩2,000–5,000 | CPV ₩15–50 | VTR 15–35% | ₩20,000–100,000 |
+| Kakao Moment | ₩2,000–6,000 | ₩150–800 | 0.5–2.0% | ₩15,000–50,000 |
+| TikTok | ₩1,500–5,000 | ₩100–600 | 1.0–3.0% | ₩10,000–40,000 |
 
-### per CPA
+### Average CPA by Industry
 
-| | CPA | SNS CPA | ROAS |
-|------|---------|---------|----------|
-| () | ₩15,000~30,000 | ₩10,000~25,000 | 300~500% |
-| SaaS/IT | ₩30,000~80,000 | ₩20,000~60,000 | 200~400% |
-| | ₩20,000~50,000 | ₩15,000~40,000 | 250~450% |
-| F&B | ₩5,000~15,000 | ₩3,000~10,000 | 400~700% |
-| / | ₩50,000~150,000 | ₩30,000~100,000 | 150~300% |
+| Industry | Search CPA | Social CPA | Avg ROAS |
+|----------|-----------|------------|----------|
+| E-commerce (fashion) | ₩15,000–30,000 | ₩10,000–25,000 | 300–500% |
+| SaaS/IT | ₩30,000–80,000 | ₩20,000–60,000 | 200–400% |
+| Education | ₩20,000–50,000 | ₩15,000–40,000 | 250–450% |
+| F&B | ₩5,000–15,000 | ₩3,000–10,000 | 400–700% |
+| Finance/Insurance | ₩50,000–150,000 | ₩30,000–100,000 | 150–300% |
 
-## Budget when Formula
+## Budget Simulation Formula
 
 ```
-[] Budget X, between N, goal before Z
+[Input] Total budget X, duration N weeks, target conversions Z
 
- Budget = X / (N x 7)
- ric = Z / before(%)
- = ric / CTR(%)
- CPM = Budget / ( / 1,000)
+Daily budget = X / (N x 7)
+Required clicks = Z / conversion rate(%)
+Required impressions = required clicks / CTR(%)
+Required CPM = daily budget / (daily required impressions / 1,000)
 
-[Verification]
- CPM <= CPM? → 
- CPA x Z <= X? → Budget 
-ROAS = (Z x AOV) / X x 100 → goal ?
+[Validation]
+Actual CPM <= required CPM? → feasible
+Actual CPA x Z <= X? → budget sufficient
+ROAS = (Z x AOV) / X x 100 → target met?
 ```
 
-## lean allocation Pattern
+## Media Calendar Pacing Patterns
 
-### to ( Campaign)
-W1~W2: 40% | W3: 30% | W4: 30%
+### Front-loading (launch campaigns)
+W1–W2: 40% | W3: 30% | W4: 30%
 
-### (when Campaign)
- 25% etc. allocation
+### Even pacing (always-on campaigns)
+25% evenly per week
 
-### ( + Budget)
-W1~W2: ON 35% | W3: OFF | W4~W5: ON 35% | W6: OFF | W7~W8: ON 30%
+### Flighting (long duration + limited budget)
+W1–W2: ON 35% | W3: OFF | W4–W5: ON 35% | W6: OFF | W7–W8: ON 30%
 
-## channel when matrix
+## Channel Synergy Matrix
 
-| combination | when and | |
-|------|-----------|----------|
-| + | to → to before | Campaign |
-| SNS + | → SNS ad before | Brand |
-| video + | videoto → bannerto | |
-| + SNS | to of → SNSto relationship | /SaaS |
-| OOH + digital | offline → online before | O2O |
+| Combination | Synergy Effect | Recommended Situation |
+|-------------|----------------|----------------------|
+| Search + Display | Display builds awareness → search converts | Performance campaigns |
+| Social + Influencer | Influencer builds trust → social ads convert | Brand launches |
+| Video + Retargeting | Video sparks interest → banners drive revisits | High-involvement products |
+| Search + Social | Search captures intent → social builds relationships | Services/SaaS |
+| OOH + Digital | Offline awareness → online conversion | O2O businesses |
