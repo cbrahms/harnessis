@@ -1,129 +1,129 @@
 ---
 name: meeting-strategist
-description: "meeting strategy document agent team to agenda itemstructuredesign→backgroundmaterialresearch→decision-makingframework→meetingrecordtemplate→to Korean creation Full pipeline. 'meeting preparationplease do', 'meeting agenda item create it', 'un- preparation material', 'meeting strategy', 'decision-making meeting design', 'company agenda item', 'project meeting', 'team un- preparation', ' design' etc. meeting preparation before skill usage. existing agenda item backgroundmaterial·framework·template writing degreeKRW. However, actual meeting progress(meeting whensystem operations), meetingactual exampleapprox., attendee schedule is outside this skill's scope."
+description: "A full pipeline where an agent team collaborates to produce meeting strategy documents from agenda structure design → background research → decision framework → minutes template → follow-up plan in one pass. Use this skill for all meeting preparation, such as 'prepare for a meeting', 'create a meeting agenda', 'meeting prep materials', 'meeting strategy', 'design a decision meeting', 'board agenda', 'project kickoff meeting', 'team meeting prep', or 'workshop design'. If an agenda already exists, supports writing the background, framework, and templates. Note: actually running the meeting (operating video conferencing systems), booking meeting rooms, and coordinating attendees' schedules are outside this skill's scope."
 ---
 
-# Meeting Strategist — meeting strategy document Full pipeline
+# Meeting Strategist — Full Meeting Strategy Document Pipeline
 
-meeting strategy document agenda itemstructuredesign→backgroundmaterialresearch→decision-makingframework→meetingrecordtemplate→ An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce meeting strategy documents — agenda structure design → background research → decision framework → minutes template → follow-up plan — in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| agenda-architect | `.claude/agents/agenda-architect.md` | agenda item structure, time allocation, attendee role | agenda-architect |
-| background-researcher | `.claude/agents/background-researcher.md` | background data, stakeholder, case research | background-researcher |
-| framework-designer | `.claude/agents/framework-designer.md` | judgment standard, option matrix, method | framework-designer |
-| template-builder | `.claude/agents/template-builder.md` | meetingrecord, basisrecorddegree, trackingtable template | template-builder |
-| followup-planner | `.claude/agents/followup-planner.md` | execution tracking, cross-verification | followup-planner |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| agenda-architect | `.claude/agents/agenda-architect.md` | Agenda structure, time allocation, attendee roles | agenda-architect |
+| background-researcher | `.claude/agents/background-researcher.md` | Background data, stakeholders, case research | background-researcher |
+| framework-designer | `.claude/agents/framework-designer.md` | Decision criteria, option matrix, consensus method | framework-designer |
+| template-builder | `.claude/agents/template-builder.md` | Minutes, record, and tracker templates | template-builder |
+| followup-planner | `.claude/agents/followup-planner.md` | Execution tracking, cross-validation | followup-planner |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **meeting type**: basisreporting/decision-making/person/problem//
- - **meeting purpose**: natureandspecialist specific goal
- - **attendee**: personKRW, role, grade
- - **time**: example time
- - **existing material** (optional): before meetingrecord, agenda item plan, related report
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. If existing files are provided, copy them to `_workspace/`and skip the corresponding Phase
+    - **Meeting type**: Regular report/decision/brainstorming/problem-solving/kickoff/retrospective
+    - **Meeting purpose**: The specific goal to achieve
+    - **Attendees**: Number, roles, seniority
+    - **Time**: Planned duration
+    - **Existing material** (optional): Previous minutes, draft agenda, related reports
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing files are provided, copy them to `_workspace/` and skip the corresponding Phase
 5. Determine the **execution mode** based on the scope of the request
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
-| 1 | agenda item structure design | architect | None | `_workspace/01_agenda_design.md` |
-| 2a | background material research | researcher | task 1 | `_workspace/02_background_brief.md` |
-| 2b | decision-making framework | designer | task 1 | `_workspace/03_decision_framework.md` |
-| 3 | document template creation | builder | task 1, 2b | `_workspace/04_meeting_templates.md` |
-| 4 | and verify | planner | task 2a, 2b, 3 | `_workspace/05_followup_plan.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Agenda structure design | architect | None | `_workspace/01_agenda_design.md` |
+| 2a | Background research | researcher | Task 1 | `_workspace/02_background_brief.md` |
+| 2b | Decision framework | designer | Task 1 | `_workspace/03_decision_framework.md` |
+| 3 | Document templates | builder | Tasks 1, 2b | `_workspace/04_meeting_templates.md` |
+| 4 | Follow-up plan and validation | planner | Tasks 2a, 2b, 3 | `_workspace/05_followup_plan.md` |
 
-task 2a(backgroundresearch) and 2b(framework) ** execution**. task 1(agenda item) only dependency.
+Tasks 2a (background) and 2b (framework) **run in parallel**. Both depend only on Task 1 (agenda).
 
-**teamKRW between flow:**
-- architect complete → researcherto needed background material list deliver, designerto decision-making agenda item+initial option deliver
-- researcher complete → designerto data+constraintcondition deliver, builderto companybefore information deliver
-- designer complete → builderto basisrecord +table deliver
-- planner all deliverable cross-verification. 🔴 required revision findings when Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds)
+**Inter-agent communication flow:**
+- architect done → sends the list of needed background materials to researcher, decision items + initial options to designer
+- researcher done → sends data + constraints to designer, advance information to builder
+- designer done → sends record forms + voting forms to builder
+- planner cross-validates all deliverables. On finding a 🔴 Must Fix: request a revision from the relevant agent → rework → re-verify (up to 2 rounds)
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` Verify all files in the directory
-2. verify reportConfirm that all critical revisions from the review report have been addressed
+1. Verify all files in `_workspace/`
+2. Confirm that every 🔴 Must Fix in the validation report has been addressed
 3. Report the final summary to the user:
- - agenda item designfrom — `01_agenda_design.md`
- - background material — `02_background_brief.md`
- - decision-making framework — `03_decision_framework.md`
- - meeting document template — `04_meeting_templates.md`
- - — `05_followup_plan.md`
+    - Agenda design — `01_agenda_design.md`
+    - Background brief — `02_background_brief.md`
+    - Decision framework — `03_decision_framework.md`
+    - Meeting document templates — `04_meeting_templates.md`
+    - Follow-up plan — `05_followup_plan.md`
 
-## task scaleby mode
+## Scope-Based Modes
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "meeting preparationplease do", "meeting strategy document overall" | **Full pipeline** | 5people beforeKRW |
-| "agenda item only " | **agenda item mode** | architect + planner |
-| " agenda itemas backgroundmaterial researchplease do" (agenda item provide) | **research mode** | researcher + planner |
-| "decision-making framework" | **framework mode** | designer + planner |
-| "meetingrecord template only create it" | **template mode** | builder |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Prepare for the meeting", "full meeting strategy documents" | **Full Pipeline** | All 5 agents |
+| "Just write the agenda" | **Agenda Mode** | architect + planner |
+| "Research background for this agenda" (agenda provided) | **Research Mode** | researcher + planner |
+| "Just the decision framework" | **Framework Mode** | designer + planner |
+| "Just make a minutes template" | **Template Mode** | builder alone |
 
-**existing file utilization**: user agenda item, before meetingrecord etc. provide applicable stage case.
+**Using existing files**: If the user provides an agenda, previous minutes, etc., skip the corresponding stages.
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| meeting purpose people | userto meeting type and goal confirm question |
-| attendee information None | role(facilitator/frombasis/attendee) design |
-| web search failure | user provide material and day degree based task, "external data un-secure" specify |
-| agent failure | Retry once -> proceed without that deliverable |
-| verifyfrom 🔴 findings | Request revision from the relevant agent -> rework -> re-verify (up to 2 rounds) |
+| Error Type | Strategy |
+|-----------|----------|
+| Meeting purpose unclear | Ask the user to confirm the meeting type and goal |
+| No attendee information | Design with generic roles (facilitator/note-taker/attendees) |
+| Web search fails | Work from user-provided material and general knowledge, noting "external data not secured" |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable |
+| 🔴 found in validation | Request a revision from the relevant agent → rework → re-verify (up to 2 rounds) |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: "next week management meeting preparationplease do. 2025year basis company plan purpose, 3items agenda item : company decision, personcapability KRW plan, budget allocation. attendee CEO, CFO, COO, company, HR company. 2time meeting."
-**expected result**:
-- agenda item design: 3items agenda item time allocation, progress method, nature standard
-- background material: each agenda itemby data, stakeholder analysis, value
-- framework: 3items agenda item assessment standard, option matrix, RAPID
-- template: meetingrecord, decision basisrecorddegree, trackingtable
-- : execution plan + consistency matrix beforeitem confirm
+### Happy Path
+**Prompt**: "Prepare next week's executive meeting. The goal is to finalize the H2 2025 business plan, with 3 agenda items: whether to enter a new business, a hiring plan, and marketing budget allocation. Attendees are the CEO, CFO, COO, marketing director, and HR director. It's a 2-hour meeting."
+**Expected result**:
+- Agenda design: Time allocation, format, and success criteria for all 3 items
+- Background: Data, stakeholder analysis, and benchmarks per item
+- Framework: Evaluation criteria, option matrices, and RAPID for all 3 items
+- Templates: Minutes, decision record, action item tracker
+- Follow-up: Execution plan + all consistency matrix items confirmed
 
-### existing agenda item utilization flow
-**Prompt**: " agenda itemas meeting backgroundmaterial framework create it" + agenda item file provide
-**expected result**:
-- agenda item design case
-- providedone agenda item `_workspace/01_agenda_design.md` company
-- researcher + designer + builder + planner deploy
+### Existing Agenda Flow
+**Prompt**: "Create background materials and a framework for this agenda" + agenda file provided
+**Expected result**:
+- Agenda design skipped
+- Provided agenda copied to `_workspace/01_agenda_design.md`
+- researcher + designer + builder + planner deployed
 
-### error flow
-**Prompt**: "team meeting preparationplease do"
-**expected result**:
-- meeting purpose and agenda item people userto confirm question
-- answer basedas task progress
-- verify report "user input based estimation — agenda item needed" specify
+### Error Flow
+**Prompt**: "Prepare for a team meeting"
+**Expected result**:
+- Since the purpose and agenda are unclear, ask the user clarifying questions
+- Proceed based on the answers
+- Validation report notes "Estimated from user input — agenda needs to be finalized"
 
-## agentby extension skill
+## Agent Extension Skills
 
-| extension skill | | target agent | role |
-|----------|------|-------------|------|
-| decision-frameworks | `.claude/skills/decision-frameworks/SKILL.md` | framework-designer | DACI, during matrix, expected analysis, method |
-| facilitation-techniques | `.claude/skills/facilitation-techniques/SKILL.md` | agenda-architect, followup-planner | facilitation technique, time management, pattern |
+| Extension Skill | Path | Target Agent | Role |
+|----------------|------|-------------|------|
+| decision-frameworks | `.claude/skills/decision-frameworks/SKILL.md` | framework-designer | DACI, weighted matrix, expected value analysis, consensus methods |
+| facilitation-techniques | `.claude/skills/facilitation-techniques/SKILL.md` | agenda-architect, followup-planner | Facilitation techniques, time management, retrospective patterns |
