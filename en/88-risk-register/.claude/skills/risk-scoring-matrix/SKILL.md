@@ -1,129 +1,129 @@
 ---
 name: risk-scoring-matrix
-description: "risk assessment matrix and analysis tool. assessment-analyst agent risk probability and impact systematicas assessmentto do when reference. 'risk matrix', 'probability impact analysis', 'risk score' request when usage. However, insurance total risk model scope outside."
+description: "Risk scoring matrix and quantitative analysis tools. Referenced by the assessment-analyst agent when systematically assessing risk probability and impact. Use for requests such as 'risk matrix', 'probability-impact analysis', or 'risk score'. Note: actuarial work and financial risk modeling are out of scope."
 ---
 
-# Risk Scoring Matrix — risk assessment matrix
+# Risk Scoring Matrix — Risk Scoring Matrix
 
-assessment-analyst agent risk /nature assessment tablelevel.
+Standardizes the assessment-analyst agent's quantitative/qualitative risk assessment.
 
-## 5x5 probability-impact matrix
+## 5x5 Probability–Impact Matrix
 
-### probability etc.grade
+### Probability Levels
 
-| etc.grade | score | probability scope | description |
-|------|------|----------|------|
-| Low | 1 | <5% | occurrencedegree |
-| Low | 2 | 5~20% | possiblenature Low |
-| report | 3 | 20~50% | occurrenceto do number |
-| High | 4 | 50~80% | occurrence possiblenature High |
-| High | 5 | >80% | actual |
+| Level | Score | Probability Range | Description |
+|-------|-------|------------------|-------------|
+| Very low | 1 | <5% | Rarely occurs |
+| Low | 2 | 5–20% | Unlikely |
+| Medium | 3 | 20–50% | Could occur |
+| High | 4 | 50–80% | Likely |
+| Very high | 5 | >80% | Almost certain |
 
-### impact etc.grade
+### Impact Levels
 
-| etc.grade | score | schedule | cost | quality | scope |
-|------|------|------|------|------|------|
-| un- | 1 | <1week | <1% | un-un- | un-un- |
-| un- | 2 | 1~2week | 1~5% | daydepartment | daydepartment feature |
-| report | 3 | 2~4week | 5~10% | key | key feature |
-| each | 4 | 1~3month | 10~25% | beforequality | core feature |
-| valuepeople | 5 | >3month | >25% | usage impossible | project failure |
+| Level | Score | Schedule | Cost | Quality | Scope |
+|-------|-------|----------|------|---------|-------|
+| Negligible | 1 | <1 week | <1% | Negligible | Negligible |
+| Minor | 2 | 1–2 weeks | 1–5% | Some areas | Some features |
+| Moderate | 3 | 2–4 weeks | 5–10% | Major areas | Major features |
+| Severe | 4 | 1–3 months | 10–25% | Across the board | Core features |
+| Critical | 5 | >3 months | >25% | Unusable | Project failure |
 
-### risk score = probability × impact
+### Risk Score = Probability × Impact
 
 ```
- impact
- 1 2 3 4 5
- ┌───┬───┬───┬───┬───┐
-5 │ 5 │10 │15 │20 │25 │ 
-4 │ 4 │ 8 │12 │16 │20 │ rate
-3 │ 3 │ 6 │ 9 │12 │15 │
-2 │ 2 │ 4 │ 6 │ 8 │10 │
+           Impact
+     1   2   3   4   5
+  ┌───┬───┬───┬───┬───┐
+5 │ 5 │10 │15 │20 │25 │  P
+4 │ 4 │ 8 │12 │16 │20 │  r
+3 │ 3 │ 6 │ 9 │12 │15 │  o
+2 │ 2 │ 4 │ 6 │ 8 │10 │  b
 1 │ 1 │ 2 │ 3 │ 4 │ 5 │
- └───┴───┴───┴───┴───┘
+  └───┴───┴───┴───┴───┘
 
-etc.grade: 🟢 1~4 Low | 🟡 5~9 report | 🟠 10~15 High | 🔴 16~25 
+Ratings: 🟢 1–4 Low | 🟡 5–9 Moderate | 🟠 10–15 High | 🔴 16–25 Extreme
 ```
 
-## risk category classification (RBS)
+## Risk Categories (RBS)
 
 ### Risk Breakdown Structure
 
 ```
-project risk
-├── technical risk
-│ ├── technical 
-│ ├── technical nature
-│ ├── integration issue
-│ └── nature/quality
-├── management risk
-│ ├── schedule estimation
-│ ├── specialistKRW nature
-│ ├── scope change
-│ └── company
-├── external risk
-│ ├── /grade
-│ ├── change
-│ ├── market 
-│ └── environment/re-
-└── risk
- ├── personcapability 
- ├── priority change
- ├── budget 
- └── change
+Project risks
+├── Technical risks
+│   ├── Technical complexity
+│   ├── Technology maturity
+│   ├── Integration issues
+│   └── Performance/quality
+├── Management risks
+│   ├── Schedule estimation
+│   ├── Resource availability
+│   ├── Scope changes
+│   └── Communication
+├── External risks
+│   ├── Vendors/supply
+│   ├── Regulatory changes
+│   ├── Market shifts
+│   └── Environment/disasters
+└── Organizational risks
+    ├── Staff turnover
+    ├── Priority changes
+    ├── Budget cuts
+    └── Organizational change
 ```
 
-## quality risk analysis
+## Quantitative Risk Analysis
 
 ### EMV (Expected Monetary Value)
 
 ```
-EMV = probability × impact(amount)
+EMV = probability × impact (amount)
 
-: EMV = 30% × (-₩500M) = -₩1.500M
-opportunity: EMV = 40% × (+₩300M) = +₩1.200M
+Threat: EMV = 30% × (-₩500M) = -₩150M
+Opportunity: EMV = 40% × (+₩300M) = +₩120M
 
-project total EMV = Σ individual EMV
-→ example(Contingency Reserve) calculation basis
+Total project EMV = Σ individual EMVs
+→ Basis for the contingency reserve
 ```
 
-### also analysis (Tornado Diagram)
+### Sensitivity Analysis (Tornado Diagram)
 
 ```
-numberby impact scope (project cost standard):
+Impact range by variable (on project cost):
 
-exchange ████████████████████ ±₩300M
-personcase ███████████████ ±₩2.200M
-delivery date degreeannual ██████████ ±₩1.500M
-quality issue ████████ ±₩1.200M
- change ██████ ±₩0.800M
+FX fluctuation    ████████████████████ ±₩300M
+Labor costs       ███████████████ ±₩220M
+Delivery delays   ██████████ ±₩150M
+Quality issues    ████████ ±₩120M
+Regulatory change ██████ ±₩80M
 
-→ exchange Korean number → management
+→ FX fluctuation is the most sensitive variable → manage it first
 ```
 
-## risk etc.recorddepartment template
+## Risk Register Template
 
-| ID | risk | category | probability | impact | score | etc.grade | response | responsible | status |
-|----|--------|---------|------|------|------|------|------|------|------|
-| R01 | [description] | technical | 4 | 5 | 20 | 🔴 | mitigation | [name] | nature |
-| R02 | [description] | management | 3 | 3 | 9 | 🟡 | acceptance | [name] | monitoring |
+| ID | Risk | Category | Probability | Impact | Score | Rating | Response | Owner | Status |
+|----|------|----------|------------|--------|-------|--------|----------|-------|--------|
+| R01 | [description] | Technical | 4 | 5 | 20 | 🔴 | Mitigate | [name] | Active |
+| R02 | [description] | Management | 3 | 3 | 9 | 🟡 | Accept | [name] | Monitoring |
 
-## KRI (Key Risk Indicator) design
+## KRI (Key Risk Indicator) Design
 
-| KRI | total | cycle | |
-|-----|--------|----------|--------|
-| schedule SPI | <0.9 | weekbetween | schedule risk re-assessment |
-| cost CPI | <0.9 | monthbetween | budget risk re-assessment |
-| rate | >5% | sprint | quality risk re-assessment |
-| rate | >15% | monthbetween | personcapability risk re-assessment |
+| KRI | Threshold | Measurement Frequency | Trigger |
+|-----|-----------|----------------------|---------|
+| Schedule SPI | <0.9 | Weekly | Reassess schedule risks |
+| Cost CPI | <0.9 | Monthly | Reassess budget risks |
+| Defect rate | >5% | Per sprint | Reassess quality risks |
+| Turnover rate | >15% | Monthly | Reassess staffing risks |
 
-## quality checklist
+## Quality Checklist
 
-| item | standard |
-|------|------|
-| matrix | 5x5 probability-impact applied |
-| category | RBS 4versus category |
-| analysis | EMV or scenario analysis |
-| KRI | risk 1items or more |
-| etc.grade standard | 4stage |
-| cycle | risk re-assessment schedule specify |
+| Item | Standard |
+|------|---------|
+| Matrix | 5x5 probability–impact applied |
+| Categories | All 4 RBS categories covered |
+| Quantitative analysis | EMV or scenario analysis |
+| KRIs | At least 1 per risk |
+| Rating criteria | 4-level color coding |
+| Update cycle | Risk reassessment schedule stated |

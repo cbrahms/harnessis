@@ -1,146 +1,146 @@
 ---
 name: risk-response-patterns
-description: "risk response strategy pattern library. response-strategist and monitoring-planner agent risk response plan establishto do when reference. 'risk response', 'mitigation strategy', 'response plan' request when usage. However, insurance design legal risk specialistdocument scope outside."
+description: "Risk response strategy pattern library. Referenced by the response-strategist and monitoring-planner agents when developing risk response plans. Use for requests such as 'risk response', 'mitigation strategy', or 'response plan'. Note: designing insurance products and legal risk advice are out of scope."
 ---
 
-# Risk Response Patterns — risk response strategy pattern
+# Risk Response Patterns — Risk Response Strategy Patterns
 
-response-strategist / monitoring-planner agent response plan establish competency .
+Strengthens the response planning capabilities of the response-strategist / monitoring-planner agents.
 
-## 4versus response strategy 
+## The 4 Response Strategies (threats)
 
-| strategy | description | quality condition | cost |
-|------|------|----------|------|
-| **avoidance (Avoid)** | risk cause | score ≥16, possible | High |
-| **transfer (Transfer)** | 3specialistto responsibility before | financialquality impact, specialistnature insufficient | duringbetween |
-| **mitigation (Mitigate)** | probability/impact decrease | versusdepartmentminute risk | duringbetween |
-| **acceptance (Accept)** | risk number | score ≤4, cost > and | Low |
+| Strategy | Description | When Appropriate | Cost |
+|----------|-------------|-----------------|------|
+| **Avoid** | Eliminate the cause of the risk | Score ≥16, cause can be removed | High |
+| **Transfer** | Shift responsibility to a third party | Financial impact, lack of expertise | Medium |
+| **Mitigate** | Reduce probability/impact | Most risks | Medium |
+| **Accept** | Bear the risk | Score ≤4, cost > benefit | Low |
 
-### strategyby detailed pattern
+### Detailed Patterns by Strategy
 
-#### avoidance (Avoid)
-
-```
-pattern:
-- scope : risk feature excluded
-- technical change: verifydone technical versus
-- schedule annual: minuteKorean time secure
-- change: nature vendor
-
-examplewhen:
- risk: "technical A plannature un-verify"
- avoidance: "verifydone technical B versus, feature limitation acceptance"
- cost: development ₩3 only addition, feature 20% 
-```
-
-#### transfer (Transfer)
+#### Avoid
 
 ```
-pattern:
-- insurance: re-/company risk
-- sourcing: specialistnature insufficient 
-- totalapprox.: /person 
-- report: nature report
+Patterns:
+- Reduce scope: drop high-risk features
+- Change technology: substitute proven technology
+- Extend schedule: secure enough time
+- Change vendor: switch to a more reliable supplier
 
-examplewhen:
- risk: "delivery date degreeannualas personKorean cancellation fee"
- transfer: "vendor and delivery date annual cancellation fee totalapprox."
- cost: totalapprox. 5% 
+Example:
+  Risk: "Stability of new technology A is unproven"
+  Avoid: "Substitute proven technology B and accept limited functionality"
+  Cost: ₩30M additional development, 20% fewer features
 ```
 
-#### mitigation (Mitigate)
+#### Transfer
 
 ```
-probability decrease pattern:
-- companybefore verify (PoC, Pilot)
-- training/training
-- review/number process
-- during/
+Patterns:
+- Insurance: disaster/accident risks
+- Outsourcing: areas lacking expertise
+- Contracts: penalty/incentive clauses
+- Warranties: vendor performance guarantees
 
-impact decrease pattern:
-- example specialistKRW secure
-- versus approach preparation
-- stageby implementation (pointquality)
-- monitoring 
-
-examplewhen:
- risk: "core personcapability " (probability 3, impact 5 = 15)
- mitigation: "degree tax + personcapability degree"
- residual: probability 3, impact 3 = 9 (🟡)
+Example:
+  Risk: "Penalties from late delivery"
+  Transfer: "Contract with subcontractor with delivery-linked penalties"
+  Cost: 5% increase in contract unit price
 ```
 
-#### acceptance (Accept)
+#### Mitigate
 
 ```
-quality acceptance:
-- example (Contingency)
-- versus plan establish (Plan B)
-- setting + response procedure
+Patterns that reduce probability:
+- Up-front validation (PoC, pilot)
+- Education/training
+- Review/inspection processes
+- Redundancy/backups
 
-numberquality acceptance:
-- occurrence when versus (score ≤4)
-- cost versus response value Low
+Patterns that reduce impact:
+- Secure reserve resources
+- Prepare alternatives
+- Phased (incremental) implementation
+- Stronger monitoring
+
+Example:
+  Risk: "Loss of key personnel" (probability 3, impact 5 = 15)
+  Mitigate: "Knowledge-sharing sessions + designated backup staff"
+  Residual: probability 3, impact 3 = 9 (🟡)
 ```
 
-## risk response planfrom template
+#### Accept
+
+```
+Active acceptance:
+- Allocate a contingency reserve
+- Prepare a fallback (Plan B)
+- Set triggers + response procedure
+
+Passive acceptance:
+- Deal with it if it occurs (score ≤4)
+- Response is not worth the cost
+```
+
+## Risk Response Plan Template
 
 ```markdown
-## risk R01: [riskpeople]
+## Risk R01: [Risk name]
 
-### current assessment
-- probability: [N] / impact: [N] / score: [N×N] / etc.grade: 
+### Current Assessment
+- Probability: [N] / Impact: [N] / Score: [N×N] / Rating: [color]
 
-### response strategy: [avoidance/transfer/mitigation/acceptance]
+### Response Strategy: [avoid/transfer/mitigate/accept]
 
-### response action
-| # | action | responsible | deadline | cost | status |
-|---|------|------|------|------|------|
-| 1 | [ action] | [name] | [date] | [amount] | progressduring |
-| 2 | [ action] | [name] | [date] | [amount] | un-number |
+### Response Actions
+| # | Action | Owner | Deadline | Cost | Status |
+|---|--------|-------|----------|------|--------|
+| 1 | [specific action] | [name] | [date] | [amount] | In progress |
+| 2 | [specific action] | [name] | [date] | [amount] | Not started |
 
-### residual risk
-- response after probability: [N] / impact: [N] / score: [N×N]
+### Residual Risk
+- Post-response probability: [N] / Impact: [N] / Score: [N×N]
 
-### /basis report
-- KRI: [indicator] > [total] when nature
-- monitoring cycle: [weekbetween/monthbetween]
+### Trigger/Early Warning
+- KRI: Activate when [indicator] > [threshold]
+- Monitoring frequency: [weekly/monthly]
 
-### versus plan (Plan B)
-- [response failure when gap]
+### Fallback Plan (Plan B)
+- [Next-best option if the response fails]
 ```
 
-## risk monitoring dashboard
+## Risk Monitoring Dashboard
 
-### risk (current vs goal)
+### Risk Heat Map (current vs. target)
 
 ```
-current status:
-🔴 : 2case (R01, R05)
-🟠 High: 3case (R02, R07, R09)
-🟡 report: 5case
-🟢 Low: 8case
+Current state:
+🔴 Extreme: 2 (R01, R05)
+🟠 High: 3 (R02, R07, R09)
+🟡 Moderate: 5
+🟢 Low: 8
 
-response after goal:
-🔴 : 0case
-🟠 High: 1case (R05)
-🟡 report: 4case
-🟢 Low: 13case
+Target after response:
+🔴 Extreme: 0
+🟠 High: 1 (R05)
+🟡 Moderate: 4
+🟢 Low: 13
 ```
 
-### trend tracking
+### Trend Tracking
 
-| risk | beforemonth | month | tax | reason |
-|--------|------|------|------|------|
-| R01 | 🔴 20 | 🟠 12 | ↓ improvement | mitigation action and |
-| R05 | 🟠 15 | 🔴 16 | ↑ | issue findings |
+| Risk | Last Month | This Month | Trend | Reason |
+|------|-----------|-----------|-------|--------|
+| R01 | 🔴 20 | 🟠 12 | ↓ Improving | Mitigation took effect |
+| R05 | 🟠 15 | 🔴 16 | ↑ Worsening | New issue discovered |
 
-## quality checklist
+## Quality Checklist
 
-| item | standard |
-|------|------|
-| response strategy | 4versus strategy during specifyquality optional |
-| action nature | responsible+deadline+cost specify |
-| residual risk | response after re-assessment figure |
-| | KRI + total setting |
-| Plan B | /High etc.grade versusplan |
-| cost and | response cost < risk EMV |
+| Item | Standard |
+|------|---------|
+| Response strategy | Explicit choice among the 4 strategies |
+| Action specificity | Owner + deadline + cost stated |
+| Residual risk | Reassessed figures after response |
+| Trigger | KRI + threshold set |
+| Plan B | Fallback plan for extreme/high ratings |
+| Cost-effectiveness | Response cost < risk EMV |

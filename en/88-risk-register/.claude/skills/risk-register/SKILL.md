@@ -1,122 +1,122 @@
 ---
 name: risk-register
-description: "project risk managementversus riskidentification, probability·impactassessment, responsestrategyestablish, monitoringplan, statusreport agent team to Korean creation Full pipeline. 'risk management', 'risk etc.recorddepartment', 'risk managementversus', 'risk register', 'risk matrix', 'risk assessment', 'risk response', 'project risk management', 'risk monitoring', 'risk report', 'EMV analysis', 'risk ' etc. project risk management before skill usage. However, insurance total, risk(VaR/CVaR), actualtime risk dashboard whensystem building, ERM(beforecompany risk management) annual is outside this skill's scope."
+description: "A full pipeline where an agent team collaborates to produce a project risk register — risk identification, probability/impact assessment, response strategy, monitoring plan, and status report — in one pass. Use this skill for all project risk management, such as 'risk management', 'risk register', 'risk log', 'risk matrix', 'risk assessment', 'risk response', 'project risk management', 'risk monitoring', 'risk report', 'EMV analysis', or 'risk heat map'. Note: actuarial work, financial risk (VaR/CVaR), building real-time risk dashboard systems, and integrating ERM (enterprise risk management) software are outside this skill's scope."
 ---
 
-# Risk Register — project risk managementversus Full pipeline
+# Risk Register — Full Project Risk Register Pipeline
 
-project risk identification→assessment→response→monitoring→reporting An agent team collaborates to generate all deliverables at once.
+An agent team collaborates to produce project risk identification → assessment → response → monitoring → reporting in one pass.
 
-## execution mode
+## Execution Mode
 
-**agent team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
+**Agent Team** — 5 agents communicate directly via SendMessage and cross-verify each other's work.
 
-## agent composition
+## Agent Roster
 
-| agent | file | role | type |
-|---------|------|------|------|
-| risk-identifier | `.claude/agents/risk-identifier.md` | risk identification, RBS | risk-identifier |
-| assessment-analyst | `.claude/agents/assessment-analyst.md` | probability·impact assessment, matrix | assessment-analyst |
-| response-strategist | `.claude/agents/response-strategist.md` | response strategy, cost- and | response-strategist |
-| monitoring-planner | `.claude/agents/monitoring-planner.md` | KRI, , monitoring | monitoring-planner |
-| report-writer | `.claude/agents/report-writer.md` | dashboard, integration report | report-writer |
+| Agent | File | Role | subagent_type |
+|-------|------|------|---------------|
+| risk-identifier | `.claude/agents/risk-identifier.md` | Risk identification, RBS | risk-identifier |
+| assessment-analyst | `.claude/agents/assessment-analyst.md` | Probability/impact assessment, matrix | assessment-analyst |
+| response-strategist | `.claude/agents/response-strategist.md` | Response strategy, cost-benefit | response-strategist |
+| monitoring-planner | `.claude/agents/monitoring-planner.md` | KRIs, triggers, monitoring | monitoring-planner |
+| report-writer | `.claude/agents/report-writer.md` | Dashboard, integrated report | report-writer |
 
-## workflow
+## Workflow
 
-### Phase 1: preparation (Orchestrator directly perform)
+### Phase 1: Preparation (performed directly by the orchestrator)
 
 1. Extract from user input:
- - **project overview**: people, goal, scale, duration
- - **project type**: IT/case/R&D//service etc.
- - **stakeholder**: core stakeholder and expectedmatters
- - **constraint condition** (optional): budget, schedule, technical, 
- - **existing material** (optional): existing risk list, 
-2. `_workspace/` Create the directory at the project root
-3. Organize input and save to `_workspace/00_input.md`
-4. existing material `_workspace/` companyand applicable Phase 
+    - **Project overview**: Name, goals, scale, duration
+    - **Project type**: IT/construction/R&D/manufacturing/services, etc.
+    - **Stakeholders**: Key stakeholders and their expectations
+    - **Constraints** (optional): Budget, schedule, technology, regulation
+    - **Existing material** (optional): Existing risk lists, past lessons learned
+2. Create the `_workspace/` directory at the project root
+3. Organize the input and save it to `_workspace/00_input.md`
+4. If existing material is provided, copy it to `_workspace/` and adjust the corresponding Phase
 5. Determine the **execution mode** based on the scope of the request
 
-### Phase 2: team composition and execution
+### Phase 2: Team Assembly and Execution
 
-| order | task | responsible | dependency | deliverable |
-|------|------|------|------|--------|
-| 1 | risk identification | identifier | None | `_workspace/01_risk_identification.md` |
-| 2 | probability·impact assessment | analyst | task 1 | `_workspace/02_risk_assessment.md` |
-| 3 | response strategy establish | strategist | task 1, 2 | `_workspace/03_response_strategy.md` |
-| 4 | monitoring plan | planner | task 2, 3 | `_workspace/04_monitoring_plan.md` |
-| 5 | status report | writer | task 1, 2, 3, 4 | `_workspace/05_status_report.md` |
+| Order | Task | Owner | Depends On | Deliverable |
+|-------|------|-------|-----------|-------------|
+| 1 | Risk identification | identifier | None | `_workspace/01_risk_identification.md` |
+| 2 | Probability/impact assessment | analyst | Task 1 | `_workspace/02_risk_assessment.md` |
+| 3 | Response strategy | strategist | Tasks 1, 2 | `_workspace/03_response_strategy.md` |
+| 4 | Monitoring plan | planner | Tasks 2, 3 | `_workspace/04_monitoring_plan.md` |
+| 5 | Status report | writer | Tasks 1, 2, 3, 4 | `_workspace/05_status_report.md` |
 
-**teamKRW between flow:**
-- identifier complete → analystto risk list·RBS, strategistto ·dependencynature deliver
-- analyst complete → strategistto priority·EMV, plannerto score standard deliver
-- strategist complete → plannerto ·natureindicator, writerto response summary deliver
-- planner complete → writerto monitoring schedule·KRI deliver
-- writer all deliverable cross-verification, dayvalue findings when applicable agent revision request (versus 2)
+**Inter-agent communication flow:**
+- identifier done → sends risk list and RBS to analyst, owners and dependencies to strategist
+- analyst done → sends priorities and EMV to strategist, scoring criteria to planner
+- strategist done → sends triggers and success metrics to planner, response summary to writer
+- planner done → sends monitoring schedule and KRIs to writer
+- writer cross-validates all deliverables; on finding a mismatch, requests a revision from the relevant agent (up to 2 rounds)
 
-### Phase 3: integration and final deliverable
+### Phase 3: Integration and Final Deliverables
 
-1. `_workspace/` Verify all files in the directory
-2. writer consistency verify result reflected
+1. Verify all files in `_workspace/`
+2. Incorporate the writer's consistency validation results
 3. Report the final summary to the user
 
-## task scaleby mode
+## Scope-Based Modes
 
-| user request pattern | execution mode | deploy agent |
-|----------------|----------|-------------|
-| "risk managementversus overall create it" | **Full pipeline** | 5people beforeKRW |
-| "risk identification only please do" | **identification mode** | identifier |
-| " risk list assessmentplease do" (existing list) | **assessment mode** | analyst + strategist + writer |
-| "risk response strategy only establishplease do" | **response mode** | strategist + writer |
-| "risk status report create it" (existing etc.recorddepartment) | **reporting mode** | writer |
+| User Request Pattern | Execution Mode | Deployed Agents |
+|---------------------|----------------|-----------------|
+| "Build the full risk register" | **Full Pipeline** | All 5 agents |
+| "Just identify the risks" | **Identification Mode** | identifier alone |
+| "Assess this risk list" (existing list) | **Assessment Mode** | analyst + strategist + writer |
+| "Just develop risk responses" | **Response Mode** | strategist + writer |
+| "Make a risk status report" (existing register) | **Reporting Mode** | writer alone |
 
-## data deliver protocol
+## Data Transfer Protocol
 
-| strategy | method | also |
-|------|------|------|
-| File-based | `_workspace/` | Store and share major deliverables |
+| Strategy | Method | Purpose |
+|----------|--------|---------|
+| File-based | `_workspace/` directory | Store and share major deliverables |
 | Message-based | SendMessage | Real-time key information transfer, revision requests |
 | Task-based | TaskCreate/TaskUpdate | Progress tracking, dependency management |
 
-File naming convention: `{}_{agent}_{deliverable}.{extensionspecialist}`
+File naming convention: `{sequence}_{agent}_{deliverable}.{extension}`
 
-## error handling
+## Error Handling
 
-| error type | strategy |
-|----------|------|
-| project information insufficient | identifier by day risk template provide, "[ needed]" specify |
-| data None | analyst nature assessment versus, "[data secure after re-assessment]" tablebasis |
-| web search failure | day degree based risk derive, report "reference limitation" specify |
-| agent failure | Retry once -> proceed without that deliverable, report specify |
-| consistency dayvalue | writer revision request → re-task (versus 2) |
+| Error Type | Strategy |
+|-----------|----------|
+| Insufficient project information | identifier provides an industry-generic risk template, marked "[needs tailoring]" |
+| No quantitative data | analyst substitutes qualitative assessment, marked "[reassess once data is available]" |
+| Web search fails | Derive risks from general knowledge, noting "limited references" in the report |
+| Agent failure | Retry once → if it fails again, proceed without that deliverable and note the gap in the report |
+| Consistency mismatch | writer requests a revision → rework (up to 2 rounds) |
 
-## test scenario
+## Test Scenarios
 
-### flow
-**Prompt**: "6months companywithin ERP whensystem project risk managementversus create it. budget 1000M, teamKRW 15people."
-**expected result**:
-- identification: RBS 6items category, risk 20~30case, annual risk 
-- assessment: 5×5 matrix, EMV , Critical 3~5case
-- response: Critical avoidance/mitigation, cost- and analysis, residual risk
-- monitoring: KRI 10items+, weekbetween/monthbetween review, condition
-- report: management 1degree, , Top 5 risk
+### Happy Path
+**Prompt**: "Create a risk register for a 6-month project to replace our in-house ERP system. Budget is ₩1B and the team is 15 people."
+**Expected result**:
+- Identification: RBS with 6 categories, 20–30 risks, cascading risk map
+- Assessment: 5×5 matrix, EMV calculations, 3–5 Critical risks
+- Response: Avoid/mitigate for Critical risks, cost-benefit analysis, residual risk
+- Monitoring: 10+ KRIs, weekly/monthly reviews, trigger conditions
+- Report: One-page executive summary, heat map, Top 5 risks
 
-### existing material utilization flow
-**Prompt**: " risk list regarding response strategy establishand report create it" + risk list file
-**expected result**:
-- existing list `_workspace/01_risk_identification.md` company
-- assessment mode: analyst + strategist + writer deploy
-- identifier case
+### Existing Material Flow
+**Prompt**: "Develop response strategies for this risk list and make a report" + risk list file
+**Expected result**:
+- Existing list copied to `_workspace/01_risk_identification.md`
+- Assessment Mode: analyst + strategist + writer deployed
+- identifier skipped
 
-### error flow
-**Prompt**: "risk managementversus create it, project basis stage"
-**expected result**:
-- identifier "[basis stage]" specify after general project risk + basis stage risk derive
-- data insufficient → analyst nature assessment duringas task
-- report "basis stage — detailed timing re-assessment needed" 
+### Error Flow
+**Prompt**: "Make a risk register — the project is still in the planning stage"
+**Expected result**:
+- identifier marks "[Planning stage]" and derives generic project risks + planning-stage-specific risks
+- Insufficient quantitative data → analyst works mainly with qualitative assessment
+- Report recommends "Planning stage — reassess once details are defined"
 
-## agentby extension skill
+## Agent Extension Skills
 
-| extension skill | | target agent | role |
-|----------|------|-------------|------|
-| risk-scoring-matrix | `.claude/skills/risk-scoring-matrix/SKILL.md` | assessment-analyst | 5x5 matrix, RBS, EMV, also analysis |
-| risk-response-patterns | `.claude/skills/risk-response-patterns/SKILL.md` | response-strategist, monitoring-planner | 4versus response strategy, response planfrom, monitoring |
+| Extension Skill | Path | Target Agent | Role |
+|----------------|------|-------------|------|
+| risk-scoring-matrix | `.claude/skills/risk-scoring-matrix/SKILL.md` | assessment-analyst | 5x5 matrix, RBS, EMV, sensitivity analysis |
+| risk-response-patterns | `.claude/skills/risk-response-patterns/SKILL.md` | response-strategist, monitoring-planner | 4 response strategies, response plan, monitoring |
