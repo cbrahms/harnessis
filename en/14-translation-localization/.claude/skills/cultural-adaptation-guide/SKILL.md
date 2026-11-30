@@ -1,129 +1,129 @@
 ---
 name: cultural-adaptation-guide
-description: "Localization when Cultural adaptation Guide. major marketper(, during, , ) , Color/number/gesture taboo, Date/Currency/Units of measurement conversion, Idioms substitution Strategy localizer Extended Skill. 'Cultural adaptation', 'Localization Guide', 'taboo expression', 'Date Format', ' ', 'Idioms Translation' etc. context conversion . , Translation Quality score calculation of ."
+description: "A cultural adaptation guide for localization. A localizer extension skill providing cultural dimensions for major markets (Japan, China, US, Europe), color/number/gesture taboos, date/currency/measurement conversion, and idiom substitution strategies. Use when cultural context conversion is needed — 'cultural adaptation,' 'localization guide,' 'taboo expressions,' 'date formats,' 'cultural differences,' 'idiom translation,' and similar requests. Note: performing the translation itself or calculating quality scores is outside this skill's scope."
 ---
 
 # Cultural Adaptation Guide — Cultural Adaptation & Localization Reference
 
-Market-specific cultural dimensions, format conversions, and taboo references used by the localizer agent when applying localization.
+The market-specific cultural dimensions, format conversions, and taboo reference the localizer agent applies during localization.
 
-## subject Agent
+## Target Agents
 
-`localizer` — of Cultural adaptation Localization in apply.
+`localizer` — applies this skill's cultural adaptation knowledge directly to localization work.
 
-## marketper Format conversion matrix
+## Format Conversion Matrix by Market
 
-### Date/whenbetween
-| market | Date Format | whenbetween | when | when |
-|------|----------|------|--------|------|
-| | YYYY MM DD / YYYY.MM.DD | 24whenbetween (before/after ) | | 2025 3 15 |
-| | YYYY年MM月DD日 | 24whenbetween | | 2025年3月15日 |
-| during | YYYY年MM月DD日 | 24whenbetween | | 2025年3月15日 |
-| | MM/DD/YYYY | 12whenbetween (AM/PM) | | 03/15/2025 |
-| | DD/MM/YYYY | 24whenbetween | | 15/03/2025 |
-| | DD.MM.YYYY | 24whenbetween | | 15.03.2025 |
+### Date/Time
+| Market | Date Format | Time | Week Starts | Example |
+|--------|-------------|------|-------------|---------|
+| Korea | YYYY년 MM월 DD일 / YYYY.MM.DD | 24h (AM/PM also used) | Sunday | 2025년 3월 15일 |
+| Japan | YYYY年MM月DD日 | 24h | Sunday | 2025年3月15日 |
+| China | YYYY年MM月DD日 | 24h | Monday | 2025年3月15日 |
+| US | MM/DD/YYYY | 12h (AM/PM) | Sunday | 03/15/2025 |
+| UK | DD/MM/YYYY | 24h | Monday | 15/03/2025 |
+| Germany | DD.MM.YYYY | 24h | Monday | 15.03.2025 |
 
-### number/Currency
-| market | | | Currency | | when |
-|------|--------|--------|----------|------|------|
-| | , | . | ₩ | | ₩1,234,567 |
-| | , | . | ¥ / 円 | | ¥1,234,567 |
-| | , | . | $ | | $1,234.56 |
-| | . | , | € | () | 1.234,56 € |
-| | () | , | € | () | 1 234,56 € |
+### Numbers/Currency
+| Market | Thousands | Decimal | Currency Symbol | Position | Example |
+|--------|-----------|---------|-----------------|----------|---------|
+| Korea | , | . | ₩ | before | ₩1,234,567 |
+| Japan | , | . | ¥ / 円 | before | ¥1,234,567 |
+| US | , | . | $ | before | $1,234.56 |
+| Germany | . | , | € | after (space) | 1.234,56 € |
+| France | (space) | , | € | after (space) | 1 234,56 € |
 
-### Units of measurement
-| market | | | | |
-|------|------|------|------|----------|
-| // | km, m | kg, g | °C | A4 |
-| | mi, ft, in | lb, oz | °F | Letter |
-| | mi (to), m (Formula) | kg (Formula), st/lb (daily life) | °C | A4 |
+### Units of Measurement
+| Market | Distance | Weight | Temperature | Paper Size |
+|--------|----------|--------|-------------|------------|
+| Korea/Japan/Europe | km, m | kg, g | °C | A4 |
+| US | mi, ft, in | lb, oz | °F | Letter |
+| UK | mi (roads), m (official) | kg (official), st/lb (everyday) | °C | A4 |
 
-### Format
-| market | sequence | when |
-|------|------|------|
-| | → /when → → /to → detailed | 06164 perwhen to |
-| | 〒 → → when → | 〒100-0001 東京都千代田区 |
-| | detailed → when, abbreviations | 123 Main St, San Francisco, CA 94105 |
+### Address Formats
+| Market | Order | Example |
+|--------|-------|---------|
+| Korea | Postal code → province/city → district → street → detail | 06164 Seoul, Gangnam-gu, Teheran-ro |
+| Japan | 〒postal code → prefecture → municipality → block | 〒100-0001 東京都千代田区 |
+| US | Detail → city, state abbr. + ZIP | 123 Main St, San Francisco, CA 94105 |
 
-## per Strategy
+## Adaptation Strategies by Cultural Dimension
 
-### Hofstede utilization
+### Using Hofstede's Cultural Dimensions
 
-| | market | market | |
-|------|-----------|-----------|-----------|
-| ** ** | , , during | , | : / , : |
-| **of** | , , | , , during | : "of ", : " of and" |
-| ** ** | , , | , , | : detailed / , : / |
-| ** ** | , , during | , | : "10 ", : " to" |
+| Dimension | High-Scoring Markets | Low-Scoring Markets | Content Adaptation |
+|-----------|---------------------|--------------------|--------------------|
+| **Power Distance** | Korea, Japan, China | US, Nordics | High: strengthen honorifics; Low: casual tone |
+| **Individualism** | US, Australia, UK | Korea, Japan, China | Individual: "your success"; Collective: "our team's achievement" |
+| **Uncertainty Avoidance** | Japan, Korea, Germany | US, UK, India | High: emphasize detailed specs/warranty; Low: emphasize innovation/adventure |
+| **Long-Term Orientation** | Korea, Japan, China | US, UK | Long: "10 years of trust"; Short: "right now" |
 
-## Color/number/Image taboo
+## Color/Number/Image Taboos
 
-### Color of 
-| Color | | | during | |
-|------|------|------|------|------|
-| | , | , | , | , |
-| | , | , | , | , |
-| | , of | | , () | , of |
-| seconds | , | , | , | , |
-| | Formality, | Formality, | , | Formality, |
+### Color Meaning Differences
+| Color | Korea | Japan | China | West |
+|-------|-------|-------|-------|------|
+| Red | Passion, danger | Celebration, power | Luck, prosperity | Danger, love |
+| White | Purity, mourning | Purity, mourning | Funerals, grief | Purity, weddings |
+| Yellow | Royalty, caution | Courage | Royalty, pornography (slang) | Happiness, caution |
+| Green | Nature, growth | Nature, eternity | Health, infidelity | Nature, environment |
+| Black | Formality, death | Formality, mystery | Darkness, evil | Formality, luxury |
 
-### number taboo
-| market | number | number | application |
-|------|-----------|----------|------|
-| | 4 (死) | 3, 7, 8 | /in 4 |
-| | 4 (死), 9 (苦) | 7, 8 | , |
-| during | 4 (死) | 6, 8 (發), 9 | 888, before |
-| | 13 | 7 | 13 |
+### Number Taboos
+| Market | Unlucky Numbers | Lucky Numbers | Application |
+|--------|----------------|---------------|-------------|
+| Korea | 4 (死) | 3, 7, 8 | Avoid 4 in prices/packages |
+| Japan | 4 (死), 9 (苦) | 7, 8 | Hotel floors, product numbers |
+| China | 4 (死) | 6, 8 (發), 9 | Prices like 888, phone numbers |
+| West | 13 | 7 | Skipping the 13th floor |
 
-## Idioms/metaphors substitution Strategy
+## Idiom/Metaphor Substitution Strategy
 
-### substitution 
-1. **etc. Idioms ** → of etc. expressionto substitution
-2. **etc. None + of ** → of Translation
-3. **etc. None + ** → Source text + description
+### Substitution Principles
+1. **Equivalent idiom exists** → Replace with the culture's equivalent expression
+2. **No equivalent + transparent meaning** → Translate the meaning plainly
+3. **No equivalent + culture-specific** → Keep the source + parenthetical explanation
 
-### major Idioms substitution when
+### Common English Idiom Substitutions
 
-| Source text | | | Translation () |
-|----------|--------|--------|----------------|
-| "piece of cake" | " " | "朝飯前" | " " |
-| "break the ice" | " " | "場を和ませる" | " " |
-| "ball is in your court" | " " | "あなた次第です" | " in" |
-| "think outside the box" | " " | "既成概念にとらわれない" | " from " |
-| "hit the nail on the head" | " " | "図星を指す" | " " |
+| English Source | Korean | Japanese | Literal Translation (forbidden) |
+|----------------|--------|----------|--------------------------------|
+| "piece of cake" | "식은 죽 먹기" | "朝飯前" | "a slice of cake" |
+| "break the ice" | "분위기를 풀다" | "場を和ませる" | "breaking ice" |
+| "ball is in your court" | "이제 네 차례야" | "あなた次第です" | "ball in your court" |
+| "think outside the box" | "고정관념을 깨다" | "既成概念にとらわれない" | "thinking outside a box" |
+| "hit the nail on the head" | "정곡을 찌르다" | "図星を指す" | "hitting a nail's head" |
 
-## Text / 
+## Text Expansion/Contraction Factors
 
-Translation when Text UI Designin reflected .
+Text length changes must be reflected in UI design.
 
-| Source text language | Target language | | |
-|----------|----------|--------|------|
-| | | +10~15% | Structure |
-| | | -10~20% | of |
-| | during | -20~30% | of |
-| | | +20~35% | (Zusammensetzung) |
-| | | +15~25% | , before |
-| | | +25% | → RTL of |
+| Source Language | Target Language | Expansion | Notes |
+|-----------------|-----------------|-----------|-------|
+| English | Korean | +10–15% | Hangul syllable structure |
+| English | Japanese | -10–20% | Kanji compression |
+| English | Chinese | -20–30% | High density of hanzi |
+| English | German | +20–35% | Compound words (Zusammensetzung) |
+| English | French | +15–25% | Articles, prepositions |
+| English | Arabic | +25% | Note RTL direction |
 
-## RTL (Right-to-Left) language st
+## RTL (Right-to-Left) Language Checklist
 
-, , when etc. RTL language Localization when:
+When localizing into RTL languages such as Arabic, Hebrew, Persian:
 
-- [ ] Text : RTLto before
-- [ ] Layout : → placement →to
-- [ ] icon: icon (, )
-- [ ] number: number LTR ( Text)
-- [ ] : → 
-- [ ] : before
+- [ ] Text direction: switch to RTL
+- [ ] Layout mirroring: flip left→right placement to right→left
+- [ ] Icons: mirror directional icons (arrows, play buttons)
+- [ ] Numbers: keep Arabic numerals LTR (bidirectional text)
+- [ ] Progress bars: right→left direction
+- [ ] Scrolling: reverse navigation direction
 
-## Do Not Translate (DNT) 
+## Do Not Translate (DNT) Rules
 
-| type | when | |
-|------|------|------|
-| brand names | Apple, Samsung, Google | Source text |
-| | iPhone, Galaxy, Chrome | Source text |
-| Terminology | API, SDK, OAuth | Source text (when description) |
-| / | `{username}`, `%d` | vs |
-| URL/ | https://..., info@... | URL substitution |
-| | GDPR, CCPA | Source text + |
+| Type | Examples | Rule |
+|------|----------|------|
+| Brand names | Apple, Samsung, Google | Keep source |
+| Product names | iPhone, Galaxy, Chrome | Keep source |
+| Technical terms | API, SDK, OAuth | Keep source (parenthetical explanation if needed) |
+| Code/variables | `{username}`, `%d` | Never change |
+| URLs/emails | https://..., info@... | Replace if a local URL exists |
+| Legal names | GDPR, CCPA | Keep source + local name alongside |

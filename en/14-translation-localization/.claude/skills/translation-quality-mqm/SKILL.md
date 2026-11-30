@@ -1,150 +1,150 @@
 ---
 name: translation-quality-mqm
-description: "MQM(Multidimensional Quality Metrics) Translation Quality Framework, error classification , severity weight, score calculation Formula quality-reviewer Extended Skill. 'MQM ', 'Translation Quality ', 'error classification', 'Translation QA', 'Quality ric' etc. Translation Qualityof Verification . , Translation Localization application of ."
+description: "A quality-reviewer extension skill providing the MQM (Multidimensional Quality Metrics) translation quality evaluation framework, error classification system, severity weights, and scoring formulas. Use when quantitative translation quality verification is needed — 'MQM evaluation,' 'translation quality score,' 'error classification,' 'translation QA,' 'quality metrics,' and similar requests. Note: performing the translation itself or applying localization is outside this skill's scope."
 ---
 
-# Translation Quality MQM — Translation Quality Assessment Framework
+# Translation Quality MQM — Translation Quality Evaluation Framework
 
-MQM error classification, severity system, and score calculation formulas used by the quality-reviewer agent when verifying translation quality.
+The MQM error classification, severity system, and scoring formulas the quality-reviewer agent applies during translation quality verification.
 
-## subject Agent
+## Target Agents
 
-`quality-reviewer` — of MQM Framework Translation Quality in apply.
+`quality-reviewer` — applies this skill's MQM framework directly to translation quality evaluation.
 
-## MQM error classification 
+## MQM Error Classification
 
-### 1: vs (7 )
+### Level 1: Major Dimensions (7)
 
-| | | description | weight |
-|------|------|------|--------|
-| **Accuracy** (Accuracy) | ACC | Source text ofof before | x2.0 |
-| **Fluency** (Fluency) | FLU | Target languageof | x1.5 |
-| **Terminology** (Terminology) | TER | Terminology Consistencyand Accuracy | x1.5 |
-| **Style** (Style) | STY | Text typein Writing style | x1.0 |
-| **to** (Locale) | LOC | Localization | x1.5 |
-| **Design** (Design) | DES | , Layout, | x0.5 |
-| **** (Verity) | VER | relationship, Accuracy | x2.0 |
+| Dimension | Code | Description | Weight |
+|-----------|------|-------------|--------|
+| **Accuracy** | ACC | Faithful transfer of source meaning | x2.0 |
+| **Fluency** | FLU | Naturalness in the target language | x1.5 |
+| **Terminology** | TER | Term consistency and correctness | x1.5 |
+| **Style** | STY | Register appropriate to the text type | x1.0 |
+| **Locale** | LOC | Compliance with localization conventions | x1.5 |
+| **Design** | DES | Formatting, layout, markup | x0.5 |
+| **Verity** | VER | Factual and referential correctness | x2.0 |
 
-### 2: type
+### Level 2: Detailed Error Types
 
 #### ACC (Accuracy)
-| | type | description | when |
-|------|------|------|------|
-| ACC-ADD | andTranslation | Source textin Information | "good" → " " |
-| ACC-OMI | omission | Source text Information Translation | omission |
-| ACC-MIS | mistranslation | of | "decrease" → "" |
-| ACC-UNT | Translation | Source text vsto | Translation subject |
-| ACC-AMB | duringof | Translation | |
+| Code | Type | Description | Example |
+|------|------|-------------|---------|
+| ACC-ADD | Over-translation | Adding information absent from the source | "good" → "very good" |
+| ACC-OMI | Omission | Source information left untranslated | Part of a sentence dropped |
+| ACC-MIS | Mistranslation | Meaning distorted | "decrease" → "increase" |
+| ACC-UNT | Untranslated | Source left as-is | English kept where translation was required |
+| ACC-AMB | Ambiguity | Ambiguous translation | Two readings possible |
 
 #### FLU (Fluency)
-| | type | description |
-|------|------|------|
-| FLU-GRA | | , , when, |
-| FLU-PUN | | , , |
-| FLU-SPE | customized | , |
-| FLU-REG | language etc. | Formality level |
-| FLU-AWK | | |
+| Code | Type | Description |
+|------|------|-------------|
+| FLU-GRA | Grammar error | Particles, endings, tense, agreement |
+| FLU-PUN | Punctuation error | Commas, periods, brackets |
+| FLU-SPE | Spelling error | Typos, spacing |
+| FLU-REG | Register | Inappropriate formality level |
+| FLU-AWK | Awkwardness | Grammatical but unnatural |
 
 #### TER (Terminology)
-| | type | description |
-|------|------|------|
-| TER-INC | Terminology | Glossaryand Translation |
-| TER-DNT | DNT | Translation Terminology Translation |
-| TER-WRG | Terminology | Industry standardsand Terminology |
+| Code | Type | Description |
+|------|------|-------------|
+| TER-INC | Term inconsistency | Translation differs from the glossary |
+| TER-DNT | DNT violation | Translated a Do-Not-Translate term |
+| TER-WRG | Wrong term | Differs from the industry standard |
 
-#### LOC (to)
-| | type | description |
-|------|------|------|
-| LOC-DAT | Date Format | Date application |
-| LOC-NUM | number Format | , |
-| LOC-CUR | Currency Format | Currency , |
-| LOC-UNI | Units of measurement | /, / |
-| LOC-CUL | | and conflict expression |
+#### LOC (Locale)
+| Code | Type | Description |
+|------|------|-------------|
+| LOC-DAT | Date format | Local date format not applied |
+| LOC-NUM | Number format | Thousands separators, decimal point |
+| LOC-CUR | Currency format | Currency symbols, units |
+| LOC-UNI | Measurement | Meters/feet, Celsius/Fahrenheit |
+| LOC-CUL | Cultural misfit | Expression conflicting with local culture |
 
-## severity etc.
+## Severity Levels
 
-| etc. | | | |
-|------|------|------|------|
-| **** (Critical) | CRI | 25 | of before , , expression |
-| **major** (Major) | MAJ | 10 | of , |
-| **** (Minor) | MIN | 1 | Style , |
+| Level | Code | Deduction | Criteria |
+|-------|------|-----------|----------|
+| **Critical** | CRI | 25 pts | Meaning fully distorted, legal risk, offensive expression |
+| **Major** | MAJ | 10 pts | Meaning partially damaged, user confusion |
+| **Minor** | MIN | 1 pt | Stylistic preference, mild awkwardness |
 
-## score calculation Formula
+## Scoring Formula
 
 ```
-when = SUM(per severity x weight)
- = when / x 1000
+raw score = SUM(per-error severity score x dimension weight)
+score per word = raw score / total words x 1000
 
-Quality etc.:
- 0~5 → Excellent (Publishing )
- 5~15 → Good ( after Publishing)
- 15~30 → Acceptable ( )
- 30~50 → Poor (vs )
- 50+ → Reject (Translation )
+Quality grades:
+  0–5    → Excellent (publishable)
+  5–15   → Good (publish after minor fixes)
+  15–30  → Acceptable (revision needed)
+  30–50  → Poor (major revision needed)
+  50+    → Reject (retranslation needed)
 ```
 
-## Quality 
+## Quality Evaluation Report Template
 
 ```markdown
-# Translation Quality 
+# Translation Quality Evaluation Report
 
-## summary
-- Source text language / Target language: [X → Y]
-- : [N]
-- : MQM v3.0
-- : [X.X] / etc.: [Excellent|Good|Acceptable|Poor|Reject]
+## Evaluation Summary
+- Source / target language: [X → Y]
+- Total words: [N]
+- Evaluation standard: MQM v3.0
+- Final score: [X.X] / Grade: [Excellent|Good|Acceptable|Poor|Reject]
 
-## distribution
+## Error Distribution
 
-| | CRI | MAJ | MIN | during |
-|------|-----|-----|-----|----------|
+| Dimension | CRI | MAJ | MIN | Weighted Subtotal |
+|-----------|-----|-----|-----|-------------------|
 | Accuracy (ACC) | 0 | 0 | 0 | 0 |
 | Fluency (FLU) | 0 | 0 | 0 | 0 |
 | Terminology (TER) | 0 | 0 | 0 | 0 |
 | Style (STY) | 0 | 0 | 0 | 0 |
-| to (LOC) | 0 | 0 | 0 | 0 |
+| Locale (LOC) | 0 | 0 | 0 | 0 |
 | Design (DES) | 0 | 0 | 0 | 0 |
-| (VER) | 0 | 0 | 0 | 0 |
-| **** | 0 | 0 | 0 | **0** |
+| Verity (VER) | 0 | 0 | 0 | 0 |
+| **Total** | 0 | 0 | 0 | **0** |
 
-## detailed 
+## Detailed Error List
 
-| # | | Source text | Translated text | | severity | Suggestion |
-|---|------|------|--------|---------|--------|----------|
+| # | Location | Source | Translation | Error Code | Severity | Fix Suggestion |
+|---|----------|--------|-------------|-----------|----------|----------------|
 | 1 | p.3 L12 | ... | ... | ACC-MIS | MAJ | ... |
 
-## (Positive Findings)
-- [ ]
+## Positive Findings
+- [describe what was done well]
 
-## 
-1. [ ]
-2. [ ]
+## Recommendations
+1. [highest-priority fix]
+2. [improvement direction]
 ```
 
-## per during Verification 
+## Priority Verification Items by Domain
 
-| | Verification | per of |
-|--------|-----------|----------|
-| **** | ACC Accuracy, VER | Terminology Accuracy, |
-| **of** | ACC Accuracy, TER Terminology | of Terminology, / Accuracy |
-| **** | FLU Fluency, STY Style | , Tone & voice |
-| **/IT** | TER Terminology, ACC Accuracy | UI , Preservation |
-| **** | FLU Fluency, LOC to | ric , |
-| **** | ACC Accuracy, VER | number, Currency, |
+| Domain | Top Priority | Special Attention |
+|--------|--------------|-------------------|
+| **Legal** | ACC accuracy, VER verity | Legal term accuracy, clause number matching |
+| **Medical** | ACC accuracy, TER terminology | Medical terms, dosage/unit accuracy |
+| **Marketing** | FLU fluency, STY style | Cultural resonance, tone & voice |
+| **Tech/IT** | TER terminology, ACC accuracy | UI string length, variable preservation |
+| **Games** | FLU fluency, LOC locale | Character voice, cultural references |
+| **Finance** | ACC accuracy, VER verity | Numbers, currency, regulatory compliance |
 
-## languageper major 
+## Common Pitfalls by Language Pair
 
-### → 
-| | description | correct |
-|------|------|-----------|
-| | vsto Translation | to before |
-| and Translation | "~ during" | |
-| and | | |
-| Translation | "the/a" "/of"to | vs |
+### English → Korean
+| Pitfall | Description | Correct Handling |
+|---------|-------------|------------------|
+| Passive overuse | Translating English passives literally | Convert to active voice |
+| Excessive translationese | Repeating stilted constructions | Natural Korean sentences |
+| Subject overuse | Repeating English-style subjects | Omit subjects where context allows |
+| Article translation | Rendering "the/a" as demonstratives | Usually omit |
 
-### → 
-| | description | correct |
-|------|------|-----------|
-| level | when Selection | Audiencein |
-| | to | Verification |
-| | vsto | |
+### English → Japanese
+| Pitfall | Description | Correct Handling |
+|---------|-------------|------------------|
+| Honorific level | Choosing keigo without context | Match keigo level to the audience |
+| Katakana overuse | All loanwords in katakana | Check established kanji terms |
+| Sentence length | Keeping long English sentences | Split into short Japanese sentences |
