@@ -19,10 +19,24 @@
 
 ```bash
 # 예시: youtube-production 하네스를 내 프로젝트에 적용
-cp -r 01-youtube-production/.claude/ /path/to/my-project/.claude/
+cp -r ko/01-youtube-production/.claude/ /path/to/my-project/.claude/
 ```
 
 각 하네스 폴더의 `CLAUDE.md`에서 구조와 사용법을 확인할 수 있습니다.
+
+## 사전 요구사항
+
+일부 하네스는 이 저장소에 **포함되지 않은** 외부 이미지 생성 스킬 `gemini-3-pro-imagegen`을 호출합니다:
+
+| 하네스 | 사용하는 에이전트 |
+|--------|-----------------|
+| 01-youtube-production | thumbnail-designer |
+| 07-comic-creator | image-generator |
+| 11-book-publishing | cover-designer |
+| 12-advertising-campaign | creative-director |
+| 15-visual-storytelling | image-prompter |
+
+실제 이미지를 생성하려면 해당 스킬(또는 동등한 이미지 생성 스킬/MCP 서버)을 설치하세요. 설치되지 않은 경우 해당 에이전트는 텍스트 비주얼 컨셉과 바로 사용할 수 있는 이미지 프롬프트를 산출물로 제공하며, 나머지 파이프라인은 정상적으로 진행됩니다.
 
 ## 하네스 구조
 
@@ -40,7 +54,7 @@ cp -r 01-youtube-production/.claude/ /path/to/my-project/.claude/
     │   └── {agent-5}.md (선택)
     └── skills/
         └── {skill-name}/
-            └── skill.md                   # 오케스트레이터 스킬
+            └── SKILL.md                   # 오케스트레이터 스킬
 ```
 
 ## 품질 기준

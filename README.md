@@ -25,6 +25,20 @@ cp -r ko/01-youtube-production/.claude/ /path/to/my-project/.claude/
 cp -r en/01-youtube-production/.claude/ /path/to/my-project/.claude/
 ```
 
+## Prerequisites
+
+A few harnesses call an external image-generation skill, `gemini-3-pro-imagegen`, which is **not bundled** in this repository:
+
+| Harness | Agent that uses it |
+|---------|-------------------|
+| 01-youtube-production | thumbnail-designer |
+| 07-comic-creator | image-generator |
+| 11-book-publishing | cover-designer |
+| 12-advertising-campaign | creative-director |
+| 15-visual-storytelling | image-prompter |
+
+Install that skill (or an equivalent image-generation skill/MCP server) to get rendered images. Without it, these agents fall back to delivering a written visual concept plus a ready-to-use image prompt, and the rest of the pipeline runs normally.
+
 ## Categories
 
 | # | Category | Harnesses | Highlights |
@@ -54,19 +68,19 @@ cp -r en/01-youtube-production/.claude/ /path/to/my-project/.claude/
     │   └── {reviewer/qa}.md         # Cross-validation agent
     └── skills/
         ├── {orchestrator}/
-        │   └── skill.md             # Team orchestration
+        │   └── SKILL.md             # Team orchestration
         ├── {domain-skill-1}/
-        │   └── skill.md             # Agent-extending skill
+        │   └── SKILL.md             # Agent-extending skill
         └── {domain-skill-2}/
-            └── skill.md             # Agent-extending skill
+            └── SKILL.md             # Agent-extending skill
 ```
 
 ### Three-Layer Skill System
 
 | Layer | Purpose | Example |
 |-------|---------|---------|
-| **Orchestrator** | Team coordination, workflow, error handling | `youtube-production/skill.md` |
-| **Agent-Extending** | Domain knowledge that amplifies agent expertise | `hook-writing/skill.md`, `thumbnail-psychology/skill.md` |
+| **Orchestrator** | Team coordination, workflow, error handling | `youtube-production/SKILL.md` |
+| **Agent-Extending** | Domain knowledge that amplifies agent expertise | `hook-writing/SKILL.md`, `thumbnail-psychology/SKILL.md` |
 | **External** | Existing tools (Gemini image gen, web search) | `gemini-3-pro-imagegen` |
 
 ## Quality Standards
