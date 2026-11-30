@@ -1,151 +1,151 @@
 ---
 name: compound-interest-simulator
-description: " and simulation and basis asset nature example tool. 'investment-advisor' and 'tax-strategist' agent investment revenue simulationand retirement specialist designto do when this skill's official, scenario comparison, retirement goal total must be utilized. ' total', 'asset nature example', 'retirement specialist simulation' etc. However, budget design tax total is outside this skill's scope."
+description: "Tool for simulating compound interest and forecasting long-term asset growth. The 'investment-advisor' and 'tax-strategist' agents must use this skill's compound interest formulas, scenario comparisons, and retirement goal calculations when simulating investment returns and planning retirement funds. Use for 'compound interest calculation', 'asset growth forecast', 'retirement fund simulation', etc. Note: budget design and tax calculations are outside this skill's scope."
 ---
 
-# Compound Interest Simulator — simulator
+# Compound Interest Simulator — Compound Interest Simulator
 
- and simulation, asset nature example, retirement specialist total.
+Compound interest simulation, asset growth forecasting, and back-calculation of retirement funds.
 
-## core official
+## Core Compound Interest Formulas
 
-### daywhen 
+### Lump-Sum Compounding
 
 ```
 FV = PV × (1 + r)^n
 
-FV: un- value (Future Value)
-PV: current value (Present Value)
-r: annual revenuerate (number)
-n: duration (year)
+FV: Future Value
+PV: Present Value
+r: Annual return (decimal)
+n: Period (years)
 
-examplewhen: 1,0000,000 KRW annual 7% 30year investment
- FV = 1,000 only × (1.07)^30 = 7,6120,000 KRW
+Example: ₩10M invested at 7% per year for 30 years
+  FV = ₩10M × (1.07)^30 = ₩76.12M
 ```
 
-### basis quality (month)
+### Regular Contributions (Monthly)
 
 ```
 FV = PMT × [(1 + r/12)^(12n) - 1] / (r/12)
 
-PMT: month quality
-r: annual revenuerate
-n: duration (year)
+PMT: Monthly contribution
+r: Annual return
+n: Period (years)
 
-examplewhen: month 500,000 KRW annual 7% 20year quality
- FV = 50 only × [(1.00583)^240 - 1] / 0.00583
- = 50 only × 520.9 = 200M 6,0450,000 KRW
- (KRW 100M 2,0000,000 KRW, revenue 100M 4,0450,000 KRW)
+Example: ₩500K per month at 7% per year for 20 years
+  FV = ₩500K × [(1.00583)^240 - 1] / 0.00583
+     = ₩500K × 520.9 = ₩260.45M
+  (principal ₩120M, gain ₩140.45M)
 ```
 
-### retirement specialist (needed month quality)
+### Retirement Fund Back-Calculation (Required Monthly Contribution)
 
 ```
 PMT = FV × (r/12) / [(1 + r/12)^(12n) - 1]
 
-examplewhen: 20year after 500M needed, annual 7% expectedrevenue
- PMT = 500M × 0.00583 / [(1.00583)^240 - 1]
- = 500M × 0.00192 = 95.90,000 KRW/month
+Example: ₩500M needed in 20 years, 7% expected annual return
+  PMT = ₩500M × 0.00583 / [(1.00583)^240 - 1]
+     = ₩500M × 0.00192 = ₩959K/month
 ```
 
-## 72 (asset 2 duration)
+## Rule of 72 (Time to Double)
 
 ```
-asset 2 annualnumber ≈ 72 / annual revenuerate(%)
+Years to double ≈ 72 / annual return (%)
 
-annual revenuerateby 2 duration:
- 3%: 24year
- 5%: 14.4year
- 7%: 10.3year
- 10%: 7.2year
- 12%: 6year
- 15%: 4.8year
+Doubling time by annual return:
+  3%: 24 years
+  5%: 14.4 years
+  7%: 10.3 years
+  10%: 7.2 years
+  12%: 6 years
+  15%: 4.8 years
 ```
 
-## asset by expectedrevenuerate
+## Expected Returns by Asset Class
 
-| asset | annual expectedrevenuerate | nature(tablelevelgap) | nature |
-|------|-------------|---------------|------|
-| example/quality | 3-4% | 0% | KRW report, person less than |
-|  | 3-5% | 3-5% | planquality, total |
-| (company) | 4-7% | 5-8% | within revenue |
-| week(within) | 7-10% | 15-20% | basis nature, |
-| week | 7-10% | 14-18% | minute |
-| week | 8-12% | 20-25% | nature·risk |
-| department | 5-8% | 10-15% | dividend+whentaxgap |
-| | 3-6% | 15-20% | person degree |
+| Asset | Expected Annual Return | Volatility (Std. Dev.) | Characteristics |
+|-------|----------------------|------------------------|-----------------|
+| Deposits/savings | 3-4% | 0% | Principal guaranteed, below inflation |
+| Bonds (government) | 3-5% | 3-5% | Stable, inverse to interest rates |
+| Bonds (corporate) | 4-7% | 5-8% | Higher yield within bonds |
+| Equities (domestic) | 7-10% | 15-20% | Long-term growth, high volatility |
+| Equities (developed) | 7-10% | 14-18% | Global diversification |
+| Equities (emerging) | 8-12% | 20-25% | High growth and risk |
+| Real estate (REITs) | 5-8% | 10-15% | Dividends + capital gains |
+| Gold | 3-6% | 15-20% | Inflation hedge |
 
-## scenario comparison simulation
+## Scenario Comparison Simulations
 
-### annual revenuerate gap impact (month 1000,000 KRW, 30year)
+### Impact of Annual Return (₩1M per month, 30 years)
 
-| annual revenuerate | total KRW | final asset | revenue | revenuerate(total) |
-|----------|---------|----------|------|-----------|
-| 3% | 3.600M | 5.800M | 2.200M | 61% |
-| 5% | 3.600M | 8.300M | 4.700M | 131% |
-| 7% | 3.600M | 12.200M | 8.600M | 239% |
-| 10% | 3.600M | 22.600M | 19.000M | 528% |
+| Annual Return | Total Principal | Final Assets | Gain | Total Return |
+|--------------|-----------------|--------------|------|--------------|
+| 3% | ₩360M | ₩580M | ₩220M | 61% |
+| 5% | ₩360M | ₩830M | ₩470M | 131% |
+| 7% | ₩360M | ₩1.22B | ₩860M | 239% |
+| 10% | ₩360M | ₩2.26B | ₩1.90B | 528% |
 
-### whenwork timing gap impact (month 500,000 KRW, annual 7%)
+### Impact of Starting Age (₩500K per month, 7% per year)
 
-| whenwork | investment duration | KRW | final asset | notes |
-|----------|----------|------|----------|------|
-| 25tax | 35year | 2.100M | 10.800M | day whenwork |
-| 30tax | 30year | 1.800M | 6.100M | 5year gap -4.700M |
-| 35tax | 25year | 1.500M | 4.100M | |
-| 40tax | 20year | 1.200M | 2.600M | |
+| Starting Age | Investment Period | Principal | Final Assets | Notes |
+|-------------|------------------|-----------|--------------|-------|
+| 25 | 35 years | ₩210M | ₩1.08B | Early start |
+| 30 | 30 years | ₩180M | ₩610M | 5-year delay costs ₩470M |
+| 35 | 25 years | ₩150M | ₩410M | |
+| 40 | 20 years | ₩120M | ₩260M | |
 
-## retirement design total
+## Retirement Planning Calculations
 
-### retirement specialist needed calculation
-
-```
-month × 12 × retirement after duration(year) × person 
-
-reportnumberquality total (person 3%, investmentrevenue 5%):
- actual revenuerate = 5% - 3% = 2%
-
-25year retirement , month 3000,000 KRW needed when:
- needed specialist = 300 only × 12 / 0.02 × [1 - (1.02)^(-25)]
- ≈ 7.000M KRW
-
-4% person rule (between):
- retirement specialist = annualbetween / 0.04
- = 3,6000,000 KRW / 0.04 = 9.000M KRW
-```
-
-### pension number reflected
+### Required Retirement Funds
 
 ```
-done needed specialist = total needed specialist - pension current
+Monthly living expenses × 12 × years in retirement × inflation adjustment
 
-pension expected number (2024 standard, 20year ):
- month pyeongbalanced 3000,000 KRW → month approx. 60-800,000 KRW
- month pyeongbalanced 5000,000 KRW → month approx. 100-1200,000 KRW
+Conservative calculation (inflation 3%, investment return 5%):
+  Real return = 5% - 3% = 2%
 
-gap itemsperson assetas preparation
+For 25 years of retirement needing ₩3M per month:
+  Required funds = ₩3M × 12 / 0.02 × [1 - (1.02)^(-25)]
+                 ≈ ₩700M
+
+4% withdrawal rule (shortcut):
+  Retirement funds = annual living expenses / 0.04
+  = ₩36M / 0.04 = ₩900M
 ```
 
-## simulation capability 
+### Accounting for National Pension Benefits
+
+```
+Adjusted required funds = total required funds - present value of National Pension
+
+Expected National Pension benefits (2024 basis, 20 years of contributions):
+  Average monthly income ₩3M → about ₩600K–800K per month
+  Average monthly income ₩5M → about ₩1M–1.2M per month
+
+Prepare the difference from personal assets
+```
+
+## Simulation Output Format
 
 ```markdown
-## asset nature simulation
+## Asset Growth Simulation
 
-**initial investment**: X0,000 KRW | **month quality**: X0,000 KRW | **expected revenuerate**: X%
-**investment duration**: Xyear
+**Initial investment**: ₩X | **Monthly contribution**: ₩X | **Expected return**: X%
+**Investment period**: X years
 
-| annualgap | KRW total | asset value | revenue | revenuerate |
-|------|----------|----------|------|--------|
-| 5year | X0,000 KRW | X0,000 KRW | X0,000 KRW | X% |
-| 10year | X0,000 KRW | X0,000 KRW | X0,000 KRW | X% |
-| 15year | X0,000 KRW | X0,000 KRW | X0,000 KRW | X% |
-| 20year | X0,000 KRW | X0,000 KRW | X0,000 KRW | X% |
-| 30year | X0,000 KRW | X0,000 KRW | X0,000 KRW | X% |
+| Year | Cumulative Principal | Asset Value | Gain | Return |
+|------|---------------------|-------------|------|--------|
+| 5 | ₩X | ₩X | ₩X | X% |
+| 10 | ₩X | ₩X | ₩X | X% |
+| 15 | ₩X | ₩X | ₩X | X% |
+| 20 | ₩X | ₩X | ₩X | X% |
+| 30 | ₩X | ₩X | ₩X | X% |
 
-**core insight**: [ and degree timing, tax savings utilization when addition and etc.]
+**Key insight**: [When the compounding effect becomes pronounced, additional effect of using tax-advantaged products, etc.]
 ```
 
-## reference
+## Notes
 
-- revenuerate un- reportdegree 
-- detailed simulation model: `references/simulation-models.md` reference
+- Past returns do not guarantee future results
+- Detailed simulation models: see `references/simulation-models.md`

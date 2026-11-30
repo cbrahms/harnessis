@@ -1,165 +1,165 @@
 ---
 name: financial-ratio-analyzer
-description: "itemsperson financial casebeforenature diagnosis financial ratio analysis tool. 'financial-analyst' and 'finance-reviewer' agent financial status diagnosisand figure verifyto do when this skill's financial ratio official, casebeforenature standard, diagnosis framework must be utilized. 'financial casebeforenature diagnosis', 'financial ratio analysis', 'total financial inspection' etc. However, investment strategy tax savings approach is outside this skill's scope."
+description: "Financial ratio analysis tool for diagnosing personal financial health. The 'financial-analyst' and 'finance-reviewer' agents must use this skill's financial ratio formulas, health benchmarks, and diagnostic framework when diagnosing financial status and verifying figures. Use for 'financial health diagnosis', 'financial ratio analysis', 'household financial checkup', etc. Note: investment strategy and tax-saving measures are outside this skill's scope."
 ---
 
-# Financial Ratio Analyzer — itemsperson financial ratio analysisbasis
+# Financial Ratio Analyzer — Personal Financial Ratio Analyzer
 
-itemsperson/ financial casebeforenature core ratio diagnosisand, improvement direction present.
+Diagnoses the financial health of an individual/household using key ratios and suggests directions for improvement.
 
-## core financial ratio 8
+## 8 Core Financial Ratios
 
-### 1. savingsrate (Savings Rate)
-
-```
-savingsrate = (month savings + investment) / taxafter month × 100
-
-: 20%+ quality: 10-20% risk: 10% less than
-
-taxdepartment standard:
- 20versus: 15%+ (asset naturebasis)
- 30versus: 20%+ (within preparation)
- 40versus: 25%+ (training·retirement preparation)
- 50versus: 30%+ (retirement during)
-```
-
-### 2. nature (Consumption Ratio)
+### 1. Savings Rate
 
 ```
-nature = month expense / taxafter month × 100
+Savings rate = (monthly savings + investments) / after-tax monthly income × 100
 
-: 60% or less quality: 60-80% risk: 80% exceeding
+Good: 20%+    Adequate: 10-20%    At risk: below 10%
+
+Benchmarks by age:
+  20s: 15%+ (asset-building phase)
+  30s: 20%+ (preparing to buy a home)
+  40s: 25%+ (education costs, retirement prep)
+  50s: 30%+ (retirement focus)
+```
+
+### 2. Consumption Ratio
+
+```
+Consumption ratio = monthly consumption spending / after-tax monthly income × 100
+
+Good: 60% or less    Adequate: 60-80%    At risk: over 80%
 
 50/30/20 rule:
- required expense(week··): 50% or less
- optional expense(·): 30% or less
- savings·investment·debtexchange: 20% or more
+  Essential spending (housing, food, transportation): 50% or less
+  Discretionary spending (leisure, shopping): 30% or less
+  Savings, investment, debt repayment: 20% or more
 ```
 
-### 3. specialist ratio (Emergency Fund)
+### 3. Emergency Fund Ratio
 
 ```
-specialist ratio = asset / month required expense
+Emergency fund ratio = liquid assets / monthly essential spending
 
-: 6months+ quality: 3-6months risk: 3months less than
+Good: 6+ months    Adequate: 3-6 months    At risk: under 3 months
 
-asset: reportexample + CMA + MMF (i.e.when current possible)
-required expense: week + + + insurance + communication + versusexchange
+Liquid assets: demand deposits + CMA + MMF (immediately convertible to cash)
+Essential spending: housing + food + transportation + insurance + phone/internet + loan repayment
 ```
 
-### 4. debtratio (Debt-to-Asset)
+### 4. Debt-to-Asset Ratio
 
 ```
-debtratio = total debt / total asset × 100
+Debt ratio = total debt / total assets × 100
 
-: 40% or less quality: 40-60% risk: 60% exceeding
+Good: 40% or less    Adequate: 40-60%    At risk: over 60%
 
-included debt: weekreportversus, creditversus, specialist, , to dodepartment
-included asset: department, asset, , report etc.
+Debts included: mortgages, personal loans, student loans, card loans, installments
+Assets included: real estate, financial assets, severance pay, rental deposits, etc.
 ```
 
-### 5. totaldebtexchangeratio (DTI)
+### 5. Debt-to-Income Ratio (DTI)
 
 ```
-DTI = annualbetween debt KRW exchange / annual × 100
+DTI = annual debt principal + interest payments / annual income × 100
 
-: 30% or less quality: 30-40% risk: 40% exceeding
+Good: 30% or less    Adequate: 30-40%    At risk: over 40%
 
- versus company standard:
- weekreportversus DTI Korean: 40-60% (degreeby)
- DSR(all versus): 40% within
+Bank loan screening criteria:
+  Mortgage DTI limit: 40-60% (varies by region)
+  DSR (all loans): within 40%
 ```
 
-### 6. week departmentrate (Housing Cost Ratio)
+### 6. Housing Cost Ratio
 
 ```
-week departmentrate = (monthtax or versusinterest+management) / taxafter month × 100
+Housing cost ratio = (monthly rent or loan interest + maintenance fees) / after-tax monthly income × 100
 
-: 25% or less quality: 25-30% risk: 30% exceeding
+Good: 25% or less    Adequate: 25-30%    At risk: over 30%
 
-included item: monthtax/versusinterest, management, week insurance
-un-included: KRW exchangeminute (asset nature)
+Included: monthly rent/loan interest, maintenance fees, home insurance
+Excluded: principal repayment (it builds assets)
 ```
 
-### 7. insurance qualitynature ratio
+### 7. Insurance Adequacy Ratio
 
 ```
-insurance ratio = month insurance total / taxafter month × 100
+Insurance ratio = total monthly premiums / after-tax monthly income × 100
 
-: 7-10% : 15% exceeding insufficient: 5% less than
+Good: 7-10%    Excessive: over 15%    Insufficient: under 5%
 
-recommended report scope:
- companyinsurance: annual × 5-10
- /actual: required
- 3versus : diagnosis 3,0000,000 KRW+
+Recommended coverage:
+  Death benefit: 5-10× annual income
+  Medical/indemnity: essential
+  Three major illnesses: diagnosis benefit ₩30M+
 ```
 
-### 8. investmentasset ratio
+### 8. Investment Asset Ratio
 
 ```
-investmentasset ratio = (week++ETF+) / total asset × 100
+Investment asset ratio = (stocks + funds + ETFs + bonds) / total financial assets × 100
 
-recommended ratio = 100 - (%)
- 25tax: 75% investment / 25% planbefore
- 35tax: 65% / 35%
- 45tax: 55% / 45%
- 55tax: 45% / 55%
+Recommended ratio = 100 - age (%)
+  Age 25: 75% invested / 25% safe
+  Age 35: 65% / 35%
+  Age 45: 55% / 45%
+  Age 55: 45% / 55%
 ```
 
-## comprehensive financial casebeforenature score
+## Overall Financial Health Score
 
 ```
-comprehensive score = Σ(ratioby score × duringvalue) / Σ(duringvalue)
+Overall score = Σ(score per ratio × weight) / Σ(weights)
 
-ratioby score:
- : 100point
- quality: 60point
- risk: 20point
+Score per ratio:
+  Good: 100 points
+  Adequate: 60 points
+  At risk: 20 points
 
-duringvalue:
- savingsrate: 3.0
- specialist: 2.5
- debtratio: 2.5
- DTI: 2.0
- nature: 1.5
- week: 1.5
- insurance: 1.0
- investment: 1.0
+Weights:
+  Savings rate: 3.0
+  Emergency fund: 2.5
+  Debt ratio: 2.5
+  DTI: 2.0
+  Consumption ratio: 1.5
+  Housing cost: 1.5
+  Insurance: 1.0
+  Investment: 1.0
 
-etc.grade:
- A(85+): casebefore — quality asset nature possible
- B(70-84): casebefore — balanced status
- C(55-69): report — daydepartment improvement needed
- D(40-54): approx. — systematic improvement needed
- F(40 less than): risk — grade financial structure
+Grades:
+  A (85+): Very healthy — aggressive asset building possible
+  B (70-84): Healthy — balanced state
+  C (55-69): Average — some improvement needed
+  D (40-54): Vulnerable — systematic improvement needed
+  F (under 40): At risk — urgent financial restructuring
 ```
 
-## financial diagnosis report capability 
+## Financial Diagnosis Report Output Format
 
 ```markdown
-## itemsperson financial casebeforenature diagnosis
+## Personal Financial Health Diagnosis
 
-**diagnosisday**: [dayspecialist] | **comprehensive etc.grade**: [A/B/C/D/F] | **score**: [XX/100]
+**Diagnosis date**: [date] | **Overall grade**: [A/B/C/D/F] | **Score**: [XX/100]
 
-### core ratio dashboard
-| ratio | current | standard | | improvement direction |
-|------|--------|------|------|----------|
-| savingsrate | X% | 20%+ | 🟢/🟡/🔴 | - |
-| specialist | Xmonths | 6months+ | 🟢/🟡/🔴 | - |
-| debtratio | X% | 40% or less | 🟢/🟡/🔴 | - |
+### Key Ratio Dashboard
+| Ratio | Current | Benchmark | Verdict | Improvement Direction |
+|-------|---------|-----------|---------|----------------------|
+| Savings rate | X% | 20%+ | 🟢/🟡/🔴 | - |
+| Emergency fund | X months | 6+ months | 🟢/🟡/🔴 | - |
+| Debt ratio | X% | 40% or less | 🟢/🟡/🔴 | - |
 | DTI | X% | 30% or less | 🟢/🟡/🔴 | - |
 
-### i.e.when improvement needed (🔴)
-1. [item]: current X% → goal X% (improvement method)
+### Needs Immediate Improvement (🔴)
+1. [Item]: Current X% → Target X% (how to improve)
 
-### improvement (🟡)
-1. [item]: current X% → goal X%
+### Recommended Improvements (🟡)
+1. [Item]: Current X% → Target X%
 
-### item (🟢)
-1. [item]: standard 
+### Healthy Items (🟢)
+1. [Item]: Meets benchmark
 ```
 
-## reference
+## Notes
 
-- Korean totaldegreeresearch, KRW standard reflected
-- detailed diagnosis model: `references/financial-diagnosis.md` reference
+- Reflects the Bank of Korea Survey of Household Finances and Living Conditions and Financial Supervisory Service standards
+- Detailed diagnostic model: see `references/financial-diagnosis.md`
