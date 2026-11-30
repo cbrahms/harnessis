@@ -1,184 +1,184 @@
 ---
 name: wedding-budget-optimizer
-description: "wedding budget itemby allocation and cost reduction strategy optimization budget management tool. 'budget-controller' and 'wedding-reviewer' agent budget allocationand cost verifyto do when this skill's budget allocation official, cost standardtable, approx. strategy must be utilized. 'wedding budget allocation', 'cost reduction', 'budget simulation' etc. However, vendor comparison timeline design is outside this skill's scope."
+description: "Budget management tool that optimizes per-item allocation of the wedding budget and cost-saving strategies. The 'budget-controller' and 'wedding-reviewer' agents must use this skill's budget allocation formulas, cost benchmarks, and saving strategies when allocating the budget and verifying costs. Use for 'wedding budget allocation', 'cost savings', 'budget simulation', etc. Note: vendor comparison and timeline design are outside this skill's scope."
 ---
 
-# Wedding Budget Optimizer — wedding budget optimization tool
+# Wedding Budget Optimizer — Wedding Budget Optimizer
 
-wedding budget itemby allocation ratio, cost standard, approx. strategy provide.
+Provides per-item allocation ratios, cost benchmarks, and saving strategies for the wedding budget.
 
-## wedding cost structure (Korean 2024-2025)
+## Wedding Cost Structure (Korea 2024–2025)
 
-### overall cost pyeongbalanced
-
-```
-Korean pyeongbalanced wedding cost (2024):
- totalcost: approx. 2.5-3.500M KRW (both families )
- 
-composition:
- week(beforetax/): 1.5-2.500M KRW (50-70%)
- ceremony·: 2,000-5,0000,000 KRW (10-15%)
- wedding gifts·betrothal gifts: 1,000-3,0000,000 KRW (5-10%)
- trousseau: 1,000-2,0000,000 KRW (3-7%)
- honeymoon: 200-6000,000 KRW (2-3%)
-```
-
-### ceremony cost taxdepartment allocation (ceremony 3,0000,000 KRW standard)
-
-| item | ratio | amount | notes |
-|------|------|------|------|
-| catering cost (company) | 40-50% | 1,200-1,5000,000 KRW | 200people × 6-7.50,000 KRW |
-| studio/dress/makeup | 15-25% | 450-7500,000 KRW | ++ |
-| ceremony | 5-10% | 150-3000,000 KRW | versus (catering cost by also when) |
-| invitation | 2-3% | 60-900,000 KRW | 250 standard |
-| company·congratulatory song | 1-3% | 30-900,000 KRW | |
-| ·decoration | 3-5% | 90-1500,000 KRW | department, decoration |
-| return gifts | 2-3% | 60-900,000 KRW | guest |
-| traditional ceremony | 1-2% | 30-600,000 KRW | traditional ceremony, versus |
-| example | 5-10% | 150-3000,000 KRW | |
-
-## budget allocation official
-
-### guest number based catering cost calculation
+### Overall Average Costs
 
 ```
-catering cost total = expected guest × 1person catering cost × (1 + VAT)
+Average Korean wedding cost (2024):
+  Total: about ₩250M–350M (both families combined)
 
-report totalnumber:
- versus 200people → actual expected: 160-180people (80-90%)
- versus 300people → actual expected: 230-260people (77-87%)
-
-planbefore : guaranteed headcount = actual expected × 0.9 ( planbefore)
+Breakdown:
+  Housing (jeonse lease/purchase): ₩150M–250M (50–70%)
+  Ceremony & party: ₩20M–50M (10–15%)
+  Yemul & yedan: ₩10M–30M (5–10%)
+  Household goods (honsu): ₩10M–20M (3–7%)
+  Honeymoon: ₩2M–6M (2–3%)
 ```
 
-### congratulatory money example
+### Ceremony Cost Breakdown (based on a ₩30M ceremony)
+
+| Item | Share | Amount | Notes |
+|------|-------|--------|-------|
+| Catering (meals) | 40–50% | ₩12M–15M | 200 guests × ₩60K–75K |
+| Studio-dress-makeup | 15–25% | ₩4.5M–7.5M | Studio + dress + makeup |
+| Venue | 5–10% | ₩1.5M–3M | Rental fee (if catering is separate) |
+| Invitations | 2–3% | ₩600K–900K | For 250 |
+| MC & singer | 1–3% | ₩300K–900K | |
+| Flowers & decor | 3–5% | ₩900K–1.5M | Bouquet, venue flowers |
+| Thank-you gifts | 2–3% | ₩600K–900K | For guests |
+| Pyebaek | 1–2% | ₩300K–600K | Pyebaek food, costume rental |
+| Contingency | 5–10% | ₩1.5M–3M | Emergency fund |
+
+## Budget Allocation Formulas
+
+### Catering Cost from Guest Count
 
 ```
-expected congratulatory money = Σ(totalby personKRW × expected amount)
+Total catering = expected guests × per-person catering × (1 + VAT rate)
 
-totalby pyeongbalanced congratulatory money (2024):
- person: 10-300,000 KRW
- : 5-100,000 KRW
- : 5-70,000 KRW
- degreeperson: 3-50,000 KRW
+Adjustment factors:
+  Invite 200 → expected attendance: 160–180 (80–90%)
+  Invite 300 → expected attendance: 230–260 (77–87%)
 
-congratulatory money = congratulatory money / catering cost total
- general: 60-80%
- guest : 80-100% (catering cost possible)
+Safety margin: guaranteed minimum = expected attendance × 0.9 (err on the low side)
 ```
 
-## cost reduction strategy TOP 10
-
-### approx. (1000,000 KRW+ reduction)
+### Cash Gift Forecast
 
 ```
-1. off-season·week before ceremony (catering cost 10-15% to doperson + versus reduction)
- reduction: 150-3000,000 KRW
+Expected cash gifts = Σ(guests per relationship × expected amount)
 
-2. studio/dress/makeup individual totalapprox. (package versus nature comparison)
- reduction: 100-2000,000 KRW (situationby)
+Average cash gift by relationship (2024):
+  Relatives: ₩100K–300K
+  Coworkers: ₩50K–100K
+  Friends: ₩50K–70K
+  Acquaintances: ₩30K–50K
 
-3. guest number optimization (needed versus basis)
- reduction: versus 50people decrease × 70,000 KRW = 3500,000 KRW
-
-4. element (departmentminute DIY)
- - invitation: day invitation (80-90% reduction)
- - return gifts: directly (50% reduction)
- - : degreeperson (1000,000 KRW reduction)
+Cash gift coverage = cash gifts / total catering
+  Typical: 60–80%
+  With many guests: 80–100% (can offset catering)
 ```
 
-### duringbetween approx. (30-1000,000 KRW reduction)
+## Top 10 Cost-Saving Strategies
+
+### Big Savings (₩1M+)
 
 ```
-5. totalapprox. to doperson (10-20% by)
- reduction: 50-1000,000 KRW
+1. Off-season or weekend-morning ceremony (10–15% catering discount + lower rental)
+   Savings: ₩1.5M–3M
 
-6. degreeperson items to doperson (un- weddingKorean through)
- reduction: 30-500,000 KRW
+2. Book studio-dress-makeup separately (compare value vs. packages)
+   Savings: ₩1M–2M (situation-dependent)
 
-7. usage (income versus)
- reduction: 30-500,000 KRW
+3. Optimize guest count (cut unnecessary invitations)
+   Savings: 50 fewer invitations × ₩70K = ₩3.5M
 
-8. return gifts person 
- reduction: 20-400,000 KRW
+4. Add self-wedding elements (partial DIY)
+   - Invitations: mobile invitations (80–90% savings)
+   - Thank-you gifts: buy directly (50% savings)
+   - Video: filmed by a friend (₩1M savings)
 ```
 
-### work approx. (300,000 KRW or less)
+### Medium Savings (₩300K–1M)
 
 ```
-9. day invitation ( versus)
- reduction: 20-300,000 KRW
+5. Wedding fair contract discounts (10–20% special pricing)
+   Savings: ₩500K–1M
 
-10. traditional ceremony directly preparation 
- reduction: 15-250,000 KRW
+6. Referral discounts (through friends who are already married)
+   Savings: ₩300K–500K
+
+7. Use seasonal flowers (instead of imported)
+   Savings: ₩300K–500K
+
+8. Buy thank-you gifts directly online
+   Savings: ₩200K–400K
 ```
 
-## budget levelby scenario
-
-### approx. (2,0000,000 KRW)
+### Small Savings (₩300K or less)
 
 ```
-catering cost: 150people × 60,000 KRW = 9000,000 KRW
-studio/dress/makeup: 1500,000 KRW (during package)
-ceremony: 1000,000 KRW (day wedding hall off-season)
-invitation: 100,000 KRW (day)
-·decoration: 500,000 KRW
-basis: 1500,000 KRW
-example: 1400,000 KRW
-→ congratulatory moneyas catering cost departmentminute possible
+9. Mobile invitations (replacing paper)
+   Savings: ₩200K–300K
+
+10. Prepare pyebaek food yourselves (with family help)
+    Savings: ₩150K–250K
 ```
 
-### tablelevel (3,5000,000 KRW)
+## Scenarios by Budget Level
+
+### Frugal (₩20M)
 
 ```
-catering cost: 200people × 80,000 KRW = 1,6000,000 KRW
-studio/dress/makeup: 4000,000 KRW (duringgrade package)
-ceremony: 2000,000 KRW
-invitation: 500,000 KRW (person+day)
-·decoration: 1000,000 KRW
-company·congratulatory song: 500,000 KRW
-return gifts: 500,000 KRW
-traditional ceremony: 400,000 KRW
-: 800,000 KRW
-example: 3300,000 KRW
+Catering: 150 × ₩60K = ₩9M
+Studio-dress-makeup: ₩1.5M (mid-to-low-priced package)
+Venue: ₩1M (standard wedding hall, off-season)
+Invitations: ₩100K (mobile)
+Flowers & decor: ₩500K
+Other: ₩1.5M
+Contingency: ₩1.4M
+→ Cash gifts can offset much of the catering
 ```
 
-### premium (5,0000,000 KRW)
+### Standard (₩35M)
 
 ```
-catering cost: 250people × 120,000 KRW = 3,0000,000 KRW 
-studio/dress/makeup: 7000,000 KRW (premium)
-ceremony: 3000,000 KRW ( versus)
-invitation: 800,000 KRW
-·decoration: 2000,000 KRW
-company: 800,000 KRW
-return gifts: 800,000 KRW
-: 1500,000 KRW
-basis: 2000,000 KRW
-example: 2100,000 KRW
+Catering: 200 × ₩80K = ₩16M
+Studio-dress-makeup: ₩4M (mid-tier package)
+Venue: ₩2M
+Invitations: ₩500K (print + mobile)
+Flowers & decor: ₩1M
+MC & singer: ₩500K
+Thank-you gifts: ₩500K
+Pyebaek: ₩400K
+Video: ₩800K
+Contingency: ₩3.3M
 ```
 
-## budget management trackingtable
+### Premium (₩50M)
+
+```
+Catering: 250 × ₩120K = ₩30M (hotel)
+Studio-dress-makeup: ₩7M (premium)
+Venue: ₩3M (hotel rental)
+Invitations: ₩800K
+Flowers & decor: ₩2M
+MC: ₩800K
+Thank-you gifts: ₩800K
+Video (director): ₩1.5M
+Other: ₩2M
+Contingency: ₩2.1M
+```
+
+## Budget Tracking Sheet
 
 ```markdown
-## wedding budget trackingtable
+## Wedding Budget Tracker
 
-**total budget**: X0,000 KRW | ****: X0,000 KRW | ****: X0,000 KRW | **progressrate**: X%
+**Total budget**: ₩X | **Spent**: ₩X | **Remaining**: ₩X | **Progress**: X%
 
-| item | budget | deposit | final payment | total | status |
-|------|------|--------|------|---------|------|
-| wedding hall | X0,000 KRW | X0,000 KRW | X0,000 KRW | X0,000 KRW | ✅ totalapprox. |
-| studio/dress/makeup | X0,000 KRW | - | - | - | 🔍 comparison during |
-| honeymoon | X0,000 KRW | - | - | - | ⏳ un-number |
+| Item | Budget | Deposit | Balance | Total Spent | Status |
+|------|--------|---------|---------|-------------|--------|
+| Venue | ₩X | ₩X | ₩X | ₩X | ✅ Signed |
+| Studio-dress-makeup | ₩X | - | - | - | 🔍 Comparing |
+| Honeymoon | ₩X | - | - | - | ⏳ Not started |
 
-### department schedule
-| dayspecialist | vendor | amount | type | |
-|------|------|------|------|------|
-| D-180 | wedding hall | X0,000 KRW | deposit | |
-| D-30 | wedding hall | X0,000 KRW | final payment | guest number after |
+### Payment Schedule
+| Date | Vendor | Amount | Type | Memo |
+|------|--------|--------|------|------|
+| D-180 | Venue | ₩X | Deposit | |
+| D-30 | Venue | ₩X | Balance | After guest count is final |
 ```
 
-## reference
+## Notes
 
-- Korean market 2024-2025 standard
-- detailed cost data: `references/wedding-cost-data.md` reference
+- Based on the Korean wedding market 2024–2025
+- Detailed cost data: see `references/wedding-cost-data.md`

@@ -1,139 +1,139 @@
 ---
 name: vendor-negotiation-guide
-description: " vendor(wedding hall·studio/dress/makeup·honeymoon etc.) comparison and negotiation strategy guide. 'vendor-analyst' and 'budget-controller' agent vendor comparisonand estimate analysisto do when this skill's vendor comparison matrix, price standardtable, negotiation must be utilized. 'vendor comparison', 'estimate analysis', ' negotiation' etc. However, timeline design checklist writing is outside this skill's scope."
+description: "Guide to comparing wedding vendors (venues, studio-dress-makeup, honeymoon, etc.) and negotiating with them. The 'vendor-analyst' and 'budget-controller' agents must use this skill's vendor comparison matrix, price benchmarks, and negotiation tips when comparing vendors and analyzing quotes. Use for 'vendor comparison', 'quote analysis', 'wedding negotiation', etc. Note: timeline design and checklist writing are outside this skill's scope."
 ---
 
-# Vendor Negotiation Guide — vendor comparison·negotiation guide
+# Vendor Negotiation Guide — Wedding Vendor Comparison & Negotiation Guide
 
- vendorby price standard, comparison point, negotiation strategy provide.
+Provides price benchmarks, comparison points, and negotiation strategies for each type of wedding vendor.
 
-## key vendor typeby price standard (2024-2025)
+## Price Benchmarks by Vendor Type (2024–2025)
 
-### wedding hall
+### Venues
 
-| type | price scope (1person) | guaranteed headcount | characteristic |
-|------|-----------------|---------|------|
-| day wedding hall | 6-100,000 KRW | 150-250people | nature, nature |
-| (4nature) | 10-150,000 KRW | 200-300people | service, weekgap |
-| (5nature) | 15-300,000 KRW | 200-400people | premium |
-| | 8-150,000 KRW | 80-150people | between |
-| | 400-8000,000 KRW (versus) | 50-200people | specialist also High |
-| | 5-80,000 KRW or | 30-80people | scale |
+| Type | Price Range (per person) | Guaranteed Minimum | Characteristics |
+|------|-------------------------|-------------------|-----------------|
+| Standard wedding hall | ₩60K–100K | 150–250 | Value, accessibility |
+| Hotel (4-star) | ₩100K–150K | 200–300 | Service, parking |
+| Hotel (5-star) | ₩150K–300K | 200–400 | Premium |
+| House wedding | ₩80K–150K | 80–150 | Private space |
+| Outdoor wedding | ₩4M–8M (rental) | 50–200 | High flexibility |
+| Small wedding | ₩50K–80K or flat fee | 30–80 | Small scale |
 
-** cost checklist**:
+**Hidden cost checklist**:
 ```
-□ catering cost VAT (10%) by also department
-□ weekgap (free versusnumber confirm)
-□ congratulatory money numbernumber
-□ addition time usage
-□ traditional ceremonyactual usage
-□ / KRW usage
-□ guest / cost
-□ sound system/people addition
-□ guaranteed headcount un- when 
-```
-
-### studio/dress/makeup (··)
-
-| item | price scope | included content | weekmatters |
-|------|----------|----------|---------|
-| | 80-3000,000 KRW | KRW 200-500, report 30-80 | addition report cost confirm |
-| | 50-2000,000 KRW | + 2-3 | taxfrom by also department |
-| | 40-1000,000 KRW | rehearsal+ | by also |
-| package | 150-5000,000 KRW | 3 integration | individual versus 10-20% to doperson |
-
-**studio/dress/makeup addition cost **:
-```
-□ KRW addition ( 1-30,000 KRW)
-□ report addition ( 3-50,000 KRW)
-□ (50-1000,000 KRW+)
-□ taxfrom (, day: 10-300,000 KRW)
-□ department (: 15-300,000 KRW)
-□ rehearsal addition 
-□ /specialist 
-□ (: 50-1500,000 KRW)
+□ Whether VAT (10%) is charged separately from catering
+□ Parking fees (check number of free spaces)
+□ Cash gift handling fee
+□ Overtime charges
+□ Pyebaek room fee
+□ Photo zone/outdoor garden fee
+□ Guest envelope/meal ticket costs
+□ Additional sound/lighting charges
+□ Penalty for falling below the guaranteed minimum
 ```
 
-### basis vendor
+### Studio-Dress-Makeup
 
-| item | price scope | notes |
-|------|----------|------|
-| invitation | 1,000-5,000KRW | 200 standard 20-1000,000 KRW |
-| wedding gifts (degree) | 100-5000,000 KRW+ | 0.3-0.5ct standard |
-| honeymoon | 200-6000,000 KRW | ~ |
-| MC | 30-1000,000 KRW | specialist MC standard |
-| congratulatory song | free-500,000 KRW | degreeperson/specialist number |
-| traditional ceremony | 20-500,000 KRW | versus, , traditional ceremony |
+| Item | Price Range | What's Included | Caveats |
+|------|------------|-----------------|---------|
+| Studio | ₩800K–3M | 200–500 original shots, 30–80 retouched | Check extra retouching costs |
+| Dress | ₩500K–2M | 2–3 dresses for ceremony + shoot | Whether accessories are extra |
+| Makeup | ₩400K–1M | Rehearsal + ceremony | Mothers' makeup is extra |
+| Package | ₩1.5M–5M | All three combined | 10–20% discount vs. booking separately |
 
-## vendor comparison matrix
+**Studio-dress-makeup extra-cost traps**:
+```
+□ Buying additional originals (₩10K–30K per shot)
+□ Additional retouching (₩30K–50K per shot)
+□ Dress upgrade (₩500K–1M+)
+□ Accessories (tiara, veil: ₩100K–300K)
+□ Bouquet (fresh flowers: ₩150K–300K)
+□ Extra rehearsal shoot
+□ Album/frame upgrades
+□ Director-shot video (₩500K–1.5M)
+```
+
+### Other Vendors
+
+| Item | Price Range | Notes |
+|------|------------|-------|
+| Invitations | ₩1,000–5,000 each | ₩200K–1M for 200 |
+| Yemul (rings) | ₩1M–5M+ | Based on a 0.3–0.5ct diamond |
+| Honeymoon | ₩2M–6M | Southeast Asia to Europe |
+| MC | ₩300K–1M | Professional MC |
+| Wedding singer | Free–₩500K | Friend/professional singer |
+| Pyebaek food | ₩200K–500K | Jujubes, chestnuts, pyebaek table |
+
+## Vendor Comparison Matrix
 
 ```markdown
-| comparison item | vendor A | vendor B | vendor C |
-|----------|--------|--------|--------|
-| price | X0,000 KRW | X0,000 KRW | X0,000 KRW |
-| included within | [detailed] | [detailed] | [detailed] |
-| addition cost | [detailed] | [detailed] | [detailed] |
-| position/nature | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ |
-| review/pyeong | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
-| exampleapprox. possibleday | [schedule] | [schedule] | [schedule] |
-| peak season to doperson | 10% | None | 15% |
-| **totalcost estimation** | **X0,000 KRW** | **X0,000 KRW** | **X0,000 KRW** |
+| Comparison Item | Vendor A | Vendor B | Vendor C |
+|----------------|----------|----------|----------|
+| Price | ₩X | ₩X | ₩X |
+| Included | [detail] | [detail] | [detail] |
+| Extra costs | [detail] | [detail] | [detail] |
+| Location/accessibility | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ |
+| Reviews/reputation | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+| Available dates | [dates] | [dates] | [dates] |
+| Off-season discount | 10% | None | 15% |
+| **Estimated total** | **₩X** | **₩X** | **₩X** |
 ```
 
-## negotiation strategy
+## Negotiation Strategy
 
-### periodby negotiationcapability
+### Negotiating Leverage by Timing
 
-| period | negotiationcapability | strategy |
-|------|--------|------|
-| off-season (7-8month, 1-2month) | High | to doperson 15-20% request possible |
-| levelpeak season (3-4month, 9-10month) | duringbetween | department service request |
-| peak season (5-6month, 11-12month) | Low | basis exampleapprox. to doperson only possible |
-| dayday·day | Low | day versus to doperson quality |
-| day before | duringbetween | after versus 10-15% |
+| Timing | Leverage | Strategy |
+|--------|----------|----------|
+| Off-season (Jul–Aug, Jan–Feb) | High | Can request a 15–20% discount |
+| Shoulder season (Mar–Apr, Sep–Oct) | Medium | Request add-on services |
+| Peak season (May–Jun, Nov–Dec) | Low | Only early-booking discounts |
+| Sundays & public holidays | Low | Smaller discount vs. Saturday |
+| Saturday morning | Medium | 10–15% cheaper than afternoon |
 
-### negotiation point TOP 10
-
-```
-1. "catering cost to doperson" — guest number negotiation (200people+: 5-10% to doperson possible)
-2. "guaranteed headcount " — actual expected 
-3. "VAT included" — departmenttax included total negotiation
-4. "time annual" — 30minute-1time free annual
-5. "weekgap addition" — free weekgap versusnumber versus
-6. "traditional ceremonyactual free" — by also 
-7. "KRW addition" — studio/dress/makeup KRW 50-100 addition
-8. " " — etc.grade included
-9. "rehearsal addition" — free 1 addition
-10. " condition" — minuteto dodepartment, numbernumber 
-```
-
-### negotiation template
+### Top 10 Negotiation Points
 
 ```
-" wedding hall also comparison duringperson, [vendorpeople] package from
- . catering cost [X]0,000 KRWfrom possibleto do?"
-
-"budget [X]cause, scope withinfrom
-regarding compositionas proposalweekactual number ?"
-
-"basic composition , [addition item] includedweekwhen
- totalapprox.."
+1. "Per-person catering discount" — negotiate on guest count (200+: 5–10% discount possible)
+2. "Lower the guaranteed minimum" — adjust to expected actual attendance
+3. "VAT-inclusive price" — negotiate the all-in total including VAT
+4. "Time extension" — 30 min–1 hour free extension
+5. "More parking" — more free parking spaces
+6. "Free pyebaek room" — waive the separate charge
+7. "More originals" — 50–100 extra studio originals
+8. "Dress upgrade" — include a higher-tier dress
+9. "Extra rehearsal makeup" — one additional free session
+10. "Payment terms" — installment payments, waived card fees
 ```
 
-## totalapprox. before required confirm matters
+### Negotiation Script Templates
 
 ```
-□ deposit·final payment department schedule and ratio
-□ ·change when cancellation fee condition
-□ re-degree·before when response ( company )
-□ included within detailed list (from)
-□ addition cost occurrence possible item (from)
-□ guest number change possible timing (D-7 etc.)
-□ responsible / 
-□ review company/ provide scope
+"We're comparing other venues too, but we really like [vendor]'s package,
+so we're asking you first. Is there any flexibility on the ₩[X] per-person catering price?"
+
+"Our budget is ₩[X]. Could you propose the best possible package
+within that range?"
+
+"The base package looks good — if you include [extra item],
+we'll sign right away."
 ```
 
-## reference
+## Must-Check Items Before Signing
 
-- Korean market 2024-2025 standard, degree·periodby 
-- detailed vendor list: `references/vendor-database.md` reference
+```
+□ Deposit/balance payment schedule and ratios
+□ Penalty terms for cancellation or changes
+□ Handling of natural disasters/epidemics (lessons from COVID)
+□ Detailed list of what's included (in writing)
+□ Items that may incur extra charges (in writing)
+□ Deadline for changing guest count (e.g., D-7)
+□ Assigned planner/coordinator
+□ Scope of review photos/videos provided
+```
+
+## Notes
+
+- Based on the Korean wedding market 2024–2025; varies by region and season
+- Detailed vendor list: see `references/vendor-database.md`
