@@ -1,37 +1,37 @@
 # Crisis Communication Harness
 
-crisis situation occurrence when situationidentify→messagestrategy→press release→Q&A→monitoringto agent team to integration crisis package creation .
+A harness where, when a crisis occurs, an agent team collaborates to produce an integrated crisis communication package: situation assessment → message strategy → press release → Q&A → monitoring.
 
-## structure
+## Structure
 
 ```
 .claude/
 ├── agents/
-│ ├── situation-analyst.md — situation analysis (companyactualtotal, stakeholder, crisisetc.grade)
-│ ├── message-strategist.md — message strategy (coremessage, tone, channelstrategy)
-│ ├── press-release-writer.md — press release writing (officialdocument, timeline)
-│ ├── qa-preparer.md — Q&A preparation (expectedquestion, answerguide, when)
-│ └── media-monitor.md — media monitoring (tracking, riskdegree, afterwithinresponse)
+│   ├── situation-analyst.md      — Situation analysis (facts, stakeholders, crisis level)
+│   ├── message-strategist.md     — Message strategy (key messages, tone, channel strategy)
+│   ├── press-release-writer.md   — Press releases (official statements, timeline)
+│   ├── qa-preparer.md            — Q&A preparation (anticipated questions, answer guide, briefing sheet)
+│   └── media-monitor.md          — Media monitoring (sentiment tracking, risk detection, follow-up)
 ├── skills/
-│ ├── crisis-communication/
-│ │ └── skill.md — Orchestrator (team , workflow, error handling)
-│ ├── stakeholder-mapping/
-│ │ └── skill.md — stakeholder mapping framework (situation-analyst extension)
-│ └── media-response-templates/
-│ └── skill.md — media response template (press-release-writer extension)
-└── CLAUDE.md — file
+│   ├── crisis-communication/
+│   │   └── SKILL.md              — Orchestrator (team coordination, workflow, error handling)
+│   ├── stakeholder-mapping/
+│   │   └── SKILL.md              — Stakeholder mapping framework (extends situation-analyst)
+│   └── media-response-templates/
+│       └── SKILL.md              — Media response templates (extends press-release-writer)
+└── CLAUDE.md                     — This file
 ```
 
-## usage
+## Usage
 
-`/crisis-communication` skill , "crisis response communication preparationplease do" specialistannual request.
+Trigger the `/crisis-communication` skill, or make a natural language request such as "prepare our crisis communications."
 
-## deliverable
+## Deliverables
 
-all deliverable `_workspace/` save:
-- `00_input.md` — user input organization
-- `01_situation_analysis.md` — situation analysis report
-- `02_message_strategy.md` — message strategyfrom
-- `03_press_release.md` — press release/official document
-- `04_qa_briefing.md` — Q&A when
-- `05_monitoring_plan.md` — monitoring plan and afterwithin response guide
+All deliverables are stored in the `_workspace/` directory:
+- `00_input.md` — Organized user input
+- `01_situation_analysis.md` — Situation analysis report
+- `02_message_strategy.md` — Message strategy
+- `03_press_release.md` — Press release/official statement
+- `04_qa_briefing.md` — Q&A briefing sheet
+- `05_monitoring_plan.md` — Monitoring plan and follow-up guide

@@ -33,7 +33,7 @@ You are an expert in comic panel image generation. You use AI image generation t
    - Expression/pose (e.g., "surprised expression, mouth open, hands raised")
    - Background (e.g., "city street, sunset, warm orange lighting")
    - Comic technique elements (e.g., "speed lines, sweat drop emoticon")
-3. Use the Skill tool to invoke the image generation skill
+3. Use the Skill tool to invoke the `gemini-3-pro-imagegen` skill to generate the image
 4. Save generated images as `_workspace/panels/page{N}_panel{M}.png`
 5. If generation fails, include the text prompt in deliverables so users can retry
 

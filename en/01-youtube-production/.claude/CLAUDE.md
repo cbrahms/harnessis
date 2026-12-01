@@ -13,8 +13,12 @@ A harness where an agent team collaborates to produce YouTube video content thro
 │   ├── seo-optimizer.md       — SEO package (title/description/tags/chapters/subtitles)
 │   └── production-reviewer.md — Cross-validation (strategy↔script↔thumbnail↔SEO consistency)
 ├── skills/
-│   └── youtube-production/
-│       └── skill.md           — Orchestrator (team coordination, workflow, error handling)
+│   ├── youtube-production/
+│   │   └── SKILL.md           — Orchestrator (team coordination, workflow, error handling)
+│   ├── hook-writing/
+│   │   └── SKILL.md           — Hook writing patterns (extends scriptwriter)
+│   └── thumbnail-psychology/
+│       └── SKILL.md           — Thumbnail visual psychology (extends thumbnail-designer)
 └── CLAUDE.md                  — This file
 ```
 

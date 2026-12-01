@@ -108,6 +108,3 @@ Save to `_workspace/01_program_design.md` and `_workspace/02_weekly_schedule.md`
 - Insufficient user information: Design conservatively (beginner standard), note "Fitness level unconfirmed"
 - Existing injury history: Exclude exercises for that area or substitute rehabilitation exercises + "Recommend consulting a specialist"
 - Equipment limitations: Program using bodyweight/dumbbell/band substitution exercises
-nsult a physician"
-- Equipment limitations: Program with bodyweight / dumbbell / band substitution exercises
-```

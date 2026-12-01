@@ -116,5 +116,3 @@ Save as `_workspace/05_tracking_template.md`:
 - Insufficient program information: Provide a general-purpose log template and note "can be customized once program is linked"
 - Excessive tracking items: Categorize as required/optional to reduce recording burden
 - Missing measurement tools: Provide alternative measurement methods (e.g., waist circumference instead of body fat calipers)
-rs)
-```

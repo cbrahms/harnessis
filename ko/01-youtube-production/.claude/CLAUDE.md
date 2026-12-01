@@ -13,8 +13,12 @@ YouTube 영상 콘텐츠의 기획→대본→썸네일→SEO를 에이전트 �
 │   ├── seo-optimizer.md       — SEO 패키지 (제목/설명/태그/챕터/자막)
 │   └── production-reviewer.md — 교차 검증 (전략↔대본↔썸네일↔SEO 정합성)
 ├── skills/
-│   └── youtube-production/
-│       └── skill.md           — 오케스트레이터 (팀 조율, 워크플로우, 에러핸들링)
+│   ├── youtube-production/
+│   │   └── SKILL.md           — 오케스트레이터 (팀 조율, 워크플로우, 에러핸들링)
+│   ├── hook-writing/
+│   │   └── SKILL.md           — 훅 작성 패턴 (scriptwriter 확장)
+│   └── thumbnail-psychology/
+│       └── SKILL.md           — 썸네일 시각 심리학 (thumbnail-designer 확장)
 └── CLAUDE.md                  — 이 파일
 ```
 
